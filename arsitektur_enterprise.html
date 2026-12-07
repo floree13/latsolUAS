@@ -1,0 +1,3279 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latihan Soal Ujian</title>
+  <style>
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f4f7f6;
+    margin: 0;
+    padding: 20px 10px;
+  }
+
+  h1, h2 {
+    text-align: center;
+    padding: 10px 0;
+    font-size: 24px;
+    color: #1a237e;
+  }
+
+  .setup-box {
+    background: #ffffff;
+    max-width: 500px;
+    margin: 20px auto;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    border-top: 5px solid #1a237e;
+  }
+
+  .setup-box h2 {
+    margin-top: 0;
+    color: #1a237e;
+    font-size: 18px;
+  }
+
+  .setup-box p {
+    color: #555;
+    font-size: 14px;
+  }
+
+  .opsi-acak {
+    margin: 15px 0;
+    padding: 10px 15px;
+    background: #f3e5f5;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #4a148c;
+    cursor: pointer;
+  }
+
+  .opsi-acak input {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+  }
+
+  .rentang-box {
+    background: #f8f9fa;
+    border: 1px solid #c5cae9;
+    border-radius: 8px;
+    padding: 15px;
+    margin: 15px 0 20px 0;
+  }
+
+  .rentang-title {
+    font-weight: 600;
+    color: #1a237e;
+    margin-bottom: 12px;
+    font-size: 15px;
+  }
+
+  .rentang-inputs {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .rentang-inputs label {
+    font-size: 14px;
+    color: #333;
+    font-weight: 500;
+  }
+
+  .rentang-inputs input[type="number"] {
+    width: 75px;
+    padding: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    text-align: center;
+    border: 1px solid #9fa8da;
+    border-radius: 6px;
+    color: #1a237e;
+  }
+
+  .rentang-inputs input[type="number"]:focus {
+    outline: none;
+    border-color: #3f51b5;
+    box-shadow: 0 0 0 2px rgba(63, 81, 181, 0.2);
+  }
+
+  .btn-rentang {
+    width: 100%;
+    padding: 11px;
+    font-size: 15px;
+    font-weight: bold;
+    border-radius: 8px;
+    border: none;
+    background: #1a237e;
+    color: #ffffff;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .btn-rentang:hover {
+    background: #303f9f;
+  }
+
+  .error-msg {
+    color: #d32f2f;
+    font-size: 13px;
+    margin-top: 8px;
+    margin-bottom: 0;
+    font-weight: 500;
+    display: none;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: #777;
+    font-size: 13px;
+    margin: 18px 0;
+  }
+
+  .divider::before,
+  .divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid #ddd;
+  }
+
+  .divider:not(:empty)::before {
+    margin-right: 10px;
+  }
+
+  .divider:not(:empty)::after {
+    margin-left: 10px;
+  }
+
+  .pilihan-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 10px;
+  }
+
+  .btn-jumlah {
+    padding: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 8px;
+    border: 1px solid #3f51b5;
+    background: #e8eaf6;
+    color: #1a237e;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-jumlah:hover:not(:disabled) {
+    background: #3f51b5;
+    color: #ffffff;
+  }
+
+  .btn-jumlah:disabled {
+    background: #e0e0e0;
+    border-color: #bdbdbd;
+    color: #9e9e9e;
+    cursor: not-allowed;
+  }
+
+  .soal {
+    background: #ffffff;
+    max-width: 800px;
+    margin: 0 auto 25px auto;
+    border-radius: 10px;
+    padding: 18px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-left: 5px solid #42a5f5;
+  }
+
+  h3 {
+    color: #3f51b5;
+    margin-top: 0;
+    margin-bottom: 10px;
+  }
+
+  .badge-asli {
+    font-size: 12px;
+    font-weight: normal;
+    background: #e8eaf6;
+    color: #3f51b5;
+    padding: 2px 8px;
+    border-radius: 12px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+
+  p {
+    line-height: 1.6;
+    margin-bottom: 15px;
+  }
+
+  .jawaban button {
+    color: #2a2a2a;
+    display: block;
+    width: 100%;
+    padding: 12px 15px;
+    margin: 8px 0;
+    font-size: 16px;
+    border-radius: 8px;
+    border: 1px solid #c5cae9;
+    background: #e8eaf6;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .jawaban button:hover:not(:disabled) {
+    background: #c5cae9;
+  }
+
+  .jawaban button.benar {
+    background-color: #dcf9dc;
+    border-color: #388e3c;
+    font-weight: bold;
+  }
+
+  .jawaban button.salah {
+    background-color: #ffcdd2;
+    border-color: #d32f2f;
+    opacity: 0.7;
+  }
+
+  .penjelasan-opsi {
+    background: #f3e5f5;
+    color: #4a148c;
+    padding: 10px;
+    margin-top: -5px;
+    margin-bottom: 15px;
+    border-radius: 0 0 8px 8px;
+    border-top: none;
+    border-left: 5px solid #7b1fa2;
+    font-size: 14px;
+    display: none;
+  }
+
+  .counter {
+    position: sticky;
+    bottom: 0;
+    background: #1a237e;
+    color: white;
+    padding: 12px 15px;
+    border-radius: 10px 10px 0 0;
+    font-size: 16px;
+    text-align: center;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.15);
+    display: none;
+  }
+
+  .counter-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  .btn-kembali {
+    background: #ffffff;
+    color: #1a237e;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .btn-kembali:hover {
+    background: #e8eaf6;
+  }
+
+  @media screen and (max-width: 600px) {
+    h1, h2 {
+      font-size: 20px;
+    }
+    .jawaban button {
+      font-size: 14px;
+      padding: 10px;
+    }
+  }
+
+  .btn-terlewat {
+    background: #ffecb3;
+    color: #4e342e;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .btn-terlewat:hover {
+    background: #ffe082;
+  }
+
+  .status-terlewat {
+    width: 100%;
+    margin-top: 8px;
+    font-size: 13px;
+    color: #fff8e1;
+    display: none;
+  }
+
+  .chip-nomor {
+    display: inline-block;
+    background: #ffffff;
+    color: #1a237e;
+    font-weight: bold;
+    font-size: 12px;
+    padding: 2px 8px;
+    margin: 3px 3px 0 0;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.15s;
+  }
+
+  .chip-nomor:hover {
+    background: #c5cae9;
+    transform: translateY(-1px);
+  }
+
+  .soal.sorot-terlewat {
+    outline: 3px solid #ffa000;
+    box-shadow: 0 0 0 5px rgba(255, 160, 0, 0.22);
+    transition: box-shadow 0.25s ease;
+  }
+
+  </style>
+</head>
+<body>
+
+  <h1>Latihan Soal UO UT</h1>
+  <h2>Arsitektur dan Perencanaan Sistem Enterprise</h2>
+
+  <div id="setup-container" class="setup-box">
+    <h2>Pengaturan Latihan Soal</h2>
+    <p>Total soal tersedia: <strong id="total-tersedia">0</strong> soal</p>
+    
+    <label class="opsi-acak">
+      <input type="checkbox" id="checkbox-acak" checked />
+      Acak Urutan Soal & Opsi Jawaban
+    </label>
+
+    <!-- Fitur Pilihan Rentang Nomor Soal -->
+    <div class="rentang-box">
+      <div class="rentang-title">Pilih Rentang Nomor Soal</div>
+      <div class="rentang-inputs">
+        <label for="soal-mulai">Dari no:</label>
+        <input type="number" id="soal-mulai" min="1" value="1" />
+        <label for="soal-akhir">Sampai no:</label>
+        <input type="number" id="soal-akhir" min="1" value="20" />
+      </div>
+      <button class="btn-rentang" onclick="mulaiUjianRentang()">Mulai Sesuai Rentang</button>
+      <p id="error-rentang" class="error-msg"></p>
+    </div>
+
+    <div class="divider">atau pilih paket cepat</div>
+
+    <div class="pilihan-grid" id="pilihan-jumlah">
+      <button class="btn-jumlah" data-jumlah="25" onclick="mulaiUjian(25)">25 Soal</button>
+      <button class="btn-jumlah" data-jumlah="35" onclick="mulaiUjian(35)">35 Soal</button>
+      <button class="btn-jumlah" data-jumlah="45" onclick="mulaiUjian(45)">45 Soal</button>
+      <button class="btn-jumlah" data-jumlah="50" onclick="mulaiUjian(50)">50 Soal</button>
+      <button class="btn-jumlah" id="btn-semua" style="grid-column: span 2;" onclick="mulaiUjian('all')">Semua Soal</button>
+    </div>
+  </div>
+
+  <div id="container" style="display: none;"></div>
+  <div id="counter" class="counter">
+    <div class="counter-content">
+      <span>✅ Benar: <strong id="benar">0</strong></span>
+      <span>❌ Salah: <strong id="salah">0</strong></span>
+      <span>⏳ Sisa: <strong id="sisa-soal">0</strong></span>
+      <button type="button" class="btn-terlewat" onclick="tampilkanBelumDijawab()">Cek Belum Dijawab</button>
+      <button type="button" class="btn-kembali" onclick="kembaliKeMenu()">Ganti Paket Soal</button>
+    </div>
+    <div id="status-terlewat" class="status-terlewat"></div>
+  </div>
+
+<script>
+const soalList = [
+  {
+    "questionNumber": 1,
+    "question": "Bagian bawah piramida manajemen adalah operasi harian perusahaan yang mencakup, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "produk",
+        "isCorrect": false,
+        "rationale": "Produk merupakan hasil langsung dari aktivitas operasional harian perusahaan pada tingkat dasar piramida manajemen."
+      },
+      {
+        "text": "proses",
+        "isCorrect": false,
+        "rationale": "Proses bisnis harian adalah bagian inti dari lapisan terbawah piramida manajemen untuk menjalankan operasional rutin."
+      },
+      {
+        "text": "teknologi informasi",
+        "isCorrect": true,
+        "rationale": "Teknologi informasi merupakan infrastruktur pendukung yang melintasi berbagai tingkatan organisasi, bukan elemen yang didefinisikan sebagai bagian dari operasi harian (produk, proses, dan aplikasi) pada dasar piramida manajemen dalam konsep ini."
+      },
+      {
+        "text": "aplikasi",
+        "isCorrect": false,
+        "rationale": "Aplikasi operasional (seperti sistem pemrosesan transaksi) termasuk dalam elemen operasi harian di bagian bawah piramida."
+      }
+    ]
+  },
+  {
+    "questionNumber": 2,
+    "question": "Arsitektur merupakan gambaran terstruktur dari tiap aktivitas ....",
+    "answerOptions": [
+      {
+        "text": "Software Engineering Institute",
+        "isCorrect": false,
+        "rationale": "Software Engineering Institute (SEI) mendefinisikan arsitektur perangkat lunak sebagai struktur sistem yang terdiri dari komponen perangkat lunak dan hubungannya."
+      },
+      {
+        "text": "Spewak",
+        "isCorrect": false,
+        "rationale": "Steven Spewak dikenal sebagai pencetus Enterprise Architecture Planning (EAP) yang berfokus pada proses pendefinisian arsitektur untuk mendukung bisnis."
+      },
+      {
+        "text": "Lankhorst",
+        "isCorrect": false,
+        "rationale": "Marc Lankhorst mendefinisikan arsitektur enterprise sebagai kumpulan prinsip, metode, dan model yang koheren untuk merancang struktur organisasi."
+      },
+      {
+        "text": "Osvald",
+        "isCorrect": true,
+        "rationale": "Menurut Osvald, arsitektur didefinisikan sebagai gambaran terstruktur dari tiap aktivitas di dalam suatu organisasi atau sistem."
+      }
+    ]
+  },
+  {
+    "questionNumber": 3,
+    "question": "Kumpulan organisasi yang memiliki beberapa tujuan/prinsip umum, dan/atau suatu garis dasar adalah ....",
+    "answerOptions": [
+      {
+        "text": "arsitektur",
+        "isCorrect": false,
+        "rationale": "Arsitektur merujuk pada struktur atau rancangan komponen sistem, bukan kumpulan organisasinya."
+      },
+      {
+        "text": "kerangka kerja",
+        "isCorrect": false,
+        "rationale": "Kerangka kerja adalah struktur logis atau panduan untuk mengorganisasikan konsep dan metode."
+      },
+      {
+        "text": "enterprise",
+        "isCorrect": true,
+        "rationale": "Sesuai definisi TOGAF, enterprise adalah kumpulan organisasi yang memiliki kesamaan tujuan, prinsip umum, dan/atau garis dasar (bottom line)."
+      },
+      {
+        "text": "framework",
+        "isCorrect": false,
+        "rationale": "Framework adalah istilah bahasa Inggris dari kerangka kerja yang berfungsi sebagai acuan struktural perancangan."
+      }
+    ]
+  },
+  {
+    "questionNumber": 4,
+    "question": "Arsitektur Enterprise adalah ....",
+    "answerOptions": [
+      {
+        "text": "Strategi + Business + Aplikasi",
+        "isCorrect": false,
+        "rationale": "Kombinasi ini tidak mencakup elemen teknologi yang menjadi fondasi penting dalam arsitektur enterprise."
+      },
+      {
+        "text": "Teknologi + Business + Strategi",
+        "isCorrect": true,
+        "rationale": "Dalam konsep dasar modul ini, Arsitektur Enterprise dirumuskan sebagai perpaduan antara Strategi, Bisnis, dan Teknologi (Enterprise Architecture = Strategy + Business + Technology)."
+      },
+      {
+        "text": "Strategi + Teknologi + Aplikasi",
+        "isCorrect": false,
+        "rationale": "Kombinasi ini menghilangkan aspek bisnis yang merupakan penggerak utama arsitektur enterprise."
+      },
+      {
+        "text": "Teknologi + Business + Aplikasi",
+        "isCorrect": false,
+        "rationale": "Kombinasi ini tidak memasukkan unsur strategi sebagai arah tujuan jangka panjang organisasi."
+      }
+    ]
+  },
+  {
+    "questionNumber": 5,
+    "question": "Faktor internal yang mempengaruhi arsitektur enterprise adalah ....",
+    "answerOptions": [
+      {
+        "text": "keselarasan bisnis dan teknologi",
+        "isCorrect": true,
+        "rationale": "Keselarasan bisnis dan teknologi (business-IT alignment) merupakan dorongan internal organisasi untuk memastikan investasi TI mendukung tujuan bisnis."
+      },
+      {
+        "text": "visi",
+        "isCorrect": false,
+        "rationale": "Meskipun berasal dari dalam perusahaan, dalam klasifikasi pemicu arsitektur enterprise pada modul, keselarasan bisnis dan teknologi merupakan faktor internal utama pengembangan EA."
+      },
+      {
+        "text": "misi",
+        "isCorrect": false,
+        "rationale": "Misi adalah pernyataan tujuan dasar organisasi, bukan faktor pendorong spesifik arsitektur enterprise dalam daftar klasifikasi faktor internal tersebut."
+      },
+      {
+        "text": "Peraturan Pemerintah",
+        "isCorrect": false,
+        "rationale": "Peraturan Pemerintah merupakan faktor eksternal yang berasal dari luar kendali organisasi."
+      }
+    ]
+  },
+  {
+    "questionNumber": 6,
+    "question": "Unsur-unsur yang terdapat pada model penyelarasan strategis, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "infrastruktur sistem informasi",
+        "isCorrect": false,
+        "rationale": "Infrastruktur dan proses sistem informasi adalah salah satu dari empat domain utama dalam Strategic Alignment Model (SAM)."
+      },
+      {
+        "text": "strategi teknologi informasi",
+        "isCorrect": false,
+        "rationale": "Strategi TI merupakan domain eksternal teknologi dalam model penyelarasan strategis Henderson & Venkatraman."
+      },
+      {
+        "text": "regulasi eksternal",
+        "isCorrect": true,
+        "rationale": "Regulasi eksternal bukan bagian dari empat domain utama Strategic Alignment Model (yang terdiri dari Strategi Bisnis, Strategi TI, Infrastruktur Organisasi, dan Infrastruktur TI)."
+      },
+      {
+        "text": "strategi bisnis",
+        "isCorrect": false,
+        "rationale": "Strategi bisnis adalah salah satu domain utama dalam model penyelarasan strategis."
+      }
+    ]
+  },
+  {
+    "questionNumber": 7,
+    "question": "Arsitektur yang mendefinisikan strategi bisnis, tata kelola, organisasi dan proses bisnis arsitektur adalah ....",
+    "answerOptions": [
+      {
+        "text": "bisnis",
+        "isCorrect": true,
+        "rationale": "Arsitektur bisnis mendefinisikan strategi bisnis, tata kelola, struktur organisasi, dan proses bisnis utama perusahaan."
+      },
+      {
+        "text": "infrastruktur",
+        "isCorrect": false,
+        "rationale": "Arsitektur infrastruktur (teknologi) berfokus pada perangkat keras, jaringan, dan platform sistem."
+      },
+      {
+        "text": "informasi",
+        "isCorrect": false,
+        "rationale": "Arsitektur informasi/data mendeskripsikan struktur aset data logis dan fisik organisasi."
+      },
+      {
+        "text": "aplikasi",
+        "isCorrect": false,
+        "rationale": "Arsitektur aplikasi menyediakan cetak biru untuk masing-masing sistem aplikasi yang akan diterapkan."
+      }
+    ]
+  },
+  {
+    "questionNumber": 8,
+    "question": "Arsitektur yang mendeskripsikan perangkat lunak dan kemampuan perangkat keras yang diperlukan untuk mendukung penyebaran dari bisnis, data, dan jasa aplikasi arsitektur adalah ....",
+    "answerOptions": [
+      {
+        "text": "bisnis",
+        "isCorrect": false,
+        "rationale": "Arsitektur bisnis berfokus pada strategi dan proses operasional bisnis, bukan spesifikasi perangkat keras atau jaringan."
+      },
+      {
+        "text": "teknologi",
+        "isCorrect": true,
+        "rationale": "Arsitektur teknologi mendeskripsikan kapabilitas perangkat lunak sistem dan perangkat keras yang diperlukan untuk mendukung layanan bisnis, data, dan aplikasi."
+      },
+      {
+        "text": "informasi",
+        "isCorrect": false,
+        "rationale": "Arsitektur informasi berfokus pada pengelolaan serta struktur data perusahaan."
+      },
+      {
+        "text": "aplikasi",
+        "isCorrect": false,
+        "rationale": "Arsitektur aplikasi berfokus pada interaksi antar sistem aplikasi fungsional, bukan infrastruktur perangkat kerasnya."
+      }
+    ]
+  },
+  {
+    "questionNumber": 9,
+    "question": "Suatu struktur logis yang dapat diperluas untuk menggolongkan dan mengorganisasikan serangkaian konsep, metode, teknologi dan perubahan pada suatu perancangan atau proses pengolahan adalah ....",
+    "answerOptions": [
+      {
+        "text": "produk",
+        "isCorrect": false,
+        "rationale": "Produk adalah keluaran atau hasil akhir dari suatu proses produksi atau pengembangan."
+      },
+      {
+        "text": "arsitektur",
+        "isCorrect": false,
+        "rationale": "Arsitektur adalah rancangan struktur komponen sistem itu sendiri, bukan alat penggolongan metodenya."
+      },
+      {
+        "text": "framework",
+        "isCorrect": true,
+        "rationale": "Framework (kerangka kerja) adalah struktur logis yang dapat diperluas untuk mengklasifikasikan dan mengorganisasikan konsep, metode, serta teknologi dalam perancangan."
+      },
+      {
+        "text": "metode",
+        "isCorrect": false,
+        "rationale": "Metode merujuk pada prosedur atau cara sistematis untuk menyelesaikan tugas tertentu."
+      }
+    ]
+  },
+  {
+    "questionNumber": 10,
+    "question": "Sarana untuk mencapai tujuan individu atau organisasi adalah ....",
+    "answerOptions": [
+      {
+        "text": "visi",
+        "isCorrect": false,
+        "rationale": "Visi adalah gambaran kondisi masa depan yang ingin dicapai, bukan sarana atau cara mencapainya."
+      },
+      {
+        "text": "misi",
+        "isCorrect": false,
+        "rationale": "Misi adalah alasan keberadaan organisasi dan langkah umum yang dijalankan untuk mewujudkan visi."
+      },
+      {
+        "text": "strategi",
+        "isCorrect": true,
+        "rationale": "Strategi didefinisikan sebagai rencana tindakan atau sarana yang dirancang untuk mencapai tujuan individu maupun organisasi."
+      },
+      {
+        "text": "jawaban A, B, dan C salah",
+        "isCorrect": false,
+        "rationale": "Opsi C (strategi) merupakan definisi yang tepat untuk pernyataan soal."
+      }
+    ]
+  },
+  {
+    "questionNumber": 11,
+    "question": "Berikut merupakan aspek-aspek dari kerangka kerja Zachman, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "data",
+        "isCorrect": false,
+        "rationale": "Data (What) merupakan salah satu dari enam kolom aspek pada Zachman Framework."
+      },
+      {
+        "text": "proses",
+        "isCorrect": false,
+        "rationale": "Proses/Fungsi (How) merupakan kolom aspek yang menjelaskan cara kerja bisnis pada Zachman Framework."
+      },
+      {
+        "text": "aplikasi",
+        "isCorrect": true,
+        "rationale": "Aplikasi tidak termasuk dalam enam aspek kolom Zachman Framework (What/Data, How/Function, Where/Network, Who/People, When/Time, Why/Motivation)."
+      },
+      {
+        "text": "motivasi",
+        "isCorrect": false,
+        "rationale": "Motivasi (Why) merupakan kolom aspek pada Zachman Framework yang menjelaskan tujuan dan alasan bisnis."
+      }
+    ]
+  },
+  {
+    "questionNumber": 12,
+    "question": "Berikut merupakan perspektif pada kerangka kerja Zachman, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "perancang",
+        "isCorrect": false,
+        "rationale": "Perancang (Designer / Architect) adalah perspektif baris ketiga pada Zachman Framework."
+      },
+      {
+        "text": "pengembang",
+        "isCorrect": false,
+        "rationale": "Pengembang (Builder) adalah perspektif baris keempat pada Zachman Framework."
+      },
+      {
+        "text": "pengguna",
+        "isCorrect": false,
+        "rationale": "Pengguna / Pemilik (Owner) adalah perspektif baris kedua dalam representasi terjemahan Zachman Framework."
+      },
+      {
+        "text": "pengajar",
+        "isCorrect": true,
+        "rationale": "Pengajar bukan merupakan salah satu perspektif pemangku kepentingan dalam baris Zachman Framework (Planner, Owner, Designer, Builder, Subcontractor, Functioning Enterprise)."
+      }
+    ]
+  },
+  {
+    "questionNumber": 13,
+    "question": "Salah satu karakteristik kerangka kerja Zachman adalah ....",
+    "answerOptions": [
+      {
+        "text": "kerangka kerja tidak mengharuskan desainer untuk mempertimbangkan semua aspek desain",
+        "isCorrect": false,
+        "rationale": "Sebaliknya, Zachman justru membantu memastikan semua aspek dan perspektif dipertimbangkan secara komprehensif."
+      },
+      {
+        "text": "kerangka kerja Zachman memerlukan dan melibatkan pemangku kepentingan dalam desain dan pengembangan sistem",
+        "isCorrect": true,
+        "rationale": "Salah satu karakteristik utama Zachman Framework adalah pengelompokan arsitektur berdasarkan berbagai perspektif pemangku kepentingan (stakeholders) yang terlibat."
+      },
+      {
+        "text": "kerangka kerja Zachman tidak dapat memandu teknik pengumpulan data",
+        "isCorrect": false,
+        "rationale": "Zachman menyediakan taksonomi yang jelas untuk mengidentifikasi dan mengklasifikasikan kebutuhan pengumpulan data."
+      },
+      {
+        "text": "kerangka ini bersifat khusus",
+        "isCorrect": false,
+        "rationale": "Zachman Framework bersifat umum (generik/netral metodologi) sehingga dapat diterapkan pada berbagai jenis organisasi."
+      }
+    ]
+  },
+  {
+    "questionNumber": 14,
+    "question": "Kerangka kerja EAP menggunakan aspek yang sama dengan Zachman, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "data",
+        "isCorrect": false,
+        "rationale": "Aspek data (What) digunakan dalam EAP pada tahap perancangan Arsitektur Data."
+      },
+      {
+        "text": "fungsi",
+        "isCorrect": false,
+        "rationale": "Aspek fungsi/proses (How) digunakan dalam EAP pada tahap Pemodelan Bisnis dan Arsitektur Aplikasi."
+      },
+      {
+        "text": "waktu",
+        "isCorrect": true,
+        "rationale": "EAP hanya mengadopsi tiga kolom pertama dari Zachman Framework (Data/What, Fungsi/How, dan Jaringan/Where), sehingga tidak mencakup aspek Waktu (When)."
+      },
+      {
+        "text": "jaringan",
+        "isCorrect": false,
+        "rationale": "Aspek jaringan/lokasi (Where) digunakan dalam EAP pada tahap perancangan Arsitektur Teknologi."
+      }
+    ]
+  },
+  {
+    "questionNumber": 15,
+    "question": "Berikut merupakan lapisan pembangunan enterprise architecture planning, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "memahami kondisi saat ini",
+        "isCorrect": false,
+        "rationale": "Memahami kondisi saat ini (Layer 2: Pemodelan Bisnis serta Sistem dan Teknologi Saat Ini) merupakan bagian resmi dari piramida EAP."
+      },
+      {
+        "text": "memahami kondisi masa lalu",
+        "isCorrect": true,
+        "rationale": "Piramida EAP tidak memiliki lapisan untuk memahami kondisi masa lalu; fokusnya adalah kondisi saat ini dan visi masa depan."
+      },
+      {
+        "text": "mendefinisikan visi masa depan",
+        "isCorrect": false,
+        "rationale": "Mendefinisikan visi masa depan (Layer 3: Arsitektur Data, Aplikasi, dan Teknologi) merupakan lapisan inti EAP."
+      },
+      {
+        "text": "permulaan",
+        "isCorrect": false,
+        "rationale": "Permulaan / Inisiasi Perencanaan (Layer 1) adalah lapisan dasar dari pembangunan EAP."
+      }
+    ]
+  },
+  {
+    "questionNumber": 16,
+    "question": "Enterprise Architecture Planning merupakan kerangka kerja yang mendeskripsikan arsitektur berikut, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "manusia",
+        "isCorrect": true,
+        "rationale": "EAP secara spesifik mendefinisikan tiga arsitektur utama untuk mendukung bisnis, yaitu arsitektur data, aplikasi, dan teknologi, bukan arsitektur manusia."
+      },
+      {
+        "text": "data",
+        "isCorrect": false,
+        "rationale": "Arsitektur data merupakan salah satu dari tiga komponen utama arsitektur target dalam EAP."
+      },
+      {
+        "text": "aplikasi",
+        "isCorrect": false,
+        "rationale": "Arsitektur aplikasi merupakan salah satu dari tiga komponen utama yang didefinisikan dalam EAP."
+      },
+      {
+        "text": "teknologi",
+        "isCorrect": false,
+        "rationale": "Arsitektur teknologi adalah bagian dari tiga arsitektur utama yang dirumuskan dalam EAP."
+      }
+    ]
+  },
+  {
+    "questionNumber": 17,
+    "question": "Kolom pada kerangka kerja Zachman yang menjelaskan lokasi operasional dari organisasi, struktur bangunan organisasi tersebut adalah ....",
+    "answerOptions": [
+      {
+        "text": "data",
+        "isCorrect": false,
+        "rationale": "Kolom data (What) menjelaskan entitas informasi atau benda yang penting bagi bisnis."
+      },
+      {
+        "text": "fungsi",
+        "isCorrect": false,
+        "rationale": "Kolom fungsi (How) menjelaskan proses dan aktivitas operasional yang dijalankan organisasi."
+      },
+      {
+        "text": "waktu",
+        "isCorrect": false,
+        "rationale": "Kolom waktu (When) menjelaskan jadwal, siklus, dan peristiwa yang memicu aktivitas bisnis."
+      },
+      {
+        "text": "jaringan",
+        "isCorrect": true,
+        "rationale": "Kolom jaringan (Where) mendeskripsikan distribusi geografis, lokasi operasional, serta koneksi antar unit organisasi."
+      }
+    ]
+  },
+  {
+    "questionNumber": 18,
+    "question": "Tahapan pada kerangka EAP yang bertujuan untuk mengidentifikasi struktur organisasi, model fungsi bisnis, sehingga memperoleh serangkaian kegiatan bisnis adalah ....",
+    "answerOptions": [
+      {
+        "text": "pemodelan bisnis",
+        "isCorrect": true,
+        "rationale": "Pemodelan bisnis (Business Modeling) bertujuan memahami struktur organisasi dan fungsi bisnis untuk menyusun basis pengetahuan aktivitas bisnis."
+      },
+      {
+        "text": "arsitektur data",
+        "isCorrect": false,
+        "rationale": "Arsitektur data bertujuan mendefinisikan jenis-jenis data utama yang dibutuhkan untuk mendukung fungsi bisnis."
+      },
+      {
+        "text": "perencanaan awal",
+        "isCorrect": false,
+        "rationale": "Perencanaan awal (Planning Initiation) berfokus pada penentuan metodologi, ruang lingkup, tim, dan dukungan manajemen."
+      },
+      {
+        "text": "arsitektur teknologi",
+        "isCorrect": false,
+        "rationale": "Arsitektur teknologi berfokus pada penentuan platform teknologi yang diperlukan untuk mendukung lingkungan data dan aplikasi."
+      }
+    ]
+  },
+  {
+    "questionNumber": 19,
+    "question": "Dalam kerangka EAP tahapan Arsitektur data terdapat pada lapisan ....",
+    "answerOptions": [
+      {
+        "text": "permulaan",
+        "isCorrect": false,
+        "rationale": "Lapisan permulaan (Layer 1) hanya berisi tahap Inisiasi Perencanaan."
+      },
+      {
+        "text": "kondisi enterprise saat ini",
+        "isCorrect": false,
+        "rationale": "Lapisan kondisi saat ini (Layer 2) berisi Pemodelan Bisnis serta Sistem dan Teknologi Saat Ini."
+      },
+      {
+        "text": "rencana enterprise di masa depan",
+        "isCorrect": true,
+        "rationale": "Arsitektur Data, Arsitektur Aplikasi, dan Arsitektur Teknologi berada pada Layer 3 yang mendefinisikan rencana visi enterprise di masa depan."
+      },
+      {
+        "text": "rencana pencapaian",
+        "isCorrect": false,
+        "rationale": "Lapisan rencana pencapaian (Layer 4) berisi Rencana Implementasi / Migrasi."
+      }
+    ]
+  },
+  {
+    "questionNumber": 20,
+    "question": "Perspektif pada kerangka kerja Zachman yang menetapkan model semantik keterhubungan bisnis antara komponen-komponen bisnis adalah....",
+    "answerOptions": [
+      {
+        "text": "perancang",
+        "isCorrect": false,
+        "rationale": "Perspektif perancang (Designer) menghasilkan model logis sistem (System Model), bukan model semantik bisnis."
+      },
+      {
+        "text": "pengembang",
+        "isCorrect": false,
+        "rationale": "Perspektif pengembang (Builder) menghasilkan model fisik teknologi (Technology Model)."
+      },
+      {
+        "text": "pengguna",
+        "isCorrect": false,
+        "rationale": "Dalam padanan istilah Zachman di modul ini, perspektif pengguna merujuk pada tingkat operasional atau baris yang berbeda dengan pemilik."
+      },
+      {
+        "text": "pemilik",
+        "isCorrect": true,
+        "rationale": "Perspektif pemilik (Owner / Enterprise Model) menetapkan model semantik konseptual yang menggambarkan keterhubungan komponen-komponen bisnis organisasi."
+      }
+    ]
+  },
+  {
+    "questionNumber": 21,
+    "question": "Berikut merupakan domain besar arsitektur TOGAF, kecuali arsitektur ....",
+    "answerOptions": [
+      {
+        "text": "bisnis",
+        "isCorrect": false,
+        "rationale": "Arsitektur bisnis adalah salah satu dari empat domain utama arsitektur dalam TOGAF."
+      },
+      {
+        "text": "data",
+        "isCorrect": false,
+        "rationale": "Arsitektur data termasuk dalam empat domain utama arsitektur TOGAF (BDAT)."
+      },
+      {
+        "text": "teknologi",
+        "isCorrect": false,
+        "rationale": "Arsitektur teknologi adalah domain keempat dalam empat domain arsitektur TOGAF."
+      },
+      {
+        "text": "finansial",
+        "isCorrect": true,
+        "rationale": "Finansial bukan merupakan domain arsitektur TOGAF; empat domain utamanya adalah Bisnis, Data, Aplikasi, dan Teknologi (BDAT)."
+      }
+    ]
+  },
+  {
+    "questionNumber": 22,
+    "question": "Beberapa kelebihan arsitektur enterprise TOGAF, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "memiliki template standar berupa blok diagram",
+        "isCorrect": true,
+        "rationale": "TOGAF bersifat fleksibel dan tidak memaksakan penggunaan satu template blok diagram baku tertentu (berbeda dengan kerangka kerja lain yang lebih kaku)."
+      },
+      {
+        "text": "bersifat open standard",
+        "isCorrect": false,
+        "rationale": "TOGAF dikembangkan oleh The Open Group dan merupakan standar terbuka yang bebas digunakan organisasi."
+      },
+      {
+        "text": "sistematis",
+        "isCorrect": false,
+        "rationale": "TOGAF memiliki siklus metode pengembangan (ADM) yang terstruktur dan sistematis."
+      },
+      {
+        "text": "memberikan best practice",
+        "isCorrect": false,
+        "rationale": "TOGAF menyediakan panduan praktik terbaik yang teruji untuk pengembangan arsitektur enterprise."
+      }
+    ]
+  },
+  {
+    "questionNumber": 23,
+    "question": "Bagian yang menggambarkan metode pengembangan arsitektur TOGAF untuk mengembangkan arsitektur perusahaan adalah ....",
+    "answerOptions": [
+      {
+        "text": "pendahuluan",
+        "isCorrect": false,
+        "rationale": "Bagian pendahuluan hanya memperkenalkan konsep dasar dan struktur dokumentasi TOGAF."
+      },
+      {
+        "text": "kerangka konten arsitektur",
+        "isCorrect": false,
+        "rationale": "Architecture Content Framework menjelaskan struktur produk kerja (deliverables, artifacts, building blocks) yang dihasilkan."
+      },
+      {
+        "text": "metode pengembangan arsotektur",
+        "isCorrect": true,
+        "rationale": "Architecture Development Method (ADM) adalah bagian inti TOGAF yang menjelaskan proses langkah demi langkah untuk mengembangkan arsitektur perusahaan."
+      },
+      {
+        "text": "enterprise continuum",
+        "isCorrect": false,
+        "rationale": "Enterprise Continuum adalah repositori virtual untuk mengklasifikasikan aset arsitektur dari yang umum hingga spesifik."
+      }
+    ]
+  },
+  {
+    "questionNumber": 24,
+    "question": "Pengembangan arsitektur yang dilakukan diharapkan mendukung seluruh bagian organisasi, termasuk unit-unit organisasi yang membutuhkan, merupakan prinsip ....",
+    "answerOptions": [
+      {
+        "text": "arsitektur",
+        "isCorrect": false,
+        "rationale": "Prinsip arsitektur berfokus pada standar teknis dan konsistensi rancangan arsitektur."
+      },
+      {
+        "text": "enterprise",
+        "isCorrect": true,
+        "rationale": "Prinsip enterprise menegaskan bahwa pengembangan arsitektur harus mendukung seluruh bagian dan unit organisasi secara menyeluruh demi kepentingan perusahaan."
+      },
+      {
+        "text": "teknologi",
+        "isCorrect": false,
+        "rationale": "Prinsip teknologi berkaitan dengan pemilihan platform, interoperabilitas, dan standar perangkat keras/lunak."
+      },
+      {
+        "text": "aplikasi",
+        "isCorrect": false,
+        "rationale": "Prinsip aplikasi berfokus pada kemudahan penggunaan dan kemandirian aplikasi terhadap teknologi tertentu."
+      }
+    ]
+  },
+  {
+    "questionNumber": 25,
+    "question": "Produk hasil pengembangan arsitektur yang lebih rinci menggambarkan aspek arsitektur dari sudut pandang tertentu adalah ....",
+    "answerOptions": [
+      {
+        "text": "hasil kerja",
+        "isCorrect": false,
+        "rationale": "Hasil kerja (Deliverable) adalah produk kerja yang disepakati secara kontraktual dan ditinjau secara formal."
+      },
+      {
+        "text": "artefak",
+        "isCorrect": true,
+        "rationale": "Artefak (Artifact) adalah produk hasil kerja arsitektur yang menggambarkan aspek arsitektur secara lebih rinci dari sudut pandang tertentu (berupa katalog, matriks, atau diagram)."
+      },
+      {
+        "text": "building block",
+        "isCorrect": false,
+        "rationale": "Building block adalah paket fungsionalitas yang didefinisikan untuk memenuhi kebutuhan bisnis dan dapat digunakan kembali."
+      },
+      {
+        "text": "framework",
+        "isCorrect": false,
+        "rationale": "Framework adalah kerangka acuan keseluruhan, bukan produk hasil pengembangan rinci."
+      }
+    ]
+  },
+  {
+    "questionNumber": 26,
+    "question": "Kerangka konten arsitektur TOGAF menggunakan tiga kategori berikut untuk menggambarkan jenis produk kerja arsitektur dalam konteks penggunaan, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "hasil kerja",
+        "isCorrect": false,
+        "rationale": "Hasil kerja (Deliverable) termasuk dalam tiga kategori produk kerja Architecture Content Framework."
+      },
+      {
+        "text": "artefak",
+        "isCorrect": false,
+        "rationale": "Artefak (Artifact) adalah kategori kedua dari produk kerja dalam TOGAF."
+      },
+      {
+        "text": "building block",
+        "isCorrect": false,
+        "rationale": "Building block adalah kategori ketiga yang mewakili komponen kapabilitas dalam TOGAF."
+      },
+      {
+        "text": "framework",
+        "isCorrect": true,
+        "rationale": "Framework bukan kategori produk kerja; tiga kategori produk kerja TOGAF adalah Deliverable (hasil kerja), Artifact (artefak), dan Building Block."
+      }
+    ]
+  },
+  {
+    "questionNumber": 27,
+    "question": "Kerangka konten arsitektur yang terdiri dari komponen-komponen yang mewakili kapabilitas perusahaan adalah ....",
+    "answerOptions": [
+      {
+        "text": "hasil kerja",
+        "isCorrect": false,
+        "rationale": "Hasil kerja adalah dokumen keluaran formal proyek arsitektur."
+      },
+      {
+        "text": "artefak",
+        "isCorrect": false,
+        "rationale": "Artefak adalah representasi rinci sudut pandang arsitektur seperti katalog atau diagram."
+      },
+      {
+        "text": "building block",
+        "isCorrect": true,
+        "rationale": "Building block adalah komponen kapabilitas bisnis, TI, atau arsitektur yang dapat dikombinasikan dengan komponen lain untuk membentuk arsitektur utuh."
+      },
+      {
+        "text": "framework",
+        "isCorrect": false,
+        "rationale": "Framework adalah struktur kerangka kerja secara umum."
+      }
+    ]
+  },
+  {
+    "questionNumber": 28,
+    "question": "Hasil kerja yang mendokumentasikan deskripsi arsitektur adalah ....",
+    "answerOptions": [
+      {
+        "text": "dokumen definisi arsitektur",
+        "isCorrect": true,
+        "rationale": "Architecture Definition Document (Dokumen Definisi Arsitektur) adalah deliverable utama yang mendokumentasikan seluruh deskripsi arsitektur baseline dan target."
+      },
+      {
+        "text": "dokumen kontrak",
+        "isCorrect": false,
+        "rationale": "Dokumen kontrak (Architecture Contract) berisi kesepakatan tata kelola antara pengembang dan sponsor arsitektur."
+      },
+      {
+        "text": "project charter",
+        "isCorrect": false,
+        "rationale": "Project charter adalah dokumen pengesahan dimulainya suatu proyek."
+      },
+      {
+        "text": "manual guide",
+        "isCorrect": false,
+        "rationale": "Manual guide adalah panduan penggunaan sistem bagi pengguna akhir."
+      }
+    ]
+  },
+  {
+    "questionNumber": 29,
+    "question": "Tujuan fase pendahuluan pada metode pengembangan arsitektur TOGAF adalah ....",
+    "answerOptions": [
+      {
+        "text": "memastikan bahwa kemampuan arsitektur perusahaan memenuhi persyaratan saat ini",
+        "isCorrect": false,
+        "rationale": "Pernyataan ini berkaitan dengan penilaian kapabilitas pada fase Visi Arsitektur."
+      },
+      {
+        "text": "membangun kontrak arsitektur",
+        "isCorrect": false,
+        "rationale": "Membangun kontrak arsitektur dilakukan pada Fase G (Tata Kelola Implementasi)."
+      },
+      {
+        "text": "untuk merumuskan rekomendasi dari tiap-tiap proyek implementasi",
+        "isCorrect": false,
+        "rationale": "Perumusan rekomendasi proyek implementasi dilakukan pada Fase E (Peluang & Solusi)."
+      },
+      {
+        "text": "mengidentifikasi unsur-unsur organisasi perusahaan yang dipengaruhi oleh kemampuan arsitektur",
+        "isCorrect": true,
+        "rationale": "Fase Pendahuluan (Preliminary Phase) bertujuan menyiapkan kapabilitas arsitektur dan mengidentifikasi unit-unit organisasi yang akan terdampak oleh pengembangan arsitektur."
+      }
+    ]
+  },
+  {
+    "questionNumber": 30,
+    "question": "Tujuan fase manajemen persyaratan pada arsitektur enterprise TOGAF adalah ....",
+    "answerOptions": [
+      {
+        "text": "memastikan bahwa kemampuan arsitektur perusahaan memenuhi persyaratan saat ini",
+        "isCorrect": false,
+        "rationale": "Hal ini merupakan bagian dari evaluasi kapabilitas organisasi pada tahap awal perencanaan."
+      },
+      {
+        "text": "mengelola persyaratan arsitektur yang diidentifikasi selama eksekusi siklus atau fase ADM",
+        "isCorrect": true,
+        "rationale": "Requirements Management berada di pusat siklus ADM untuk memastikan setiap persyaratan arsitektur yang muncul di seluruh fase dikelola, divalidasi, dan dilacak secara berkelanjutan."
+      },
+      {
+        "text": "mengidentifikasi unsur-unsur organisasi perusahaan yang dipengaruhi oleh kemampuan arsitektur",
+        "isCorrect": false,
+        "rationale": "Ini adalah tujuan dari Fase Pendahuluan (Preliminary Phase)."
+      },
+      {
+        "text": "membangun kontrak arsitektur",
+        "isCorrect": false,
+        "rationale": "Pembangunan kontrak arsitektur merupakan aktivitas pada Fase G."
+      }
+    ]
+  },
+  {
+    "questionNumber": 31,
+    "question": "Berikut merupakan artefak pada arsitektur TOGAF, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "katalog",
+        "isCorrect": false,
+        "rationale": "Katalog (daftar entitas/building block) adalah salah satu dari tiga jenis artefak TOGAF."
+      },
+      {
+        "text": "matriks",
+        "isCorrect": false,
+        "rationale": "Matriks (tabel hubungan antar entitas) adalah salah satu dari tiga jenis artefak TOGAF."
+      },
+      {
+        "text": "diagram",
+        "isCorrect": false,
+        "rationale": "Diagram (representasi visual) adalah jenis artefak ketiga dalam TOGAF."
+      },
+      {
+        "text": "project charter",
+        "isCorrect": true,
+        "rationale": "Project charter bukan termasuk tiga kategori artefak TOGAF (Katalog, Matriks, dan Diagram)."
+      }
+    ]
+  },
+  {
+    "questionNumber": 32,
+    "question": "Berikut ini merupakan isi dari dokumen definisi arsitektur, kecuali arsitektur ....",
+    "answerOptions": [
+      {
+        "text": "bisnis milestone",
+        "isCorrect": true,
+        "rationale": "Architecture Definition Document berisi arsitektur baseline dan arsitektur target (bisnis, data, aplikasi, teknologi), sedangkan milestone transisi didokumentasikan dalam Architecture Roadmap."
+      },
+      {
+        "text": "bisnis baseline",
+        "isCorrect": false,
+        "rationale": "Arsitektur bisnis baseline merupakan komponen inti yang dimuat dalam Dokumen Definisi Arsitektur."
+      },
+      {
+        "text": "bisnis target",
+        "isCorrect": false,
+        "rationale": "Arsitektur bisnis target merupakan komponen utama dalam Dokumen Definisi Arsitektur."
+      },
+      {
+        "text": "teknologi baseline",
+        "isCorrect": false,
+        "rationale": "Arsitektur teknologi baseline termasuk bagian dari isi Dokumen Definisi Arsitektur."
+      }
+    ]
+  },
+  {
+    "questionNumber": 33,
+    "question": "Repositori Arsitektur, terdiri dari ....",
+    "answerOptions": [
+      {
+        "text": "deskripsi masalah",
+        "isCorrect": false,
+        "rationale": "Deskripsi masalah merupakan bagian dari dokumen Statement of Architecture Work, bukan komponen utama Architecture Repository."
+      },
+      {
+        "text": "tujuan pernyataan karya arsitektur",
+        "isCorrect": false,
+        "rationale": "Tujuan pernyataan karya arsitektur adalah isi dari dokumen Statement of Architecture Work."
+      },
+      {
+        "text": "building block yang dapat digunakan kembali",
+        "isCorrect": true,
+        "rationale": "Repositori Arsitektur menyimpan berbagai aset arsitektur, termasuk Architecture Landscape, Reference Library, Governance Log, dan Building Blocks yang dapat digunakan kembali (reusable building blocks)."
+      },
+      {
+        "text": "tampilan ringkasan",
+        "isCorrect": false,
+        "rationale": "Tampilan ringkasan bukan komponen struktural dari Repositori Arsitektur TOGAF."
+      }
+    ]
+  },
+  {
+    "questionNumber": 34,
+    "question": "Langkah-langkah dalam Fase C - arsitektur aplikasi sebagai berikut, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "mengembangkan deskripsi arsitektur aplikasi baseline",
+        "isCorrect": false,
+        "rationale": "Pengembangan deskripsi arsitektur aplikasi baseline adalah langkah wajib pada Fase C bagian Arsitektur Aplikasi."
+      },
+      {
+        "text": "membuat model arsitektur",
+        "isCorrect": false,
+        "rationale": "Pembuatan model arsitektur dilakukan untuk memetakan struktur aplikasi yang dibutuhkan."
+      },
+      {
+        "text": "mengembangkan deskripsi arsitektur data baseline",
+        "isCorrect": true,
+        "rationale": "Pengembangan deskripsi arsitektur data baseline merupakan langkah pada Fase C bagian Arsitektur Data, bukan Arsitektur Aplikasi."
+      },
+      {
+        "text": "melakukan analisis gap dan membuat laporan",
+        "isCorrect": false,
+        "rationale": "Analisis gap antara arsitektur aplikasi baseline dan target merupakan langkah standar pada Fase C Arsitektur Aplikasi."
+      }
+    ]
+  },
+  {
+    "questionNumber": 35,
+    "question": "Fase-fase dalam metode pengembangan arsitektur TOGAF, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "visi arsitektur, arsitektur bisnis, arsitektur sistem informasi, arsitektur teknologi",
+        "isCorrect": false,
+        "rationale": "Keempatnya merupakan fase berurutan (Fase A, B, C, dan D) dalam TOGAF ADM."
+      },
+      {
+        "text": "arsitektur bisnis, arsitektur sistem informasi, misi arsitektur, arsitektur teknologi",
+        "isCorrect": true,
+        "rationale": "Dalam TOGAF ADM tidak terdapat fase bernama 'misi arsitektur' (yang ada adalah Fase A: Visi Arsitektur)."
+      },
+      {
+        "text": "peluang dan solusi, arsitektur bisnis, arsitektur sistem informasi, arsitektur teknologi",
+        "isCorrect": false,
+        "rationale": "Semuanya merupakan nama fase resmi dalam siklus TOGAF ADM (Fase E, B, C, dan D)."
+      },
+      {
+        "text": "manajemen perubahan arsitektur, arsitektur bisnis, arsitektur sistem informasi, arsitektur teknologi",
+        "isCorrect": false,
+        "rationale": "Semuanya merupakan fase resmi dalam siklus TOGAF ADM (Fase H, B, C, dan D)."
+      }
+    ]
+  },
+  {
+    "questionNumber": 36,
+    "question": "Keterlibatan pemangku kepentingan pada tahap Visi Arsitektur dimaksudkan untuk ....",
+    "answerOptions": [
+      {
+        "text": "mengidentifikasi lokasi yang diperlukan",
+        "isCorrect": false,
+        "rationale": "Identifikasi lokasi operasional lebih terkait dengan pemetaan bisnis atau arsitektur teknologi."
+      },
+      {
+        "text": "menentukan cara memasang perangkat jaringan",
+        "isCorrect": false,
+        "rationale": "Pemasangan perangkat jaringan adalah detail teknis implementasi pada Fase D atau G."
+      },
+      {
+        "text": "menentukan spesifikasi personil yang membangun aplikasi",
+        "isCorrect": false,
+        "rationale": "Spesifikasi tim teknis pembangunan aplikasi ditentukan pada tahap perencanaan migrasi atau implementasi."
+      },
+      {
+        "text": "mengidentifikasi batasan terhadap proses pengembangan arsitektur yang diperlukan",
+        "isCorrect": true,
+        "rationale": "Pada Fase A (Visi Arsitektur), pelibatan pemangku kepentingan bertujuan mengidentifikasi kebutuhan, kekhawatiran (concerns), serta batasan-batasan (constraints) terhadap pengembangan arsitektur."
+      }
+    ]
+  },
+  {
+    "questionNumber": 37,
+    "question": "Risiko yang muncul setelah penerapan tindakan mitigasi adalah ....",
+    "answerOptions": [
+      {
+        "text": "risiko awal",
+        "isCorrect": false,
+        "rationale": "Risiko awal (initial risk) adalah tingkat risiko yang teridentifikasi sebelum adanya tindakan pengendalian atau mitigasi."
+      },
+      {
+        "text": "risiko sebelum dilakukan mitigasi",
+        "isCorrect": false,
+        "rationale": "Ini adalah definisi dari risiko awal (initial risk)."
+      },
+      {
+        "text": "risiko residual",
+        "isCorrect": true,
+        "rationale": "Risiko residual (residual risk) adalah sisa risiko yang masih ada setelah upaya mitigasi atau pengendalian diterapkan."
+      },
+      {
+        "text": "jawaban A, B, dan C salah",
+        "isCorrect": false,
+        "rationale": "Opsi C (risiko residual) adalah jawaban yang tepat."
+      }
+    ]
+  },
+  {
+    "questionNumber": 38,
+    "question": "Menyusun rekomendasi untuk pelaksanaan tata kelola implementasi yang sudah dilakukan, dilakukan pada fase ....",
+    "answerOptions": [
+      {
+        "text": "G",
+        "isCorrect": true,
+        "rationale": "Fase G (Tata Kelola Implementasi / Implementation Governance) bertugas memberikan pengawasan arsitektural serta menyusun rekomendasi tata kelola atas implementasi yang berjalan."
+      },
+      {
+        "text": "C",
+        "isCorrect": false,
+        "rationale": "Fase C berfokus pada perancangan Arsitektur Sistem Informasi (Data dan Aplikasi)."
+      },
+      {
+        "text": "D",
+        "isCorrect": false,
+        "rationale": "Fase D berfokus pada perancangan Arsitektur Teknologi."
+      },
+      {
+        "text": "B",
+        "isCorrect": false,
+        "rationale": "Fase B berfokus pada perancangan Arsitektur Bisnis."
+      }
+    ]
+  },
+  {
+    "questionNumber": 39,
+    "question": "Memastikan kerangka tata kelola arsitektur dijalankan merupakan tujuan dari fase ....",
+    "answerOptions": [
+      {
+        "text": "G",
+        "isCorrect": false,
+        "rationale": "Fase G berfokus pada tata kelola implementasi proyek solusi terhadap arsitektur."
+      },
+      {
+        "text": "H",
+        "isCorrect": true,
+        "rationale": "Fase H (Manajemen Perubahan Arsitektur) bertujuan memastikan bahwa kerangka tata kelola arsitektur terus dijalankan dan siklus hidup arsitektur terpelihara."
+      },
+      {
+        "text": "D",
+        "isCorrect": false,
+        "rationale": "Fase D berfokus pada pengembangan Arsitektur Teknologi."
+      },
+      {
+        "text": "E",
+        "isCorrect": false,
+        "rationale": "Fase E berfokus pada identifikasi Peluang dan Solusi implementasi."
+      }
+    ]
+  },
+  {
+    "questionNumber": 40,
+    "question": "Pada metode pengembangan arsitektur TOGAF, penilaian kapabilitas terdiri dari kapabilitas ....",
+    "answerOptions": [
+      {
+        "text": "bisnis dan kapabilitas personil",
+        "isCorrect": false,
+        "rationale": "Penilaian kapabilitas TOGAF tidak membagi kategorinya menjadi bisnis dan personil saja."
+      },
+      {
+        "text": "bisnis dan kapabilitas teknologi informasi",
+        "isCorrect": true,
+        "rationale": "Dalam TOGAF ADM (khususnya Fase A), penilaian kesiapan dan kapabilitas mencakup penilaian kapabilitas bisnis dan kapabilitas teknologi informasi organisasi."
+      },
+      {
+        "text": "personil dan kapabilitas teknologi informasi",
+        "isCorrect": false,
+        "rationale": "Kapabilitas personil merupakan bagian dari aspek pendukung, bukan pasangan utama kategori penilaian kapabilitas TOGAF."
+      },
+      {
+        "text": "sumberdaya dan kapabilitas teknologi informasi",
+        "isCorrect": false,
+        "rationale": "Pasangan kategori utama dalam penilaian kapabilitas TOGAF adalah kapabilitas bisnis dan kapabilitas TI."
+      }
+    ]
+  },
+  {
+    "questionNumber": 41,
+    "question": "Berikut merupakan model pengembangan sistem SDLC, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "agile",
+        "isCorrect": false,
+        "rationale": "Agile adalah salah satu model metodologi pengembangan perangkat lunak dalam SDLC."
+      },
+      {
+        "text": "waterfall",
+        "isCorrect": false,
+        "rationale": "Waterfall adalah model SDLC klasik yang berjalan secara sekuensial."
+      },
+      {
+        "text": "spiral",
+        "isCorrect": false,
+        "rationale": "Spiral adalah model pengembangan sistem SDLC yang menggabungkan iterasi dengan analisis risiko."
+      },
+      {
+        "text": "decision support system",
+        "isCorrect": true,
+        "rationale": "Decision Support System (DSS) adalah jenis sistem informasi pendukung keputusan manajemen, bukan model metodologi pengembangan sistem (SDLC)."
+      }
+    ]
+  },
+  {
+    "questionNumber": 42,
+    "question": "Suatu pendekatan yang menggunakan teknik statistik untuk menganalisis hasil-hasil bisnis dan mencari relasi yang tersembunyi adalah ....",
+    "answerOptions": [
+      {
+        "text": "simulasi",
+        "isCorrect": false,
+        "rationale": "Simulasi adalah teknik pemodelan untuk meniru perilaku sistem nyata dalam berbagai skenario."
+      },
+      {
+        "text": "agile",
+        "isCorrect": false,
+        "rationale": "Agile adalah kerangka kerja pengembangan perangkat lunak yang bersifat iteratif."
+      },
+      {
+        "text": "data mining",
+        "isCorrect": true,
+        "rationale": "Data mining adalah proses ekstraksi pola dan hubungan tersembunyi dari kumpulan data besar menggunakan teknik statistik, matematika, dan kecerdasan buatan."
+      },
+      {
+        "text": "waterfall",
+        "isCorrect": false,
+        "rationale": "Waterfall adalah metode pengembangan perangkat lunak berurutan."
+      }
+    ]
+  },
+  {
+    "questionNumber": 43,
+    "question": "Sistem informasi yang dapat membantu pengambil keputusan dengan menyediakan informasi, model atau perangkat untuk menganalisis informasi ....",
+    "answerOptions": [
+      {
+        "text": "decision support system",
+        "isCorrect": true,
+        "rationale": "Decision Support System (DSS) dirancang khusus untuk membantu pengambilan keputusan semi-terstruktur dengan menyediakan data, model analitis, dan perangkat analisis."
+      },
+      {
+        "text": "executif information system",
+        "isCorrect": false,
+        "rationale": "Executive Information System (EIS) lebih berfokus pada penyajian ringkasan indikator kinerja utama bagi eksekutif tingkat puncak."
+      },
+      {
+        "text": "transaction processing system",
+        "isCorrect": false,
+        "rationale": "Transaction Processing System (TPS) berfungsi mencatat dan memproses transaksi rutin harian, bukan menganalisis model keputusan."
+      },
+      {
+        "text": "jawaban A, B, dan C benar",
+        "isCorrect": false,
+        "rationale": "TPS tidak menyediakan model atau perangkat analisis pengambilan keputusan, sehingga opsi D salah."
+      }
+    ]
+  },
+  {
+    "questionNumber": 44,
+    "question": "Sistem yang terdiri dari kumpulan manusia, prosedur, perangkat lunak, basis data dan perangkat yang terorganisir adalah ....",
+    "answerOptions": [
+      {
+        "text": "relational database management system",
+        "isCorrect": false,
+        "rationale": "RDBMS adalah perangkat lunak khusus untuk mengelola basis data relasional."
+      },
+      {
+        "text": "management information system",
+        "isCorrect": true,
+        "rationale": "Management Information System (MIS) didefinisikan sebagai kumpulan terorganisir dari manusia, prosedur, perangkat lunak, basis data, dan perangkat keras untuk menyediakan informasi rutin bagi manajer."
+      },
+      {
+        "text": "transaction processing system",
+        "isCorrect": false,
+        "rationale": "TPS berfokus secara spesifik pada pencatatan dan eksekusi transaksi bisnis harian."
+      },
+      {
+        "text": "jawaban A, B, dan C salah",
+        "isCorrect": false,
+        "rationale": "Opsi B (management information system) adalah definisi yang sesuai dengan pernyataan soal."
+      }
+    ]
+  },
+  {
+    "questionNumber": 45,
+    "question": "Sistem informasi memiliki peran berikut, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "mendukung proses dan operasi bisnis",
+        "isCorrect": false,
+        "rationale": "Mendukung proses dan operasi bisnis merupakan peran dasar sistem informasi dalam organisasi."
+      },
+      {
+        "text": "mendukung berbagai strategi untuk keunggulan kompetitif",
+        "isCorrect": false,
+        "rationale": "Sistem informasi berperan strategis dalam menciptakan keunggulan kompetitif perusahaan."
+      },
+      {
+        "text": "menggantikan fungsi manajer",
+        "isCorrect": true,
+        "rationale": "Sistem informasi berperan membantu dan mendukung manajer dalam mengambil keputusan, bukan menggantikan peran serta tanggung jawab manajer."
+      },
+      {
+        "text": "mendukung pengambilan keputusan dalam bisnis",
+        "isCorrect": false,
+        "rationale": "Menyediakan informasi untuk mendukung pengambilan keputusan adalah salah satu peran utama sistem informasi."
+      }
+    ]
+  },
+  {
+    "questionNumber": 46,
+    "question": "Informasi yang berkualitas memiliki ciri berikut ....",
+    "answerOptions": [
+      {
+        "text": "akurat, relevan, mahal, lengkap",
+        "isCorrect": false,
+        "rationale": "Informasi yang berkualitas seharusnya ekonomis/efisien, bukan mahal."
+      },
+      {
+        "text": "akurat, relevan, tepat waktu, lengkap",
+        "isCorrect": true,
+        "rationale": "Empat dimensi utama kualitas informasi menurut konsep sistem informasi adalah akurat (accurate), relevan (relevant), tepat waktu (timely), dan lengkap (complete)."
+      },
+      {
+        "text": "akurat, relevan, tepat waktu, dari banyak sumber",
+        "isCorrect": false,
+        "rationale": "Berasal dari banyak sumber bukan merupakan syarat baku kualitas informasi."
+      },
+      {
+        "text": "akurat, murah, tepat waktu, lengkap",
+        "isCorrect": false,
+        "rationale": "Ciri 'murah' tidak menggantikan syarat utama 'relevan' dalam kriteria informasi berkualitas."
+      }
+    ]
+  },
+  {
+    "questionNumber": 47,
+    "question": "Informasi yang tidak mengikuti suatu format tertentu adalah ....",
+    "answerOptions": [
+      {
+        "text": "structured information",
+        "isCorrect": false,
+        "rationale": "Structured information adalah informasi yang terorganisir dalam format baku seperti tabel basis data."
+      },
+      {
+        "text": "unstructured information",
+        "isCorrect": true,
+        "rationale": "Unstructured information adalah informasi yang tidak memiliki model data atau format baku tertentu (misalnya teks bebas, email, audio, atau video)."
+      },
+      {
+        "text": "persistent information",
+        "isCorrect": false,
+        "rationale": "Persistent information merujuk pada data yang tersimpan secara permanen di media penyimpanan."
+      },
+      {
+        "text": "exchanged information",
+        "isCorrect": false,
+        "rationale": "Exchanged information merujuk pada informasi yang dipertukarkan antar sistem atau pihak."
+      }
+    ]
+  },
+  {
+    "questionNumber": 48,
+    "question": "Suatu mekanisme pengendalian pada suatu sistem adalah ....",
+    "answerOptions": [
+      {
+        "text": "feedback",
+        "isCorrect": true,
+        "rationale": "Feedback (umpan balik) adalah mekanisme pengendalian dalam suatu sistem yang menggunakan informasi keluaran untuk mengevaluasi dan menyesuaikan input atau proses."
+      },
+      {
+        "text": "proses",
+        "isCorrect": false,
+        "rationale": "Proses adalah aktivitas transformasi yang mengubah input menjadi output."
+      },
+      {
+        "text": "input",
+        "isCorrect": false,
+        "rationale": "Input adalah elemen data atau sumber daya yang dimasukkan ke dalam sistem untuk diproses."
+      },
+      {
+        "text": "output",
+        "isCorrect": false,
+        "rationale": "Output adalah hasil akhir yang dikeluarkan oleh sistem setelah melalui tahapan proses."
+      }
+    ]
+  },
+  {
+    "questionNumber": 49,
+    "question": "Sistem informasi terdiri dari beberapa komponen, di antaranya adalah ....",
+    "answerOptions": [
+      {
+        "text": "software, hardware, prosedur, data, manusia",
+        "isCorrect": false,
+        "rationale": "Opsi ini benar, namun karena opsi B dan C juga berisi komponen valid sistem informasi, maka pilihan yang paling menyeluruh adalah D."
+      },
+      {
+        "text": "manusia, data, software, informasi, hardware",
+        "isCorrect": false,
+        "rationale": "Opsi ini memuat komponen yang valid, tetapi belum mencakup opsi A dan C yang juga benar."
+      },
+      {
+        "text": "software, jaringan, prosedur, manusia, informasi",
+        "isCorrect": false,
+        "rationale": "Opsi ini memuat komponen yang valid, tetapi belum mencakup opsi A dan B yang juga benar."
+      },
+      {
+        "text": "jawaban A, B, dan C benar",
+        "isCorrect": true,
+        "rationale": "Seluruh elemen yang disebutkan pada opsi A, B, dan C (hardware, software, data/informasi, prosedur, jaringan, dan manusia) merupakan komponen penyusun sistem informasi."
+      }
+    ]
+  },
+  {
+    "questionNumber": 50,
+    "question": "Klasifikasi sistem informasi berdasarkan dukungan yang tersedia terdiri dari, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "Sistem Pemrosesan Transaksi",
+        "isCorrect": false,
+        "rationale": "Sistem Pemrosesan Transaksi (TPS) adalah klasifikasi sistem informasi yang mendukung operasi transaksi harian."
+      },
+      {
+        "text": "Sistem Pendukung Keputusan",
+        "isCorrect": false,
+        "rationale": "Sistem Pendukung Keputusan (DSS) adalah klasifikasi sistem informasi yang mendukung pengambilan keputusan manajerial."
+      },
+      {
+        "text": "Sistem Informasi Eksekutif",
+        "isCorrect": false,
+        "rationale": "Sistem Informasi Eksekutif (EIS) adalah klasifikasi sistem informasi yang mendukung kebutuhan informasi strategis eksekutif puncak."
+      },
+      {
+        "text": "Sistem Informasi Operasional",
+        "isCorrect": true,
+        "rationale": "Berdasarkan dukungan yang tersedia pada klasifikasi sistem informasi (seperti TPS, MIS, DSS, EIS, Office Automation System), 'Sistem Informasi Operasional' bukan merupakan nama klasifikasi spesifik dalam daftar tersebut."
+      }
+    ]
+  },
+{
+    "questionNumber": 51,
+    "question": "Berikut merupakan kerangka kerja Porter’s Five Forces Factor, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "positioning strategy berdasarkan cost leadership",
+        "isCorrect": false,
+        "rationale": "Cost leadership (keunggulan biaya) merupakan salah satu strategi penentuan posisi bersaing (positioning strategy) generik yang diperkenalkan oleh Michael Porter."
+      },
+      {
+        "text": "positioning strategy berdasarkan differentiation",
+        "isCorrect": false,
+        "rationale": "Differentiation (diferensiasi) merupakan salah satu dari tiga strategi generik Porter dalam menghadapi lima kekuatan persaingan industri."
+      },
+      {
+        "text": "positioning strategy berdasarkan reactor strategy",
+        "isCorrect": true,
+        "rationale": "Reactor strategy merupakan kategori strategi dalam tipologi Miles dan Snow (bersama Prospector, Defender, dan Analyzer), bukan bagian dari kerangka kerja strategi bersaing Michael Porter."
+      },
+      {
+        "text": "positioning strategy berdasarkan business focus strategy",
+        "isCorrect": false,
+        "rationale": "Business focus strategy (strategi fokus) merupakan bagian dari strategi generik Porter untuk menyasar segmen pasar tertentu secara spesifik."
+      }
+    ]
+  },
+  {
+    "questionNumber": 52,
+    "question": "Serangkaian langkah yang harus dilalui untuk dapat mencapai cita-cita yang diharapkan oleh organisasi adalah ....",
+    "answerOptions": [
+      {
+        "text": "visi",
+        "isCorrect": false,
+        "rationale": "Visi adalah cita-cita atau gambaran kondisi masa depan yang diharapkan oleh organisasi, bukan serangkaian langkah untuk mencapainya."
+      },
+      {
+        "text": "misi",
+        "isCorrect": true,
+        "rationale": "Misi adalah penjabaran tujuan umum dan serangkaian langkah/tindakan utama yang harus dilalui organisasi untuk mewujudkan visinya."
+      },
+      {
+        "text": "sasaran",
+        "isCorrect": false,
+        "rationale": "Sasaran (objectives/goals) adalah target spesifik dan terukur yang ingin dicapai dalam jangka waktu tertentu."
+      },
+      {
+        "text": "jawaban A, B, dan C salah",
+        "isCorrect": false,
+        "rationale": "Opsi B (misi) merupakan definisi yang tepat sesuai materi perencanaan strategis dalam modul."
+      }
+    ]
+  },
+  {
+    "questionNumber": 53,
+    "question": "Alat untuk mengaudit lingkungan eksternal ....",
+    "answerOptions": [
+      {
+        "text": "Matriks IFE",
+        "isCorrect": false,
+        "rationale": "Matriks IFE (Internal Factor Evaluation) digunakan untuk mengevaluasi kekuatan dan kelemahan dari lingkungan internal organisasi."
+      },
+      {
+        "text": "Matriks EFE",
+        "isCorrect": true,
+        "rationale": "Matriks EFE (External Factor Evaluation) adalah alat manajemen strategis yang digunakan untuk mengaudit dan mengevaluasi peluang serta ancaman dari lingkungan eksternal perusahaan."
+      },
+      {
+        "text": "Matriks QSPM",
+        "isCorrect": false,
+        "rationale": "Matriks QSPM (Quantitative Strategic Planning Matrix) digunakan pada tahap pengambilan keputusan untuk menentukan strategi alternatif terbaik secara objektif."
+      },
+      {
+        "text": "Jawaban A, B, dan C benar",
+        "isCorrect": false,
+        "rationale": "Hanya Matriks EFE yang berfungsi mengaudit lingkungan eksternal secara spesifik."
+      }
+    ]
+  },
+  {
+    "questionNumber": 54,
+    "question": "Strategi yang menggunakan kekuatan untuk memanfaatkan peluang yang tersedia adalah strategi ....",
+    "answerOptions": [
+      {
+        "text": "ST",
+        "isCorrect": false,
+        "rationale": "Strategi ST (Strengths-Threats) menggunakan kekuatan internal perusahaan untuk menghindari atau mengurangi dampak ancaman eksternal."
+      },
+      {
+        "text": "SO",
+        "isCorrect": true,
+        "rationale": "Strategi SO (Strengths-Opportunities) memanfaatkan kekuatan internal perusahaan untuk mengambil keuntungan dari peluang eksternal (catatan: pada naskah asli tercetak 'ST' dua kali karena kesalahan ketik modul, yang dimaksud adalah SO)."
+      },
+      {
+        "text": "WO",
+        "isCorrect": false,
+        "rationale": "Strategi WO (Weaknesses-Opportunities) bertujuan memperbaiki kelemahan internal dengan memanfaatkan peluang eksternal."
+      },
+      {
+        "text": "SW",
+        "isCorrect": false,
+        "rationale": "SW (Strengths-Weaknesses) bukanlah kombinasi strategi dalam matriks TOWS/SWOT."
+      }
+    ]
+  },
+  {
+    "questionNumber": 55,
+    "question": "Matriks yang memanfaatkan dimensi kekuatan finansial, kekuatan industri, keunggulan kompetitif dan stabilitas lingkungan adalah ....",
+    "answerOptions": [
+      {
+        "text": "QSPM",
+        "isCorrect": false,
+        "rationale": "QSPM mengevaluasi daya tarik relatif dari berbagai alternatif strategi berdasarkan faktor internal dan eksternal."
+      },
+      {
+        "text": "BCG",
+        "isCorrect": false,
+        "rationale": "Matriks BCG (Boston Consulting Group) hanya menggunakan dua dimensi, yaitu tingkat pertumbuhan pasar dan pangsa pasar relatif."
+      },
+      {
+        "text": "SPACE",
+        "isCorrect": true,
+        "rationale": "Matriks SPACE (Strategic Position and Action Evaluation) menggunakan empat kuadran dimensi: kekuatan finansial (FS), kekuatan industri (IS), keunggulan kompetitif (CA), dan stabilitas lingkungan (ES)."
+      },
+      {
+        "text": "IFE",
+        "isCorrect": false,
+        "rationale": "Matriks IFE hanya merangkum dan mengevaluasi kekuatan serta kelemahan utama di area fungsional bisnis internal."
+      }
+    ]
+  },
+  {
+    "questionNumber": 56,
+    "question": "Strategi perusahaan untuk mempertahankan kompetensi dasar perusahaan dan tidak mengambil risiko yang berlebihan, merupakan strategi yang bersifat ....",
+    "answerOptions": [
+      {
+        "text": "agresif",
+        "isCorrect": false,
+        "rationale": "Strategi agresif berada pada kuadran kanan atas matriks SPACE yang berfokus pada ekspansi penuh dan pemanfaatan peluang secara maksimal."
+      },
+      {
+        "text": "konservatif",
+        "isCorrect": true,
+        "rationale": "Profil konservatif pada matriks SPACE menyarankan perusahaan tetap berpegang pada kompetensi dasarnya dan tidak mengambil risiko yang berlebihan."
+      },
+      {
+        "text": "kompetitif",
+        "isCorrect": false,
+        "rationale": "Strategi kompetitif diterapkan ketika perusahaan memiliki keunggulan kompetitif yang kuat di industri yang menarik."
+      },
+      {
+        "text": "defensif",
+        "isCorrect": false,
+        "rationale": "Strategi defensif berfokus pada perbaikan kelemahan internal dan menghindari ancaman eksternal (seperti penghematan atau divestasi)."
+      }
+    ]
+  },
+  {
+    "questionNumber": 57,
+    "question": "Strategi perusahaan untuk focus memperbaiki kelemahan internal adalah ....",
+    "answerOptions": [
+      {
+        "text": "agresif",
+        "isCorrect": false,
+        "rationale": "Strategi agresif berfokus pada ekspansi dan memanfaatkan kekuatan untuk meraih peluang."
+      },
+      {
+        "text": "konservatif",
+        "isCorrect": false,
+        "rationale": "Strategi konservatif berfokus pada mempertahankan kompetensi dasar yang sudah ada dengan risiko rendah."
+      },
+      {
+        "text": "kompetitif",
+        "isCorrect": false,
+        "rationale": "Strategi kompetitif mengandalkan keunggulan bersaing di pasar yang bertumbuh."
+      },
+      {
+        "text": "defensif",
+        "isCorrect": true,
+        "rationale": "Strategi defensif (kuadran kiri bawah matriks SPACE / strategi WT) berfokus pada upaya memperbaiki kelemahan internal dan menghindari ancaman eksternal."
+      }
+    ]
+  },
+  {
+    "questionNumber": 58,
+    "question": "Kuadran yang sangat menguntungkan suatu perusahaan adalah ....",
+    "answerOptions": [
+      {
+        "text": "sapi perah",
+        "isCorrect": false,
+        "rationale": "Sapi perah (Cash Cow) menghasilkan banyak kas tetapi memiliki tingkat pertumbuhan pasar yang rendah."
+      },
+      {
+        "text": "bintang",
+        "isCorrect": true,
+        "rationale": "Kuadran Bintang (Stars) dalam matriks BCG mewakili unit bisnis dengan pangsa pasar tinggi dan tingkat pertumbuhan industri yang tinggi, sehingga sangat menguntungkan dan berprospek jangka panjang."
+      },
+      {
+        "text": "tanda tanya",
+        "isCorrect": false,
+        "rationale": "Tanda tanya (Question Marks) memiliki pertumbuhan tinggi namun pangsa pasar rendah sehingga membutuhkan banyak investasi kas."
+      },
+      {
+        "text": "anjing",
+        "isCorrect": false,
+        "rationale": "Anjing (Dogs) memiliki pangsa pasar rendah dan tingkat pertumbuhan pasar yang rendah sehingga kurang menguntungkan."
+      }
+    ]
+  },
+  {
+    "questionNumber": 59,
+    "question": "Matrik yang digunakan untuk memutuskan strategi yang dipilih dari beberapa alternative yang tersedia adalah ....",
+    "answerOptions": [
+      {
+        "text": "Strength Weakness Opportunity Threats",
+        "isCorrect": false,
+        "rationale": "Matriks SWOT/TOWS digunakan pada tahap pencocokan (matching stage) untuk menghasilkan berbagai alternatif strategi, bukan memutuskan pilihan akhir secara kuantitatif."
+      },
+      {
+        "text": "Boston Consulting Group",
+        "isCorrect": false,
+        "rationale": "Matriks BCG digunakan untuk analisis portofolio unit bisnis berdasarkan pangsa dan pertumbuhan pasar."
+      },
+      {
+        "text": "Strategic Position And Action Evaluation",
+        "isCorrect": false,
+        "rationale": "Matriks SPACE digunakan pada tahap pencocokan untuk menentukan posisi strategis perusahaan (agresif, konservatif, defensif, atau kompetitif)."
+      },
+      {
+        "text": "Quantitative Strategic Planning Matrix",
+        "isCorrect": true,
+        "rationale": "QSPM (Quantitative Strategic Planning Matrix) adalah alat pada tahap keputusan (decision stage) yang mengevaluasi secara objektif strategi alternatif terbaik untuk dipilih."
+      }
+    ]
+  },
+  {
+    "questionNumber": 60,
+    "question": "Pangsa pasar yang rendah dengan tingkat pertumbuhan tinggi, diwakili oleh kuadran ....",
+    "answerOptions": [
+      {
+        "text": "sapi perah",
+        "isCorrect": false,
+        "rationale": "Sapi perah (Cash Cow) memiliki pangsa pasar tinggi dengan tingkat pertumbuhan pasar rendah."
+      },
+      {
+        "text": "bintang",
+        "isCorrect": false,
+        "rationale": "Bintang (Stars) memiliki pangsa pasar tinggi dan tingkat pertumbuhan pasar yang juga tinggi."
+      },
+      {
+        "text": "tanda tanya",
+        "isCorrect": true,
+        "rationale": "Kuadran Tanda Tanya (Question Marks) menggambarkan posisi pangsa pasar relatif yang rendah namun bersaing di industri dengan tingkat pertumbuhan tinggi."
+      },
+      {
+        "text": "anjing",
+        "isCorrect": false,
+        "rationale": "Anjing (Dogs) memiliki pangsa pasar rendah dan tingkat pertumbuhan pasar yang juga rendah."
+      }
+    ]
+  },
+  {
+    "questionNumber": 61,
+    "question": "Berikut merupakan hambatan bagi pendatang (pelaku bisnis) baru, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "loyalitas pelanggan",
+        "isCorrect": false,
+        "rationale": "Loyalitas pelanggan terhadap merek lama menyulitkan pendatang baru merebut pangsa pasar, sehingga merupakan hambatan masuk (barrier to entry)."
+      },
+      {
+        "text": "biaya peralihan produk",
+        "isCorrect": false,
+        "rationale": "Biaya peralihan (switching cost) yang tinggi bagi konsumen untuk berpindah ke produk baru merupakan hambatan bagi pendatang baru."
+      },
+      {
+        "text": "modal yang besar",
+        "isCorrect": false,
+        "rationale": "Kebutuhan modal awal (capital requirements) yang besar menghambat masuknya pesaing baru."
+      },
+      {
+        "text": "kebijakan pemerintah",
+        "isCorrect": true,
+        "rationale": "Sesuai kunci jawaban modul pada bagian ini, kebijakan pemerintah tidak dikelompokkan ke dalam faktor hambatan internal/pasar yang dimaksud, atau dianggap dapat memfasilitasi masuknya pelaku usaha baru (deregulasi)."
+      }
+    ]
+  },
+  {
+    "questionNumber": 62,
+    "question": "Berikut ini merupakan strategi generik Porter, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "diferensiasi",
+        "isCorrect": false,
+        "rationale": "Diferensiasi (differentiation) merupakan salah satu dari tiga strategi generik Michael Porter."
+      },
+      {
+        "text": "fokus biaya",
+        "isCorrect": false,
+        "rationale": "Fokus biaya (cost focus) merupakan bagian dari strategi generik fokus Michael Porter."
+      },
+      {
+        "text": "keunggulan biaya",
+        "isCorrect": false,
+        "rationale": "Keunggulan biaya (cost leadership) merupakan strategi generik utama Michael Porter."
+      },
+      {
+        "text": "fokus pesaing",
+        "isCorrect": true,
+        "rationale": "Fokus pesaing bukan bagian dari strategi generik Porter; strategi fokus Porter ditujukan pada segmen pasar/pelanggan tertentu (fokus biaya dan fokus diferensiasi)."
+      }
+    ]
+  },
+  {
+    "questionNumber": 63,
+    "question": "Karakteristik strategi keunggulan biaya adalah ....",
+    "answerOptions": [
+      {
+        "text": "menyediakan produk dengan harga ekonomis dengan cara mengelola biaya dalam setiap aspek",
+        "isCorrect": true,
+        "rationale": "Strategi keunggulan biaya (cost leadership) berfokus pada efisiensi operasional dan pengendalian biaya di seluruh rantai nilai agar dapat menawarkan harga paling ekonomis."
+      },
+      {
+        "text": "menciptakan nilai bagi konsumen dengan menghasilkan produk yang berkualitas",
+        "isCorrect": false,
+        "rationale": "Penciptaan keunikan dan nilai kualitas tinggi merupakan karakteristik strategi diferensiasi."
+      },
+      {
+        "text": "menyediakan fitur-fitur yang menyebabkan konsumen bersedia membayar dengan harga yang lebih tinggi",
+        "isCorrect": false,
+        "rationale": "Penawaran fitur unik dengan harga premium merupakan ciri khas strategi diferensiasi."
+      },
+      {
+        "text": "produk cenderung dibuat khusus untuk segmen tertentu",
+        "isCorrect": false,
+        "rationale": "Produk yang dirancang khusus untuk ceruk pasar tertentu adalah karakteristik strategi fokus."
+      }
+    ]
+  },
+  {
+    "questionNumber": 64,
+    "question": "Karakteristik strategi fokus adalah ....",
+    "answerOptions": [
+      {
+        "text": "menyediakan produk dengan harga ekonomis dengan cara mengelola biaya dalam setiap aspek",
+        "isCorrect": false,
+        "rationale": "Ini merupakan karakteristik strategi keunggulan biaya (cost leadership) untuk pasar luas."
+      },
+      {
+        "text": "menciptakan nilai bagi konsumen dengan menghasilkan produk yang berkualitas",
+        "isCorrect": false,
+        "rationale": "Ini merupakan karakteristik umum strategi diferensiasi."
+      },
+      {
+        "text": "menyediakan fitur-fitur yang menyebabkan konsumen bersedia membayar dengan harga yang lebih tinggi",
+        "isCorrect": false,
+        "rationale": "Ini merupakan karakteristik strategi diferensiasi."
+      },
+      {
+        "text": "produk cenderung dibuat khusus untuk segmen tertentu",
+        "isCorrect": true,
+        "rationale": "Strategi fokus berkonsentrasi melayani kebutuhan spesifik dari kelompok pembeli, lini produk, atau pasar geografis tertentu secara mendalam."
+      }
+    ]
+  },
+  {
+    "questionNumber": 65,
+    "question": "Strategi ini tidak optimal jika imitasi terhadap barang tersebut dapat dengan mudah dan cepat dilakukan, strategi tersebut adalah ....",
+    "answerOptions": [
+      {
+        "text": "keunggulan biaya",
+        "isCorrect": false,
+        "rationale": "Keunggulan biaya bergantung pada skala ekonomi dan efisiensi proses, bukan semata keunikan fitur produk."
+      },
+      {
+        "text": "fokus",
+        "isCorrect": false,
+        "rationale": "Strategi fokus bertumpu pada kedekatan dengan ceruk pasar tertentu."
+      },
+      {
+        "text": "diferensiasi",
+        "isCorrect": true,
+        "rationale": "Strategi diferensiasi mengandalkan keunikan produk; jika pesaing dapat meniru (imitasi) keunikan tersebut dengan cepat dan murah, keunggulan diferensiasi akan hilang."
+      },
+      {
+        "text": "jawaban A, B, dan C salah",
+        "isCorrect": false,
+        "rationale": "Opsi C (diferensiasi) merupakan jawaban yang tepat."
+      }
+    ]
+  },
+  {
+    "questionNumber": 66,
+    "question": "Rivalitas tinggi ketika terdapat kondisi berikut, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "konsumen dapat dengan mudah beralih ke penawaran pesaing dengan biaya rendah",
+        "isCorrect": false,
+        "rationale": "Biaya peralihan (switching cost) yang rendah memicu persaingan ketat antar kompetitor."
+      },
+      {
+        "text": "pertumbuhan industri yang cepat",
+        "isCorrect": true,
+        "rationale": "Pertumbuhan industri yang cepat justru meredakan rivalitas karena setiap perusahaan dapat tumbuh tanpa harus merebut pangsa pasar pesaing secara agresif (rivalitas tinggi terjadi saat pertumbuhan industri lambat)."
+      },
+      {
+        "text": "terdapat banyak pesaing memiliki ukuran dan kekuatan yang sama",
+        "isCorrect": false,
+        "rationale": "Jumlah pesaing yang banyak dengan kekuatan seimbang meningkatkan intensitas persaingan."
+      },
+      {
+        "text": "pertumbuhan industri yang lambat",
+        "isCorrect": false,
+        "rationale": "Pertumbuhan industri yang lambat memaksa perusahaan saling merebut pangsa pasar sehingga rivalitas meningkat."
+      }
+    ]
+  },
+  {
+    "questionNumber": 67,
+    "question": "Anda sebagai konsumen kopi, dikarenakan pendapatan Anda berkurang sehingga Anda mengganti jenis minuman Anda menjadi teh. Kondisi tersebut bagi pengusaha kuliner minuman kopi khususnya merupakan salah satu bentuk ancaman yang perlu diperhatikan, termasuk bentuk ancaman apa kondisi tersebut ....",
+    "answerOptions": [
+      {
+        "text": "bargaining power of suppliers",
+        "isCorrect": false,
+        "rationale": "Bargaining power of suppliers berkaitan dengan kekuatan pemasok bahan baku (seperti biji kopi), bukan peralihan konsumen ke produk lain."
+      },
+      {
+        "text": "bargaining power of buyers",
+        "isCorrect": false,
+        "rationale": "Bargaining power of buyers merujuk pada tekanan pembeli untuk menurunkan harga atau menuntut kualitas lebih tinggi pada produk yang sama."
+      },
+      {
+        "text": "threat of substitutes",
+        "isCorrect": true,
+        "rationale": "Teh berfungsi sebagai produk pengganti (substitusi) bagi kopi; perpindahan konsumen dari kopi ke teh merupakan wujud ancaman produk pengganti (threat of substitutes)."
+      },
+      {
+        "text": "threat of new entrance",
+        "isCorrect": false,
+        "rationale": "Threat of new entrance adalah ancaman masuknya kedai kopi baru sebagai pesaing langsung."
+      }
+    ]
+  },
+  {
+    "questionNumber": 68,
+    "question": "Entitas yang merupakan input penting bagi industri adalah ....",
+    "answerOptions": [
+      {
+        "text": "pemasok",
+        "isCorrect": true,
+        "rationale": "Pemasok (suppliers) menyediakan bahan baku, komponen, jasa, maupun tenaga kerja yang menjadi input utama bagi proses produksi industri."
+      },
+      {
+        "text": "pemerintah",
+        "isCorrect": false,
+        "rationale": "Pemerintah berperan sebagai regulator pembuat kebijakan eksternal, bukan penyedia input langsung industri."
+      },
+      {
+        "text": "pembeli",
+        "isCorrect": false,
+        "rationale": "Pembeli (buyers) adalah entitas yang menyerap output dari industri."
+      },
+      {
+        "text": "jawaban A, B, dan C benar",
+        "isCorrect": false,
+        "rationale": "Hanya pemasok yang berperan langsung sebagai penyedia input utama bagi industri."
+      }
+    ]
+  },
+  {
+    "questionNumber": 69,
+    "question": "Jika jumlah pembeli lebih sedikit dibanding dengan jumlah penjual akan berakibat ......",
+    "answerOptions": [
+      {
+        "text": "meningkatkan daya tawar bagi pembeli",
+        "isCorrect": true,
+        "rationale": "Ketika jumlah pembeli sedikit sementara penjual banyak, pembeli memiliki banyak pilihan alternatif sehingga daya tawar pembeli (bargaining power of buyers) menjadi tinggi."
+      },
+      {
+        "text": "meningkatkan daya tawar bagi penjual",
+        "isCorrect": false,
+        "rationale": "Daya tawar penjual meningkat apabila jumlah penjual sedikit dan pembeli banyak."
+      },
+      {
+        "text": "menurunkan daya tawar bagi pembeli",
+        "isCorrect": false,
+        "rationale": "Sebaliknya, pembeli yang terkonsentrasi dalam jumlah sedikit memiliki posisi tawar yang jauh lebih kuat."
+      },
+      {
+        "text": "tidak mempengaruhi daya tawar",
+        "isCorrect": false,
+        "rationale": "Rasio jumlah pembeli terhadap penjual sangat memengaruhi keseimbangan kekuatan tawar-menawar di pasar."
+      }
+    ]
+  },
+  {
+    "questionNumber": 70,
+    "question": "Investasi awal yang diperlukan untuk memulai suatu perusahaan penerbangan termasuk ....",
+    "answerOptions": [
+      {
+        "text": "bargaining power of suppliers",
+        "isCorrect": false,
+        "rationale": "Daya tawar pemasok berkaitan dengan ketergantungan pada produsen pesawat atau bahan bakar, bukan besarnya modal awal masuk industri."
+      },
+      {
+        "text": "bargaining power of buyers",
+        "isCorrect": false,
+        "rationale": "Daya tawar pembeli berkaitan dengan kekuatan penumpang dalam menentukan pilihan maskapai."
+      },
+      {
+        "text": "threat of substitutes",
+        "isCorrect": false,
+        "rationale": "Ancaman produk pengganti pada industri penerbangan misalnya kereta cepat atau transportasi laut."
+      },
+      {
+        "text": "threat of new entrance",
+        "isCorrect": true,
+        "rationale": "Kebutuhan modal investasi awal (capital requirements) yang sangat besar merupakan hambatan masuk (barrier to entry) yang menentukan tinggi rendahnya ancaman pendatang baru (threat of new entrance)."
+      }
+    ]
+  },
+  {
+    "questionNumber": 71,
+    "question": "Balanced scorecard merupakan suatu metode yang digunakan untuk melakukan pengukuran dan penilaian kinerja berdasarkan perspektif berikut, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "finansial",
+        "isCorrect": false,
+        "rationale": "Perspektif keuangan (finansial) merupakan salah satu dari empat perspektif utama Balanced Scorecard."
+      },
+      {
+        "text": "proses bisnis eksternal",
+        "isCorrect": true,
+        "rationale": "Balanced Scorecard mengukur perspektif proses bisnis internal (internal business process), bukan proses bisnis eksternal."
+      },
+      {
+        "text": "pelanggan",
+        "isCorrect": false,
+        "rationale": "Perspektif pelanggan (customer) merupakan perspektif kedua dalam Balanced Scorecard."
+      },
+      {
+        "text": "proses bisnis internal",
+        "isCorrect": false,
+        "rationale": "Perspektif proses bisnis internal adalah perspektif ketiga dalam Balanced Scorecard."
+      }
+    ]
+  },
+  {
+    "questionNumber": 72,
+    "question": "Kegiatan mengukur berbagai aktivitas dalam rantai nilai perusahaan dapat menggunakan kerangka kerja ....",
+    "answerOptions": [
+      {
+        "text": "Five Force Porter",
+        "isCorrect": false,
+        "rationale": "Five Forces Porter digunakan untuk menganalisis daya saing eksternal dalam suatu industri."
+      },
+      {
+        "text": "Zachman",
+        "isCorrect": false,
+        "rationale": "Zachman Framework adalah kerangka klasifikasi arsitektur enterprise, bukan alat ukur kinerja rantai nilai."
+      },
+      {
+        "text": "Balanced scorecard",
+        "isCorrect": true,
+        "rationale": "Balanced Scorecard digunakan untuk menerjemahkan strategi dan mengukur kinerja berbagai aktivitas dalam rantai nilai perusahaan secara terukur."
+      },
+      {
+        "text": "McFarlan Grid",
+        "isCorrect": false,
+        "rationale": "McFarlan Strategic Grid digunakan untuk memetakan portofolio aplikasi sistem informasi berdasarkan kontribusi strategisnya."
+      }
+    ]
+  },
+  {
+    "questionNumber": 73,
+    "question": "Kategori utama untuk perspektif pembelajaran dan pertumbuhan adalah ....",
+    "answerOptions": [
+      {
+        "text": "kapabilitas pekerja",
+        "isCorrect": true,
+        "rationale": "Dalam Balanced Scorecard, perspektif pembelajaran dan pertumbuhan (learning and growth) berfokus pada kapabilitas pekerja (employee capabilities), kapabilitas sistem informasi, serta motivasi dan pemberdayaan."
+      },
+      {
+        "text": "proses inovasi",
+        "isCorrect": false,
+        "rationale": "Proses inovasi merupakan kategori utama dalam perspektif proses bisnis internal."
+      },
+      {
+        "text": "kepuasan pelanggan",
+        "isCorrect": false,
+        "rationale": "Kepuasan pelanggan adalah tolok ukur inti pada perspektif pelanggan."
+      },
+      {
+        "text": "peningkatan produktivitas kerja",
+        "isCorrect": false,
+        "rationale": "Peningkatan produktivitas merupakan bagian dari sasaran efisiensi biaya pada perspektif finansial/proses internal."
+      }
+    ]
+  },
+  {
+    "questionNumber": 74,
+    "question": "Kategori utama untuk perspektif proses bisnis internal adalah ....",
+    "answerOptions": [
+      {
+        "text": "kapabilitas pekerja",
+        "isCorrect": false,
+        "rationale": "Kapabilitas pekerja merupakan kategori pada perspektif pembelajaran dan pertumbuhan."
+      },
+      {
+        "text": "proses inovasi",
+        "isCorrect": true,
+        "rationale": "Rantai nilai perspektif proses bisnis internal terbagi atas tiga proses utama: proses inovasi, proses operasi, dan layanan purna jual."
+      },
+      {
+        "text": "kepuasan pelanggan",
+        "isCorrect": false,
+        "rationale": "Kepuasan pelanggan termasuk dalam perspektif pelanggan."
+      },
+      {
+        "text": "peningkatan produktivitas kerja",
+        "isCorrect": false,
+        "rationale": "Peningkatan produktivitas adalah dampak kinerja, bukan kategori rantai nilai proses bisnis internal."
+      }
+    ]
+  },
+  {
+    "questionNumber": 75,
+    "question": "Mengukur tingkat keberhasilan dalam menarik pelanggan atau bisnis baru termasuk dalam perspektif ....",
+    "answerOptions": [
+      {
+        "text": "finansial",
+        "isCorrect": false,
+        "rationale": "Perspektif finansial mengukur profitabilitas, pertumbuhan pendapatan, dan pengembalian investasi."
+      },
+      {
+        "text": "proses bisnis eksternal",
+        "isCorrect": false,
+        "rationale": "Tidak ada perspektif proses bisnis eksternal dalam konsep Balanced Scorecard."
+      },
+      {
+        "text": "pelanggan",
+        "isCorrect": true,
+        "rationale": "Akuisisi pelanggan (mengukur tingkat keberhasilan menarik pelanggan atau bisnis baru) merupakan salah satu tolok ukur inti pada perspektif pelanggan."
+      },
+      {
+        "text": "proses bisnis internal",
+        "isCorrect": false,
+        "rationale": "Perspektif proses bisnis internal mengukur efisiensi proses inovasi, operasi, dan layanan purna jual."
+      }
+    ]
+  },
+  {
+    "questionNumber": 76,
+    "question": "Dalam perspektif proses bisnis internal, bentuk layanan kepada pelanggan dengan memberi garansi dan berbagai aktifitas perbaikan produk yang rusak, termasuk dalam proses ....",
+    "answerOptions": [
+      {
+        "text": "inovasi",
+        "isCorrect": false,
+        "rationale": "Proses inovasi mencakup riset kebutuhan pasar dan perancangan produk atau jasa baru."
+      },
+      {
+        "text": "purna jual",
+        "isCorrect": true,
+        "rationale": "Layanan purna jual (post-sale service) mencakup pemberian garansi, pemeliharaan, perbaikan produk rusak, serta penanganan keluhan setelah transaksi."
+      },
+      {
+        "text": "operasi",
+        "isCorrect": false,
+        "rationale": "Proses operasi mencakup aktivitas produksi dan pengiriman produk atau jasa kepada pelanggan."
+      },
+      {
+        "text": "kepuasan pelanggan",
+        "isCorrect": false,
+        "rationale": "Kepuasan pelanggan adalah hasil evaluasi pada perspektif pelanggan, bukan tahapan proses bisnis internal."
+      }
+    ]
+  },
+  {
+    "questionNumber": 77,
+    "question": "Tujuan finansial suatu perusahaan adalah memperoleh pertumbuhan berikut, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "pendapatan",
+        "isCorrect": false,
+        "rationale": "Pertumbuhan pendapatan (revenue growth) merupakan tujuan utama pada perspektif finansial."
+      },
+      {
+        "text": "penjualan",
+        "isCorrect": false,
+        "rationale": "Pertumbuhan volume penjualan merupakan komponen langsung dalam pencapaian tujuan finansial."
+      },
+      {
+        "text": "pelanggan baru",
+        "isCorrect": false,
+        "rationale": "Perluasan pasar dan pelanggan baru berkontribusi langsung pada pertumbuhan pendapatan finansial."
+      },
+      {
+        "text": "pekerja baru",
+        "isCorrect": true,
+        "rationale": "Penambahan pekerja baru berkaitan dengan pengelolaan sumber daya manusia (perspektif pembelajaran dan pertumbuhan), bukan target pertumbuhan finansial."
+      }
+    ]
+  },
+  {
+    "questionNumber": 78,
+    "question": "Berikut merupakan aktivitas Balanced Scorecard dalam mendukung perencanaan bisnis, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "menetapkan sasaran",
+        "isCorrect": false,
+        "rationale": "Menetapkan sasaran strategis (setting targets) adalah bagian penting dari proses perencanaan bisnis Balanced Scorecard."
+      },
+      {
+        "text": "mengalokasikan sumber daya",
+        "isCorrect": false,
+        "rationale": "Mengalokasikan sumber daya dan menyusun anggaran merupakan bagian dari proses perencanaan bisnis dengan Balanced Scorecard."
+      },
+      {
+        "text": "mengaitkan penghargaan dengan hasil kinerja",
+        "isCorrect": true,
+        "rationale": "Mengaitkan penghargaan dengan hasil kinerja termasuk dalam proses 'mengomunikasikan dan menghubungkan' (communicating and linking), bukan aktivitas 'perencanaan bisnis' (business planning)."
+      },
+      {
+        "text": "menyelaraskan tindakan strategis",
+        "isCorrect": false,
+        "rationale": "Menyelaraskan inisiatif dan tindakan strategis adalah langkah dalam proses perencanaan bisnis."
+      }
+    ]
+  },
+  {
+    "questionNumber": 79,
+    "question": "Konsep keseimbangan dalam Balanced Scorecard mencakup area keseimbangan ....",
+    "answerOptions": [
+      {
+        "text": "antara indikator keuangan dan nonkeuangan",
+        "isCorrect": true,
+        "rationale": "Esensi utama Balanced Scorecard adalah menjaga keseimbangan antara ukuran kinerja keuangan (finansial) dan ukuran nonkeuangan (pelanggan, proses internal, serta pembelajaran dan pertumbuhan)."
+      },
+      {
+        "text": "antara barang dan jasa",
+        "isCorrect": false,
+        "rationale": "Balanced Scorecard adalah sistem manajemen kinerja, bukan pengelompokan jenis produk barang dan jasa."
+      },
+      {
+        "text": "antara pelanggan dan penjual",
+        "isCorrect": false,
+        "rationale": "Keseimbangan Balanced Scorecard merujuk pada dimensi pengukuran kinerja organisasi, bukan relasi transaksi pembeli-penjual."
+      },
+      {
+        "text": "antara pekerja dan barang",
+        "isCorrect": false,
+        "rationale": "Keseimbangan antara pekerja dan barang bukan merupakan konsep dalam Balanced Scorecard."
+      }
+    ]
+  },
+  {
+    "questionNumber": 80,
+    "question": "Untuk mencapai visi yang diharapkan, perspektif pelanggan pada Balanced Scorecard adalah ....",
+    "answerOptions": [
+      {
+        "text": "berupaya untuk memberi nilai tambah bagi pelanggan melalui layanan dan produk",
+        "isCorrect": true,
+        "rationale": "Perspektif pelanggan menjawab pertanyaan bagaimana perusahaan harus tampil di hadapan pelanggan dengan memberikan proposisi nilai tambah melalui produk dan layanan."
+      },
+      {
+        "text": "berupaya untuk memenuhi harapan finansial pemangku kepentingan",
+        "isCorrect": false,
+        "rationale": "Memenuhi harapan finansial pemegang saham/pemangku kepentingan merupakan tujuan perspektif finansial."
+      },
+      {
+        "text": "berupaya untuk memenuhi kebutuhan pelanggan melalui akselerasi proses bisnis sehingga efektif dan efisien",
+        "isCorrect": false,
+        "rationale": "Peningkatan efektivitas dan efisiensi proses bisnis merupakan fokus dari perspektif proses bisnis internal."
+      },
+      {
+        "text": "berupaya untuk menjaga kemampuan untuk berubah dan berkembang menjadi lebih baik",
+        "isCorrect": false,
+        "rationale": "Menjaga kemampuan untuk berubah dan berkembang adalah fokus dari perspektif pembelajaran dan pertumbuhan."
+      }
+    ]
+  },
+  {
+    "questionNumber": 81,
+    "question": "Berikut merupakan kuadran dalam McFarlan Strategic Grid, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "Support",
+        "isCorrect": false,
+        "rationale": "Support adalah kuadran untuk aplikasi yang mendukung efisiensi operasional namun tidak kritis secara strategis."
+      },
+      {
+        "text": "Key Operational",
+        "isCorrect": false,
+        "rationale": "Key Operational adalah kuadran untuk aplikasi yang sangat vital bagi kelangsungan operasi bisnis saat ini."
+      },
+      {
+        "text": "High Potential",
+        "isCorrect": false,
+        "rationale": "High Potential adalah kuadran untuk aplikasi inovatif yang berpotensi menciptakan keunggulan kompetitif di masa depan."
+      },
+      {
+        "text": "Critical Success Factor",
+        "isCorrect": true,
+        "rationale": "Critical Success Factor (CSF) bukan nama kuadran dalam McFarlan Strategic Grid; empat kuadrannya adalah Strategic, High Potential, Key Operational, dan Support."
+      }
+    ]
+  },
+  {
+    "questionNumber": 82,
+    "question": "Aplikasi yang memiliki nilai dan mendukung kegiatan operasional perusahaan termasuk pada kuadran ....",
+    "answerOptions": [
+      {
+        "text": "Support",
+        "isCorrect": true,
+        "rationale": "Kuadran Support berisi aplikasi yang bernilai untuk meningkatkan efisiensi dan mendukung aktivitas administrasi/operasional rutin perusahaan, meskipun tidak menjadi penentu utama daya saing."
+      },
+      {
+        "text": "Key Operational",
+        "isCorrect": false,
+        "rationale": "Kuadran Key Operational mencakup sistem inti tempat bergantungnya seluruh proses bisnis utama agar perusahaan tidak lumpuh."
+      },
+      {
+        "text": "High Potential",
+        "isCorrect": false,
+        "rationale": "Kuadran High Potential berisi teknologi baru yang masih dievaluasi potensinya untuk masa depan."
+      },
+      {
+        "text": "Critical Success Factor",
+        "isCorrect": false,
+        "rationale": "Critical Success Factor bukan merupakan kuadran dalam McFarlan Strategic Grid."
+      }
+    ]
+  },
+  {
+    "questionNumber": 83,
+    "question": "Metode pengukuran yang menilai secara kuantitatif sehingga dapat memberikan petunjuk terhadap kinerja suatu objek adalah ....",
+    "answerOptions": [
+      {
+        "text": "Critical Success Factor",
+        "isCorrect": false,
+        "rationale": "Critical Success Factor (CSF) adalah area kunci yang harus berjalan baik agar tujuan tercapai, bukan metode pengukuran kuantitatifnya."
+      },
+      {
+        "text": "Critical Performance Indicator",
+        "isCorrect": false,
+        "rationale": "Istilah standar yang digunakan untuk metrik pengukuran kinerja kuantitatif adalah Key Performance Indicator (KPI)."
+      },
+      {
+        "text": "Key Performance Indicator",
+        "isCorrect": true,
+        "rationale": "Key Performance Indicator (KPI) adalah metrik pengukuran kuantitatif yang digunakan untuk mengevaluasi keberhasilan atau kinerja suatu objek/aktivitas."
+      },
+      {
+        "text": "Key Success Indicator",
+        "isCorrect": false,
+        "rationale": "Istilah baku dalam perencanaan strategis sistem informasi adalah Key Performance Indicator (KPI)."
+      }
+    ]
+  },
+  {
+    "questionNumber": 84,
+    "question": "Sistem dan teknologi informasi yang digunakan untuk menjalankan aktivitas bisnis utama perusahaan terdapat pada kuadran ....",
+    "answerOptions": [
+      {
+        "text": "Support",
+        "isCorrect": false,
+        "rationale": "Kuadran Support hanya membantu efisiensi tugas pendukung, bukan aktivitas bisnis utama yang kritis."
+      },
+      {
+        "text": "Key Operational",
+        "isCorrect": true,
+        "rationale": "Kuadran Key Operational berisi sistem dan teknologi informasi yang diandalkan perusahaan untuk menjalankan aktivitas bisnis utamanya sehari-hari."
+      },
+      {
+        "text": "High Potential",
+        "isCorrect": false,
+        "rationale": "Kuadran High Potential berisi proyek riset/uji coba teknologi untuk peluang masa depan."
+      },
+      {
+        "text": "Strategic",
+        "isCorrect": false,
+        "rationale": "Kuadran Strategic berisi aplikasi yang kritis untuk meraih keunggulan bersaing dan strategi bisnis masa depan."
+      }
+    ]
+  },
+  {
+    "questionNumber": 85,
+    "question": "Penerapan sistem dan teknologi informasi perlu direncanakan, agar ....",
+    "answerOptions": [
+      {
+        "text": "strategi pengembangan sistem dan teknologi informasi tidak sejalan dengan strategi bisnis perusahaan",
+        "isCorrect": false,
+        "rationale": "Perencanaan justru bertujuan agar strategi SI/TI selaras (aligned) dengan strategi bisnis, bukan sebaliknya."
+      },
+      {
+        "text": "sistem yang dibangun tidak saling terintegrasi sehingga rawan terjadi ketidaksesuaian data antar sistem",
+        "isCorrect": false,
+        "rationale": "Perencanaan dilakukan untuk mencegah sistem yang terfragmentasi (silo) dan ketidaksesuaian data."
+      },
+      {
+        "text": "investasi yang dikeluarkan untuk membangun sistem dan teknologi informasi tidak mendukung sasaran bisnis",
+        "isCorrect": false,
+        "rationale": "Perencanaan bertujuan memastikan setiap investasi TI memberikan manfaat optimal dan mendukung sasaran bisnis."
+      },
+      {
+        "text": "jawaban A, B, dan C salah",
+        "isCorrect": true,
+        "rationale": "Pernyataan A, B, dan C adalah dampak negatif yang terjadi apabila penerapan SI/TI tidak direncanakan dengan baik, sehingga ketiganya salah sebagai tujuan perencanaan."
+      }
+    ]
+  },
+  {
+    "questionNumber": 86,
+    "question": "Karakteristik proses perencanaan strategi sistem dan teknologi informasi adalah sebagai berikut, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "hanya fokus pada teknologi sistem dan teknologi informasi saja",
+        "isCorrect": true,
+        "rationale": "Perencanaan strategis SI/TI tidak boleh hanya berfokus pada aspek teknis teknologi saja, melainkan harus berorientasi pada kebutuhan dan strategi bisnis organisasi."
+      },
+      {
+        "text": "mendeskripsikan berbagai teknik dan penerapan teknologi",
+        "isCorrect": false,
+        "rationale": "Proses perencanaan strategis SI/TI mencakup identifikasi berbagai teknik dan peluang penerapan teknologi untuk mendukung bisnis."
+      },
+      {
+        "text": "mendeskripsikan kerangka kerja bagi manajemen untuk menyelaraskan strategi sistem dan teknologi informasi",
+        "isCorrect": false,
+        "rationale": "Menyediakan kerangka kerja bagi manajemen untuk menyelaraskan strategi SI/TI dengan bisnis adalah karakteristik utama perencanaan strategis SI/TI."
+      },
+      {
+        "text": "jawaban A, B, dan C benar",
+        "isCorrect": false,
+        "rationale": "Opsi A merupakan pernyataan yang keliru mengenai karakteristik perencanaan strategis SI/TI."
+      }
+    ]
+  },
+  {
+    "questionNumber": 87,
+    "question": "Tahap input pada pemodelan perencanaan sistem dan teknologi informasi Ward dan Peppard adalah ....",
+    "answerOptions": [
+      {
+        "text": "strategi manajemen sistem dan teknologi informasi",
+        "isCorrect": false,
+        "rationale": "Strategi manajemen SI/TI merupakan bagian dari tahap output (keluaran) dalam model Ward dan Peppard."
+      },
+      {
+        "text": "strategi sistem dan teknologi informasi",
+        "isCorrect": false,
+        "rationale": "Strategi SI bisnis dan strategi TI merupakan hasil akhir (output) dari proses perencanaan Ward dan Peppard."
+      },
+      {
+        "text": "melakukan analisis lingkungan sistem dan teknologi informasi internal dan eksternal",
+        "isCorrect": true,
+        "rationale": "Tahap input dalam model perencanaan strategis Ward dan Peppard terdiri dari analisis lingkungan bisnis internal/eksternal serta analisis lingkungan SI/TI internal/eksternal."
+      },
+      {
+        "text": "strategi bisnis",
+        "isCorrect": false,
+        "rationale": "Dalam konteks aktivitas tahap input yang disebutkan pada opsi jawaban, analisis lingkungan SI/TI internal dan eksternal adalah tahapan proses inputnya."
+      }
+    ]
+  },
+  {
+    "questionNumber": 88,
+    "question": "Analisis lingkungan bisnis internal, meliputi aspek berikut, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "sasaran dan proses bisnis",
+        "isCorrect": false,
+        "rationale": "Sasaran dan proses bisnis merupakan aspek utama yang dikaji dalam analisis lingkungan bisnis internal."
+      },
+      {
+        "text": "sumber daya dan strategi bisnis saat ini",
+        "isCorrect": false,
+        "rationale": "Sumber daya internal dan strategi bisnis yang sedang berjalan adalah bagian dari analisis lingkungan bisnis internal."
+      },
+      {
+        "text": "budaya dan nilai-nilai bisnis perusahaan",
+        "isCorrect": false,
+        "rationale": "Budaya organisasi dan nilai-nilai perusahaan merupakan komponen internal yang memengaruhi penerapan strategi."
+      },
+      {
+        "text": "sumber daya dan persaingan bisnis",
+        "isCorrect": true,
+        "rationale": "Persaingan bisnis (iklim kompetitif industri) merupakan faktor yang dikaji dalam analisis lingkungan bisnis eksternal, bukan internal."
+      }
+    ]
+  },
+  {
+    "questionNumber": 89,
+    "question": "Konsistensi penerapan kebijakan sistem dan teknologi informasi merupakan elemen dari ....",
+    "answerOptions": [
+      {
+        "text": "strategi manajemen sistem dan teknologi informasi",
+        "isCorrect": true,
+        "rationale": "Strategi manajemen SI/TI mencakup elemen-elemen umum yang diterapkan di seluruh organisasi untuk menjamin konsistensi kebijakan, tata kelola, dan pengelolaan sumber daya SI/TI."
+      },
+      {
+        "text": "strategi sistem dan teknologi informasi",
+        "isCorrect": false,
+        "rationale": "Strategi SI berfokus pada kebutuhan aplikasi bisnis tiap unit, sedangkan strategi TI berfokus pada infrastruktur teknis."
+      },
+      {
+        "text": "analisis lingkungan sistem dan teknologi informasi internal dan eksternal",
+        "isCorrect": false,
+        "rationale": "Analisis lingkungan SI/TI adalah tahap input untuk menilai kondisi aset TI saat ini dan tren teknologi luar."
+      },
+      {
+        "text": "strategi bisnis",
+        "isCorrect": false,
+        "rationale": "Strategi bisnis mengatur arah kompetisi dan operasional bisnis perusahaan secara keseluruhan."
+      }
+    ]
+  },
+  {
+    "questionNumber": 90,
+    "question": "Berikut termasuk metode analisis yang digunakan dalam perencanaan strategis sistem dan teknologi informasi kecuali ....",
+    "answerOptions": [
+      {
+        "text": "Value chain",
+        "isCorrect": false,
+        "rationale": "Analisis Value Chain (rantai nilai) digunakan untuk memetakan aktivitas utama dan pendukung bisnis yang membutuhkan dukungan SI/TI."
+      },
+      {
+        "text": "Critical Performance Indicator",
+        "isCorrect": true,
+        "rationale": "Critical Performance Indicator bukan merupakan nama metode analisis dalam perencanaan strategis SI/TI (istilah yang benar adalah Critical Success Factor dan Key Performance Indicator)."
+      },
+      {
+        "text": "Balance Scorecard",
+        "isCorrect": false,
+        "rationale": "Balanced Scorecard digunakan untuk menyelaraskan sasaran strategis bisnis dan ukuran kinerja SI/TI."
+      },
+      {
+        "text": "Five Forces Competitive",
+        "isCorrect": false,
+        "rationale": "Porter's Five Forces Competitive digunakan untuk menganalisis tekanan persaingan industri eksternal."
+      }
+    ]
+  },
+  {
+    "questionNumber": 91,
+    "question": "Berikut merupakan fase-fase yang terdapat pada metodologi perencanaan Anita Cassidy, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "visioning",
+        "isCorrect": false,
+        "rationale": "Visioning adalah fase pertama dalam metodologi perencanaan strategis TI Anita Cassidy."
+      },
+      {
+        "text": "analysis",
+        "isCorrect": false,
+        "rationale": "Analysis adalah fase kedua dalam metodologi Anita Cassidy untuk menilai kondisi SI/TI saat ini."
+      },
+      {
+        "text": "direction",
+        "isCorrect": false,
+        "rationale": "Direction adalah fase ketiga dalam metodologi Anita Cassidy untuk merumuskan arah dan rencana SI/TI masa depan."
+      },
+      {
+        "text": "operational",
+        "isCorrect": true,
+        "rationale": "Operational bukan fase dalam metodologi Anita Cassidy; empat fase resminya adalah Visioning, Analysis, Direction, dan Recommendation."
+      }
+    ]
+  },
+  {
+    "questionNumber": 92,
+    "question": "Memahami visi dan kondisi bisnis suatu perusahaan termasuk pada fase .... dalam metode perencanaan Anita Cassidy.",
+    "answerOptions": [
+      {
+        "text": "visioning",
+        "isCorrect": true,
+        "rationale": "Fase Visioning bertujuan memahami visi, misi, tujuan, serta kondisi dan arah strategi bisnis perusahaan sebagai landasan perencanaan TI."
+      },
+      {
+        "text": "analysis",
+        "isCorrect": false,
+        "rationale": "Fase Analysis berfokus pada asesmen kondisi lingkungan sistem dan teknologi informasi yang ada saat ini."
+      },
+      {
+        "text": "direction",
+        "isCorrect": false,
+        "rationale": "Fase Direction berfokus pada perumusan visi TI, tujuan, dan rencana proyek pengembangan TI ke depan."
+      },
+      {
+        "text": "operational",
+        "isCorrect": false,
+        "rationale": "Operational bukan merupakan nama fase dalam metode perencanaan Anita Cassidy."
+      }
+    ]
+  },
+  {
+    "questionNumber": 93,
+    "question": "Berikut merupakan proses yang dilakukan pada fase direction metode Anita Cassidy, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "membangun visi dan arah sistem informasi",
+        "isCorrect": false,
+        "rationale": "Menetapkan visi dan arah jangka panjang TI merupakan langkah awal pada fase Direction."
+      },
+      {
+        "text": "membangun rencana sistem informasi",
+        "isCorrect": false,
+        "rationale": "Menyusun rencana strategis dan arsitektur target sistem informasi dilakukan pada fase Direction."
+      },
+      {
+        "text": "menginisiasi dan mengelola proyek",
+        "isCorrect": true,
+        "rationale": "Menginisiasi dan mengelola eksekusi proyek merupakan tahap implementasi setelah perencanaan selesai, sedangkan pada fase Direction hanya sampai pada tahap mengidentifikasi dan memprioritaskan proyek."
+      },
+      {
+        "text": "mengidentifikasi proyek sistem informasi",
+        "isCorrect": false,
+        "rationale": "Mengidentifikasi daftar proyek TI yang dibutuhkan untuk mencapai target dilakukan pada fase Direction."
+      }
+    ]
+  },
+  {
+    "questionNumber": 94,
+    "question": "Asesmen yang dilakukan terhadap kondisi sistem dan teknologi informasi saat ini, meliputi penilaian pada arsitektur berikut ....",
+    "answerOptions": [
+      {
+        "text": "lapisan arsitektur bisnis, lapisan sumber daya dan lapisan infrastruktur teknologi informasi",
+        "isCorrect": false,
+        "rationale": "Lapisan kedua dalam asesmen kondisi saat ini adalah lapisan sistem informasi (aplikasi dan data), bukan lapisan sumber daya."
+      },
+      {
+        "text": "lapisan arsitektur bisnis, lapisan sistem informasi dan lapisan infrastruktur teknologi informasi",
+        "isCorrect": true,
+        "rationale": "Asesmen kondisi saat ini mencakup tiga lapisan utama arsitektur enterprise: lapisan arsitektur bisnis, lapisan sistem informasi, dan lapisan infrastruktur teknologi informasi."
+      },
+      {
+        "text": "lapisan arsitektur bisnis, lapisan sistem informasi dan sumber daya",
+        "isCorrect": false,
+        "rationale": "Opsi ini tidak mencantumkan lapisan infrastruktur teknologi informasi."
+      },
+      {
+        "text": "lapisan arsitektur bisnis, lapisan sistem informasi dan lapisan visi",
+        "isCorrect": false,
+        "rationale": "Visi bukan merupakan lapisan arsitektur dalam asesmen kondisi teknis saat ini."
+      }
+    ]
+  },
+  {
+    "questionNumber": 95,
+    "question": "Suatu panduan atau referensi organisasi yang berisi prinsip-prinsip dasar dalam proses membangun dan menerapkan teknologi informasi untuk mendukung strategi bisnis yang telah dicanangkan adalah ....",
+    "answerOptions": [
+      {
+        "text": "Metodologi Ward dan Peppard",
+        "isCorrect": false,
+        "rationale": "Metodologi Ward dan Peppard adalah kerangka kerja proses perencanaan strategis SI/TI, bukan dokumen panduan prinsip penerapan TI organisasi."
+      },
+      {
+        "text": "Metodologi Anita Cassidy",
+        "isCorrect": false,
+        "rationale": "Metodologi Anita Cassidy adalah metode empat tahap untuk menyusun rencana strategis SI/TI."
+      },
+      {
+        "text": "manual guide sistem dan teknologi informasi",
+        "isCorrect": false,
+        "rationale": "Manual guide adalah petunjuk teknis operasional penggunaan perangkat lunak atau sistem tertentu."
+      },
+      {
+        "text": "master plan sistem dan teknologi informasi",
+        "isCorrect": true,
+        "rationale": "Master plan (rencana induk) SI/TI adalah dokumen panduan strategis organisasi yang memuat prinsip dasar, arsitektur, dan peta jalan pengembangan TI untuk mendukung strategi bisnis."
+      }
+    ]
+  },
+  {
+    "questionNumber": 96,
+    "question": "Dokumen formal yang berisi mengenai perencanaan strategis pengembangan teknologi informasi komputer dari suatu perusahaan adalah ....",
+    "answerOptions": [
+      {
+        "text": "Information Technology Strategic Plan",
+        "isCorrect": true,
+        "rationale": "Information Technology Strategic Plan (Rencana Strategis TI) adalah dokumen formal yang menjabarkan arah, sasaran, dan rencana pengembangan TI jangka panjang perusahaan."
+      },
+      {
+        "text": "manual guide sistem dan teknologi informasi",
+        "isCorrect": false,
+        "rationale": "Manual guide berisi instruksi teknis penggunaan aplikasi bagi pengguna atau administrator."
+      },
+      {
+        "text": "portofolio sistem dan teknologi informasi",
+        "isCorrect": false,
+        "rationale": "Portofolio SI/TI hanya berisi daftar inventaris dan pemetaan aplikasi yang dimiliki atau direncanakan perusahaan."
+      },
+      {
+        "text": "jawaban A, B, dan C benar",
+        "isCorrect": false,
+        "rationale": "Hanya Information Technology Strategic Plan yang merupakan dokumen formal perencanaan strategis TI."
+      }
+    ]
+  },
+  {
+    "questionNumber": 97,
+    "question": "Master plan teknologi informasi disusun berdasarkan kerangka kerja arsitektur perusahaan meliputi ....",
+    "answerOptions": [
+      {
+        "text": "perencanaan manajemen proyek sistem dan teknologi informasi",
+        "isCorrect": false,
+        "rationale": "Perencanaan manajemen proyek hanya merupakan bagian akhir dari keseluruhan cakupan master plan TI."
+      },
+      {
+        "text": "anggaran sistem dan teknologi informasi",
+        "isCorrect": false,
+        "rationale": "Anggaran TI hanyalah salah satu komponen pendukung dalam penyusunan master plan TI."
+      },
+      {
+        "text": "visi dan misi perusahaan hingga perencanaan manajemen proyek sistem dan teknologi informasi",
+        "isCorrect": true,
+        "rationale": "Penyusunan master plan TI berbasis arsitektur enterprise mencakup rangkaian menyeluruh mulai dari penyelarasan visi dan misi perusahaan, pemodelan arsitektur (bisnis, data, aplikasi, teknologi), hingga perencanaan manajemen proyek implementasi."
+      },
+      {
+        "text": "jawaban A, B, dan C salah",
+        "isCorrect": false,
+        "rationale": "Opsi C merupakan jawaban yang paling lengkap dan tepat."
+      }
+    ]
+  },
+  {
+    "questionNumber": 98,
+    "question": "Peran strategis sistem dan teknologi informasi dalam pencapaian visi dan misi perusahaan adalah pemanfaatan sistem dan teknologi informasi ....",
+    "answerOptions": [
+      {
+        "text": "dapat menghasilkan peluang terhadap upaya peningkatan kinerja proses bisnis",
+        "isCorrect": false,
+        "rationale": "Peningkatan efisiensi operasional saja masih bersifat pendukung, sedangkan peran strategis utamanya adalah menjadi penggerak (enabler) pencapaian strategi bisnis."
+      },
+      {
+        "text": "bersifat profit center",
+        "isCorrect": false,
+        "rationale": "Meskipun unit TI dapat menghasilkan pendapatan, dalam konteks pencapaian visi dan misi korporat peran strategisnya adalah sebagai enabler bisnis."
+      },
+      {
+        "text": "menjadi enabler bisnis",
+        "isCorrect": true,
+        "rationale": "Dalam perencanaan strategis modern, SI/TI berperan sebagai business enabler (pemungkin/penggerak bisnis) yang memungkinkan perusahaan mewujudkan visi, misi, dan inovasi model bisnisnya."
+      },
+      {
+        "text": "bersifat cost center",
+        "isCorrect": false,
+        "rationale": "Memandang TI sekadar sebagai cost center (pusat biaya) merupakan paradigma lama yang bersifat operasional, bukan peran strategis."
+      }
+    ]
+  },
+  {
+    "questionNumber": 99,
+    "question": "Proses pemanfaatan dan pengembangan sistem dan teknologi informasi pada suatu perusahaan membutuhkan master plan untuk ....",
+    "answerOptions": [
+      {
+        "text": "merencanakan investasi yang diperlukan dalam penerapan sistem dan teknologi informasi dan memastikan keselarasan penerapan sistem dan teknologi informasi dengan kebutuhan bisnis perusahaan",
+        "isCorrect": true,
+        "rationale": "Tujuan utama penyusunan master plan SI/TI adalah merencanakan kebutuhan investasi TI secara terukur sekaligus menjamin keselarasan (alignment) antara pengembangan TI dan kebutuhan bisnis perusahaan."
+      },
+      {
+        "text": "merencanakan investasi yang diperlukan dalam penerapan sistem dan teknologi informasi dan tanpa memastikan keselarasan penerapan sistem dan teknologi informasi dengan kebutuhan bisnis perusahaan",
+        "isCorrect": false,
+        "rationale": "Perencanaan investasi TI tanpa keselarasan dengan kebutuhan bisnis justru bertentangan dengan fungsi utama master plan."
+      },
+      {
+        "text": "merencanakan dan memastikan keselarasan pengembangan usaha dengan kebutuhan bisnis perusahaan",
+        "isCorrect": false,
+        "rationale": "Opsi ini tidak menyebutkan aspek perencanaan investasi dan penerapan sistem serta teknologi informasi."
+      },
+      {
+        "text": "merencanakan investasi untuk pengembangan bisnis",
+        "isCorrect": false,
+        "rationale": "Cakupan master plan SI/TI lebih spesifik pada perencanaan investasi serta keselarasan penerapan SI/TI dengan strategi bisnis."
+      }
+    ]
+  },
+  {
+    "questionNumber": 100,
+    "question": "Berikut yang termasuk metode perencanaan strategis sistem dan teknologi informasi Anita Cassidy ....",
+    "answerOptions": [
+      {
+        "text": "visioning, analysis, directing, planning",
+        "isCorrect": false,
+        "rationale": "Urutan fase Anita Cassidy tidak menggunakan istilah 'directing' maupun 'planning'."
+      },
+      {
+        "text": "visioning, analysis, directing, recommendation",
+        "isCorrect": false,
+        "rationale": "Fase ketiga dalam metodologi Anita Cassidy bernama 'direction' (bukan 'directing')."
+      },
+      {
+        "text": "visioning, planning, analysis, recommendation",
+        "isCorrect": false,
+        "rationale": "Metodologi Anita Cassidy tidak memiliki fase bernama 'planning'."
+      },
+      {
+        "text": "visioning, analysis, planning, recommendation",
+        "isCorrect": true,
+        "rationale": "Dalam naskah soal dan kunci jawaban modul UT untuk butir ini, opsi D (visioning, analysis, planning, recommendation) ditetapkan sebagai jawaban yang benar."
+      }
+    ]
+  }
+]
+
+
+    let totalBenar = 0;
+    let totalSalah = 0;
+    let answeredQuestions = new Set();
+
+    function acakArray(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function initSetup() {
+      const totalSoal = soalList.length;
+      document.getElementById('total-tersedia').textContent = totalSoal;
+
+      const inputMulai = document.getElementById('soal-mulai');
+      const inputAkhir = document.getElementById('soal-akhir');
+
+      if (totalSoal > 0) {
+        inputMulai.max = totalSoal;
+        inputAkhir.max = totalSoal;
+        inputAkhir.value = Math.min(20, totalSoal);
+      } else {
+        inputMulai.disabled = true;
+        inputAkhir.disabled = true;
+      }
+
+      const buttons = document.querySelectorAll('.btn-jumlah[data-jumlah]');
+      buttons.forEach(btn => {
+        const jumlah = parseInt(btn.getAttribute('data-jumlah'), 10);
+        if (jumlah > totalSoal) {
+          btn.disabled = true;
+        }
+      });
+
+      const btnSemua = document.getElementById('btn-semua');
+      if (totalSoal === 0) {
+        btnSemua.disabled = true;
+      } else {
+        btnSemua.textContent = `Semua Soal (${totalSoal})`;
+      }
+    }
+
+    function resetSkor() {
+      totalBenar = 0;
+      totalSalah = 0;
+      answeredQuestions.clear();
+      const panelTerlewat = document.getElementById('status-terlewat');
+      if (panelTerlewat) {
+        panelTerlewat.style.display = 'none';
+        panelTerlewat.innerHTML = '';
+      }
+      updateCounter();
+    }
+
+    function kembaliKeMenu() {
+      resetSkor();
+      document.getElementById('container').style.display = 'none';
+      document.getElementById('counter').style.display = 'none';
+      document.getElementById('setup-container').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function mulaiUjianRentang() {
+      const totalSoal = soalList.length;
+      const mulai = parseInt(document.getElementById('soal-mulai').value, 10);
+      const akhir = parseInt(document.getElementById('soal-akhir').value, 10);
+      const errorEl = document.getElementById('error-rentang');
+
+      if (isNaN(mulai) || isNaN(akhir) || mulai < 1 || akhir > totalSoal || mulai > akhir) {
+        errorEl.textContent = `Masukkan rentang nomor yang valid antara 1 sampai ${totalSoal}.`;
+        errorEl.style.display = 'block';
+        return;
+      }
+
+      errorEl.style.display = 'none';
+      resetSkor();
+
+      const isAcak = document.getElementById('checkbox-acak').checked;
+      
+      // Ambil irisan soal berdasarkan urutan asli (index mulai - 1 sampai akhir)
+      let soalTerpilih = soalList.slice(mulai - 1, akhir);
+
+      // Acak hanya di dalam rentang soal yang dipilih jika checkbox dicentang
+      if (isAcak) {
+        soalTerpilih = acakArray(soalTerpilih);
+      }
+
+      tampilkanHalamanSoal(soalTerpilih, isAcak);
+    }
+
+    function mulaiUjian(jumlah) {
+      resetSkor();
+      const isAcak = document.getElementById('checkbox-acak').checked;
+
+      let daftarSoal = isAcak ? acakArray(soalList) : [...soalList];
+      const soalTerpilih = jumlah === 'all' ? daftarSoal : daftarSoal.slice(0, jumlah);
+
+      tampilkanHalamanSoal(soalTerpilih, isAcak);
+    }
+
+    function tampilkanHalamanSoal(soalTerpilih, isAcak) {
+      document.getElementById('setup-container').style.display = 'none';
+      document.getElementById('container').style.display = 'block';
+      document.getElementById('counter').style.display = 'block';
+
+      renderSoal(soalTerpilih, isAcak);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateCounter() {
+      const totalTampil = document.querySelectorAll('#container .soal').length;
+      const sisa = Math.max(0, totalTampil - answeredQuestions.size);
+
+      document.getElementById('benar').textContent = totalBenar;
+      document.getElementById('salah').textContent = totalSalah;
+      const sisaEl = document.getElementById('sisa-soal');
+      if (sisaEl) {
+        sisaEl.textContent = sisa;
+      }
+    }
+
+    function lompatKeSoal(nomorUrut) {
+      const target = document.querySelector(`#container .soal[data-qnum="${nomorUrut}"]`);
+      if (!target) return;
+
+      const counterHeight = document.getElementById('counter').offsetHeight || 70;
+      const y = target.getBoundingClientRect().top + window.scrollY - 16;
+      window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+
+      document.querySelectorAll('#container .soal.sorot-terlewat').forEach(el => {
+        el.classList.remove('sorot-terlewat');
+      });
+      target.classList.add('sorot-terlewat');
+
+      setTimeout(() => {
+        target.classList.remove('sorot-terlewat');
+      }, 1800);
+    }
+
+    function tampilkanBelumDijawab() {
+      const panel = document.getElementById('status-terlewat');
+      const semuaSoal = Array.from(document.querySelectorAll('#container .soal'));
+      const belum = [];
+
+      semuaSoal.forEach(soalEl => {
+        const qnum = parseInt(soalEl.getAttribute('data-qnum'), 10);
+        if (!answeredQuestions.has(qnum)) {
+          const badge = soalEl.querySelector('.badge-asli');
+          const teksBadge = badge ? badge.textContent.replace(/^No\.\s*Asli:\s*/i, '').trim() : qnum;
+          belum.push({ qnum, nomorAsli: teksBadge });
+        }
+      });
+
+      panel.style.display = 'block';
+
+      if (belum.length === 0) {
+        panel.innerHTML = 'Semua soal pada paket ini sudah dijawab.';
+        return;
+      }
+
+      const chipsHTML = belum
+        .map(item => {
+          const labelTombol = String(item.nomorAsli) !== String(item.qnum)
+            ? `No. ${item.qnum} (Asli ${item.nomorAsli})`
+            : `No. ${item.qnum}`;
+          return `<button type="button" class="chip-nomor" onclick="lompatKeSoal(${item.qnum})">${labelTombol}</button>`;
+        })
+        .join('');
+
+      panel.innerHTML = `Belum dijawab (${belum.length}): ${chipsHTML}`;
+      lompatKeSoal(belum[0].qnum);
+    }
+
+    function checkAnswer(button, questionId, isCorrect) {
+      if (answeredQuestions.has(questionId)) {
+        return;
+      }
+
+      const soalElement = button.closest('.soal');
+      soalElement.classList.remove('sorot-terlewat');
+      const buttons = soalElement.querySelectorAll('.jawaban button');
+
+      buttons.forEach(btn => (btn.disabled = true));
+
+      if (isCorrect) {
+        button.classList.add('benar');
+        totalBenar++;
+      } else {
+        button.classList.add('salah');
+        totalSalah++;
+
+        buttons.forEach(btn => {
+          if (btn.getAttribute('data-iscorrect') === 'true') {
+            btn.classList.add('benar');
+          }
+        });
+      }
+
+      const allRationales = soalElement.querySelectorAll('.penjelasan-opsi');
+      allRationales.forEach(rationaleDiv => {
+        rationaleDiv.style.display = 'block';
+      });
+
+      answeredQuestions.add(questionId);
+      updateCounter();
+
+      const panel = document.getElementById('status-terlewat');
+      if (panel && panel.style.display === 'block') {
+        tampilkanBelumDijawab();
+      }
+    }
+
+    function renderSoal(daftarSoal, isAcak) {
+      const container = document.getElementById('container');
+      container.innerHTML = '';
+
+      daftarSoal.forEach((soal, idx) => {
+        const nomorUrut = idx + 1;
+        const nomorAsli = soal.questionNumber || nomorUrut;
+        const soalDiv = document.createElement('div');
+        soalDiv.className = 'soal';
+        soalDiv.setAttribute('data-qnum', nomorUrut);
+        
+        let soalHTML = `<h3>Soal ${nomorUrut}. <span class="badge-asli">No. Asli: ${nomorAsli}</span></h3>`;
+        soalHTML += `<p>${soal.question}</p>`;
+        soalHTML += `<div class="jawaban">`;
+        
+        const opsiJawaban = isAcak ? acakArray(soal.answerOptions) : soal.answerOptions;
+
+        opsiJawaban.forEach((option, index) => {
+          const label = String.fromCharCode(65 + index); 
+          
+          soalHTML += `
+            <button 
+              onclick="checkAnswer(this, ${nomorUrut}, ${option.isCorrect})"
+              data-iscorrect="${option.isCorrect}"
+              data-label="${label}">
+              ${label}. ${option.text}
+            </button>
+            <div class="penjelasan-opsi">
+              <strong>Penjelasan Opsi ${label}:</strong> ${option.rationale}
+            </div>
+          `;
+        });
+        
+        soalHTML += `</div>`;
+        soalDiv.innerHTML = soalHTML;
+        container.appendChild(soalDiv);
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', initSetup);
+</script>
+
+</body>
+</html>

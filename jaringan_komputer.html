@@ -1,0 +1,4674 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latihan Soal Ujian</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f4f7f6;
+      margin: 0;
+      padding: 20px 10px;
+    }
+
+    h1, h2 {
+      text-align: center;
+      padding: 10px 0;
+      font-size: 24px;
+      color: #1a237e;
+    }
+
+    .setup-box {
+      background: #ffffff;
+      max-width: 500px;
+      margin: 20px auto;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      text-align: center;
+      border-top: 5px solid #1a237e;
+    }
+
+    .setup-box h2 {
+      margin-top: 0;
+      color: #1a237e;
+      font-size: 18px;
+    }
+
+    .setup-box p {
+      color: #555;
+      font-size: 14px;
+    }
+
+    .opsi-acak {
+      margin: 15px 0;
+      padding: 10px 15px;
+      background: #f3e5f5;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #4a148c;
+      cursor: pointer;
+    }
+
+    .opsi-acak input {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+
+    .rentang-box {
+      background: #f8f9fa;
+      border: 1px solid #c5cae9;
+      border-radius: 8px;
+      padding: 15px;
+      margin: 15px 0 20px 0;
+    }
+
+    .rentang-title {
+      font-weight: 600;
+      color: #1a237e;
+      margin-bottom: 12px;
+      font-size: 15px;
+    }
+
+    .rentang-inputs {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .rentang-inputs label {
+      font-size: 14px;
+      color: #333;
+      font-weight: 500;
+    }
+
+    .rentang-inputs input[type="number"] {
+      width: 75px;
+      padding: 8px;
+      font-size: 15px;
+      font-weight: bold;
+      text-align: center;
+      border: 1px solid #9fa8da;
+      border-radius: 6px;
+      color: #1a237e;
+    }
+
+    .rentang-inputs input[type="number"]:focus {
+      outline: none;
+      border-color: #3f51b5;
+      box-shadow: 0 0 0 2px rgba(63, 81, 181, 0.2);
+    }
+
+    .btn-rentang {
+      width: 100%;
+      padding: 11px;
+      font-size: 15px;
+      font-weight: bold;
+      border-radius: 8px;
+      border: none;
+      background: #1a237e;
+      color: #ffffff;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-rentang:hover {
+      background: #303f9f;
+    }
+
+    .error-msg {
+      color: #d32f2f;
+      font-size: 13px;
+      margin-top: 8px;
+      margin-bottom: 0;
+      font-weight: 500;
+      display: none;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      color: #777;
+      font-size: 13px;
+      margin: 18px 0;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .divider:not(:empty)::before {
+      margin-right: 10px;
+    }
+
+    .divider:not(:empty)::after {
+      margin-left: 10px;
+    }
+
+    .pilihan-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .btn-jumlah {
+      padding: 12px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 8px;
+      border: 1px solid #3f51b5;
+      background: #e8eaf6;
+      color: #1a237e;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-jumlah:hover:not(:disabled) {
+      background: #3f51b5;
+      color: #ffffff;
+    }
+
+    .btn-jumlah:disabled {
+      background: #e0e0e0;
+      border-color: #bdbdbd;
+      color: #9e9e9e;
+      cursor: not-allowed;
+    }
+
+    .soal {
+      background: #ffffff;
+      max-width: 800px;
+      margin: 0 auto 25px auto;
+      border-radius: 10px;
+      padding: 18px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      border-left: 5px solid #42a5f5;
+    }
+
+    h3 {
+      color: #3f51b5;
+      margin-top: 0;
+      margin-bottom: 10px;
+    }
+
+    .gambar-soal {
+      display: block;
+      max-width: 100%;
+      max-height: 320px;
+      height: auto;
+      margin: 12px auto 18px auto;
+      border-radius: 8px;
+      border: 1px solid #c5cae9;
+      object-fit: contain;
+    }
+
+    .badge-asli {
+      font-size: 12px;
+      font-weight: normal;
+      background: #e8eaf6;
+      color: #3f51b5;
+      padding: 2px 8px;
+      border-radius: 12px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .teks-soal {
+      line-height: 1.65;
+      margin-bottom: 15px;
+      color: #222;
+    }
+
+    .teks-soal p {
+      line-height: 1.65;
+      margin: 0 0 12px 0;
+    }
+
+    .teks-soal p:last-child {
+      margin-bottom: 0;
+    }
+
+    .poin-soal {
+      display: block;
+      margin-top: 8px;
+      padding-left: 28px;
+      text-indent: -28px;
+    }
+
+    .poin-soal:first-of-type {
+      margin-top: 10px;
+    }
+
+    .penutup-soal {
+      display: block;
+      margin-top: 12px;
+    }
+
+    .rumus-inline {
+      font-family: 'Cambria Math', 'Times New Roman', serif;
+      font-style: italic;
+      background: #f1f3f4;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .jawaban button {
+      color: #2a2a2a;
+      display: block;
+      width: 100%;
+      padding: 12px 15px;
+      margin: 8px 0;
+      font-size: 16px;
+      border-radius: 8px;
+      border: 1px solid #c5cae9;
+      background: #e8eaf6;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .jawaban button:hover:not(:disabled) {
+      background: #c5cae9;
+    }
+
+    .jawaban button.benar {
+      background-color: #dcf9dc;
+      border-color: #388e3c;
+      font-weight: bold;
+    }
+
+    .jawaban button.salah {
+      background-color: #ffcdd2;
+      border-color: #d32f2f;
+      opacity: 0.7;
+    }
+
+    .gambar-jawaban {
+      display: block;
+      max-width: 100%;
+      max-height: 200px;
+      height: auto;
+      margin: 12px auto;
+      border-radius: 8px;
+      border: 1px solid #c5cae9;
+      object-fit: contain;
+    }
+
+    .penjelasan-opsi {
+      background: #f3e5f5;
+      color: #4a148c;
+      padding: 10px;
+      margin-top: -5px;
+      margin-bottom: 15px;
+      border-radius: 0 0 8px 8px;
+      border-top: none;
+      border-left: 5px solid #7b1fa2;
+      font-size: 14px;
+      line-height: 1.55;
+      display: none;
+    }
+
+    .counter {
+      position: sticky;
+      bottom: 0;
+      background: #1a237e;
+      color: white;
+      padding: 12px 15px;
+      border-radius: 10px 10px 0 0;
+      font-size: 16px;
+      text-align: center;
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.15);
+      display: none;
+    }
+
+    .counter-content {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn-kembali {
+      background: #ffffff;
+      color: #1a237e;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-kembali:hover {
+      background: #e8eaf6;
+    }
+
+    @media screen and (max-width: 600px) {
+      h1, h2 {
+        font-size: 20px;
+      }
+      .jawaban button {
+        font-size: 14px;
+        padding: 10px;
+      }
+    }
+
+    .kode-soal {
+      display: block;
+      background: #f8f9fa;
+      color: #212529;
+      border: 1px solid #d0d7de;
+      border-left: 4px solid #3f51b5;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 12px 0 16px 0;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 14px;
+      line-height: 1.5;
+      white-space: pre;
+      overflow-x: auto;
+      tab-size: 4;
+    }
+
+    .kode-soal code {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .kode-inline {
+      font-family: 'Consolas', 'Courier New', monospace;
+      background: #eef1f8;
+      color: #1a237e;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.92em;
+    }
+
+  .btn-terlewat {
+    background: #ffecb3;
+    color: #4e342e;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .btn-terlewat:hover {
+    background: #ffe082;
+  }
+
+  .status-terlewat {
+    width: 100%;
+    margin-top: 8px;
+    font-size: 13px;
+    color: #fff8e1;
+    display: none;
+  }
+
+  .chip-nomor {
+    display: inline-block;
+    background: #ffffff;
+    color: #1a237e;
+    font-weight: bold;
+    font-size: 12px;
+    padding: 2px 8px;
+    margin: 3px 3px 0 0;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.15s;
+  }
+
+  .chip-nomor:hover {
+    background: #c5cae9;
+    transform: translateY(-1px);
+  }
+
+  .soal.sorot-terlewat {
+    outline: 3px solid #ffa000;
+    box-shadow: 0 0 0 5px rgba(255, 160, 0, 0.22);
+    transition: box-shadow 0.25s ease;
+  }
+
+  </style>
+</head>
+<body>
+
+  <h1>Latihan Soal UO UT</h1>
+  <h2>Jaringan komputer</h2>
+
+  <div id="setup-container" class="setup-box">
+    <h2>Pengaturan Latihan Soal</h2>
+    <p>Total soal tersedia: <strong id="total-tersedia">0</strong> soal</p>
+    
+    <label class="opsi-acak">
+      <input type="checkbox" id="checkbox-acak" checked />
+      Acak Urutan Soal & Opsi Jawaban
+    </label>
+
+    <div class="rentang-box">
+      <div class="rentang-title">Pilih Rentang Nomor Soal</div>
+      <div class="rentang-inputs">
+        <label for="soal-mulai">Dari no:</label>
+        <input type="number" id="soal-mulai" min="1" value="1" />
+        <label for="soal-akhir">Sampai no:</label>
+        <input type="number" id="soal-akhir" min="1" value="20" />
+      </div>
+      <button class="btn-rentang" onclick="mulaiUjianRentang()">Mulai Sesuai Rentang</button>
+      <p id="error-rentang" class="error-msg"></p>
+    </div>
+
+    <div class="divider">atau pilih paket cepat</div>
+
+    <div class="pilihan-grid" id="pilihan-jumlah">
+      <button class="btn-jumlah" data-jumlah="25" onclick="mulaiUjian(25)">25 Soal</button>
+      <button class="btn-jumlah" data-jumlah="35" onclick="mulaiUjian(35)">35 Soal</button>
+      <button class="btn-jumlah" data-jumlah="45" onclick="mulaiUjian(45)">45 Soal</button>
+      <button class="btn-jumlah" data-jumlah="50" onclick="mulaiUjian(50)">50 Soal</button>
+      <button class="btn-jumlah" id="btn-semua" style="grid-column: span 2;" onclick="mulaiUjian('all')">Semua Soal</button>
+    </div>
+  </div>
+
+  <div id="container" style="display: none;"></div>
+  <div id="counter" class="counter">
+    <div class="counter-content">
+      <span>✅ Benar: <strong id="benar">0</strong></span>
+      <span>❌ Salah: <strong id="salah">0</strong></span>
+      <span>⏳ Sisa: <strong id="sisa-soal">0</strong></span>
+      <button type="button" class="btn-terlewat" onclick="tampilkanBelumDijawab()">Cek Belum Dijawab</button>
+      <button type="button" class="btn-kembali" onclick="kembaliKeMenu()">Ganti Paket Soal</button>
+    </div>
+    <div id="status-terlewat" class="status-terlewat"></div>
+  </div>
+
+<script>
+const soalList = [
+  {
+    "questionNumber": 1,
+    "question": "Contoh internet pada grup jaringan regional adalah ....",
+    "answerOptions": [
+      {
+        "text": "NSFNET",
+        "isCorrect": false,
+        "rationale": "NSFNET (National Science Foundation Network) merupakan jaringan backbone nasional di Amerika Serikat."
+      },
+      {
+        "text": "EBONE",
+        "isCorrect": true,
+        "rationale": "EBONE (European Backbone) merupakan salah satu contoh jaringan backbone berskala regional (kawasan Eropa)."
+      },
+      {
+        "text": "jaringan kampus",
+        "isCorrect": false,
+        "rationale": "Jaringan kampus termasuk dalam skala jaringan lokal (LAN/CAN), bukan grup jaringan regional."
+      },
+      {
+        "text": "jaringan antar kampus",
+        "isCorrect": false,
+        "rationale": "Jaringan antar kampus umumnya mencakup skala MAN atau jaringan institusi pendidikan terbatas."
+      }
+    ]
+  },
+  {
+    "questionNumber": 2,
+    "question": "Contoh dari layer aplikasi adalah ....",
+    "answerOptions": [
+      {
+        "text": "IP",
+        "isCorrect": false,
+        "rationale": "IP (Internet Protocol) beroperasi pada lapisan Internetwork (Network layer)."
+      },
+      {
+        "text": "Telnet",
+        "isCorrect": true,
+        "rationale": "Telnet adalah protokol akses jarak jauh yang bekerja pada lapisan Aplikasi (Application layer) dalam model TCP/IP maupun OSI."
+      },
+      {
+        "text": "ICMP",
+        "isCorrect": false,
+        "rationale": "ICMP (Internet Control Message Protocol) beroperasi pada lapisan Internetwork."
+      },
+      {
+        "text": "ATM",
+        "isCorrect": false,
+        "rationale": "ATM (Asynchronous Transfer Mode) merupakan teknologi switching pada lapisan Network Interface / Data Link."
+      }
+    ]
+  },
+  {
+    "questionNumber": 3,
+    "question": "Layer pada Protokol TCP/IP yang merupakan perangkat keras pada jaringan adalah layer ....",
+    "answerOptions": [
+      {
+        "text": "aplikasi",
+        "isCorrect": false,
+        "rationale": "Layer aplikasi menangani antarmuka protokol aplikasi perangkat lunak dengan pengguna."
+      },
+      {
+        "text": "transport",
+        "isCorrect": false,
+        "rationale": "Layer transport mengatur pengiriman data end-to-end antar host (seperti TCP dan UDP)."
+      },
+      {
+        "text": "internetwork",
+        "isCorrect": false,
+        "rationale": "Layer internetwork bertanggung jawab atas pengalamatan logis (IP) dan perutean paket."
+      },
+      {
+        "text": "network interface",
+        "isCorrect": true,
+        "rationale": "Layer Network Interface (Link layer) pada model TCP/IP berkaitan langsung dengan perangkat keras jaringan fisik dan media transmisi."
+      }
+    ]
+  },
+  {
+    "questionNumber": 4,
+    "question": "ARP merupakan salah satu contoh layer ....",
+    "answerOptions": [
+      {
+        "text": "aplikasi",
+        "isCorrect": false,
+        "rationale": "ARP tidak berinteraksi dengan aplikasi pengguna di lapisan teratas."
+      },
+      {
+        "text": "transport",
+        "isCorrect": false,
+        "rationale": "Layer transport berisi protokol seperti TCP dan UDP."
+      },
+      {
+        "text": "internetwork",
+        "isCorrect": false,
+        "rationale": "Dalam klasifikasi modul ini, ARP ditempatkan pada lapisan antarmuka jaringan untuk memetakan alamat logis ke fisik."
+      },
+      {
+        "text": "network interface",
+        "isCorrect": true,
+        "rationale": "ARP (Address Resolution Protocol) menerjemahkan alamat IP ke alamat fisik MAC pada lapisan Network Interface."
+      }
+    ]
+  },
+  {
+    "questionNumber": 5,
+    "question": "Perangkat atau aplikasi yang memberikan pelayanan kepada user internet adalah ....",
+    "answerOptions": [
+      {
+        "text": "client",
+        "isCorrect": false,
+        "rationale": "Client adalah perangkat atau aplikasi pengguna yang meminta layanan dari server."
+      },
+      {
+        "text": "server",
+        "isCorrect": true,
+        "rationale": "Server adalah sistem komputer atau aplikasi yang menyediakan sumber daya, data, dan layanan kepada pengguna (client) di jaringan internet."
+      },
+      {
+        "text": "hosting",
+        "isCorrect": false,
+        "rationale": "Hosting adalah layanan penyewaan ruang penyimpanan dan sumber daya server."
+      },
+      {
+        "text": "route",
+        "isCorrect": false,
+        "rationale": "Route merujuk pada jalur perjalanan paket data di dalam jaringan."
+      }
+    ]
+  },
+  {
+    "questionNumber": 6,
+    "question": "Perangkat yang berfungsi untuk menghubungkan jaringan pada layer internetwork dan mengarahkan jalur paket data adalah ....",
+    "answerOptions": [
+      {
+        "text": "router",
+        "isCorrect": true,
+        "rationale": "Router bekerja pada lapisan Internetwork (Network layer) untuk menghubungkan jaringan berbeda dan menentukan rute terbaik bagi paket data."
+      },
+      {
+        "text": "bridge",
+        "isCorrect": false,
+        "rationale": "Bridge beroperasi pada lapisan Data Link (Network Interface) berdasarkan alamat MAC."
+      },
+      {
+        "text": "gateway",
+        "isCorrect": false,
+        "rationale": "Gateway menghubungkan dua jaringan yang memiliki arsitektur atau protokol yang berbeda secara menyeluruh."
+      },
+      {
+        "text": "switch",
+        "isCorrect": false,
+        "rationale": "Switch standar bekerja pada lapisan Data Link untuk meneruskan frame dalam satu LAN."
+      }
+    ]
+  },
+  {
+    "questionNumber": 7,
+    "question": "Internet dapat digunakan pertama kali secara komersial pada tahun ....",
+    "answerOptions": [
+      {
+        "text": "1991",
+        "isCorrect": false,
+        "rationale": "Pada tahun 1991 World Wide Web mulai diperkenalkan ke publik, namun pembukaan akses komersial luas menyusul setelahnya."
+      },
+      {
+        "text": "1992",
+        "isCorrect": false,
+        "rationale": "Tahun 1992 merupakan masa transisi pengelolaan backbone jaringan di Amerika Serikat."
+      },
+      {
+        "text": "1993",
+        "isCorrect": false,
+        "rationale": "Tahun 1993 ditandai dengan rilis browser grafis Mosaic yang memopulerkan web."
+      },
+      {
+        "text": "1994",
+        "isCorrect": true,
+        "rationale": "Sesuai kronologi sejarah internet pada modul, internet mulai digunakan secara komersial untuk masyarakat luas pada tahun 1994."
+      }
+    ]
+  },
+  {
+    "questionNumber": 8,
+    "question": "OSI model (ISO 7498) dibagi menjadi ....",
+    "answerOptions": [
+      {
+        "text": "4 layer",
+        "isCorrect": false,
+        "rationale": "Model yang memiliki 4 lapisan adalah arsitektur TCP/IP, bukan model referensi OSI."
+      },
+      {
+        "text": "5 layer",
+        "isCorrect": false,
+        "rationale": "Model OSI standar ISO 7498 tidak terdiri atas 5 lapisan."
+      },
+      {
+        "text": "6 layer",
+        "isCorrect": false,
+        "rationale": "Model referensi OSI memiliki 7 lapisan, bukan 6 lapisan."
+      },
+      {
+        "text": "7 layer",
+        "isCorrect": true,
+        "rationale": "Model referensi OSI (ISO 7498) terdiri atas 7 lapisan: Physical, Data Link, Network, Transport, Session, Presentation, dan Application."
+      }
+    ]
+  },
+  {
+    "questionNumber": 9,
+    "question": "Badan penelitian yang dibentuk oleh DARPA adalah ....",
+    "answerOptions": [
+      {
+        "text": "NSFNET",
+        "isCorrect": false,
+        "rationale": "NSFNET dibentuk oleh National Science Foundation (NSF), bukan DARPA."
+      },
+      {
+        "text": "ARPANET",
+        "isCorrect": true,
+        "rationale": "ARPANET (Advanced Research Projects Agency Network) merupakan proyek jaringan penelitian yang dibentuk oleh DARPA (Departemen Pertahanan AS) dan menjadi cikal bakal internet."
+      },
+      {
+        "text": "CERFNet",
+        "isCorrect": false,
+        "rationale": "CERFNet adalah jaringan regional di California yang didanai NSF."
+      },
+      {
+        "text": "AUP",
+        "isCorrect": false,
+        "rationale": "AUP adalah singkatan dari Acceptable Use Policy (kebijakan penggunaan yang dapat diterima)."
+      }
+    ]
+  },
+  {
+    "questionNumber": 10,
+    "question": "Perangkat yang menghubungkan jaringan pada layer network interface dan meneruskan frame adalah ....",
+    "answerOptions": [
+      {
+        "text": "router",
+        "isCorrect": false,
+        "rationale": "Router bekerja pada layer internetwork/network dan meneruskan paket (packet), bukan frame."
+      },
+      {
+        "text": "bridge",
+        "isCorrect": true,
+        "rationale": "Bridge bekerja pada lapisan Data Link (Network Interface) untuk menghubungkan segmen jaringan dan meneruskan unit data berupa frame berdasarkan alamat MAC."
+      },
+      {
+        "text": "gateway",
+        "isCorrect": false,
+        "rationale": "Gateway menghubungkan jaringan dengan protokol yang berbeda hingga lapisan atas."
+      },
+      {
+        "text": "switch",
+        "isCorrect": false,
+        "rationale": "Meskipun switch juga meneruskan frame, dalam rangkuman modul ini definisi perangkat penghubung segmen penerus frame secara spesifik merujuk pada bridge."
+      }
+    ]
+  },
+  {
+    "questionNumber": 11,
+    "question": "Model OSI terdiri dari 7 layer, yang dibagi menjadi dua layer utama, yaitu layer atas dan bawah. Layer yang difokuskan untuk pelayanan dari suatu aplikasi adalah layer ....",
+    "answerOptions": [
+      {
+        "text": "1, 2, dan 3",
+        "isCorrect": false,
+        "rationale": "Layer 1 (Physical), 2 (Data Link), dan 3 (Network) merupakan kelompok lower layer yang berfokus pada transmisi bit, frame, dan paket di jaringan."
+      },
+      {
+        "text": "2, 3, dan 4",
+        "isCorrect": false,
+        "rationale": "Layer 2, 3, dan 4 berfokus pada pengiriman dan transportasi data antar host."
+      },
+      {
+        "text": "4, 5, dan 6",
+        "isCorrect": false,
+        "rationale": "Layer 4 (Transport) berfungsi sebagai penghubung antara lower layer dan upper layer, bukan kelompok utama pelayanan aplikasi."
+      },
+      {
+        "text": "5, 6, dan 7",
+        "isCorrect": true,
+        "rationale": "Layer atas (upper layers) yang terdiri atas layer 5 (Session), 6 (Presentation), dan 7 (Application) berfokus pada penyajian dan pelayanan langsung untuk aplikasi pengguna."
+      }
+    ]
+  },
+  {
+    "questionNumber": 12,
+    "question": "Contoh dari Layer Transport adalah ....",
+    "answerOptions": [
+      {
+        "text": "TCP dan SQL",
+        "isCorrect": false,
+        "rationale": "TCP berada di layer Transport, sedangkan SQL berada di layer Session/Application."
+      },
+      {
+        "text": "JPEG dan ASCII",
+        "isCorrect": false,
+        "rationale": "JPEG dan ASCII merupakan standar format data pada layer Presentation."
+      },
+      {
+        "text": "UDP dan SPX",
+        "isCorrect": true,
+        "rationale": "UDP (User Datagram Protocol) dan SPX (Sequenced Packet Exchange) adalah protokol yang beroperasi pada Layer Transport (Layer 4)."
+      },
+      {
+        "text": "IP dan IEEE",
+        "isCorrect": false,
+        "rationale": "IP berada di layer Network, sedangkan IEEE adalah organisasi standar jaringan (Layer 1 dan 2)."
+      }
+    ]
+  },
+  {
+    "questionNumber": 13,
+    "question": "Apabila ada program komputer yang melakukan akses jaringan maka pada layer OSI tugas ini dilakukan oleh layer ....",
+    "answerOptions": [
+      {
+        "text": "aplikasi",
+        "isCorrect": true,
+        "rationale": "Layer Aplikasi (Layer 7) berfungsi menyediakan antarmuka layanan jaringan langsung kepada program atau perangkat lunak aplikasi pengguna."
+      },
+      {
+        "text": "presentasi",
+        "isCorrect": false,
+        "rationale": "Layer Presentasi bertugas menerjemahkan, mengenkripsi, dan mengompresi format data."
+      },
+      {
+        "text": "session",
+        "isCorrect": false,
+        "rationale": "Layer Session bertugas membuka, mengelola, dan menutup sesi komunikasi antar aplikasi."
+      },
+      {
+        "text": "transport",
+        "isCorrect": false,
+        "rationale": "Layer Transport bertugas memecah data menjadi segmen dan memastikan keandalan pengiriman."
+      }
+    ]
+  },
+  {
+    "questionNumber": 14,
+    "question": "Layer pada OSI yang bertugas untuk mengurutkan atau melakukan error-recovery pada saat mengurutkan data yang datang adalah layer ....",
+    "answerOptions": [
+      {
+        "text": "aplikasi",
+        "isCorrect": false,
+        "rationale": "Layer aplikasi tidak menangani segmentasi, pengurutan paket, maupun mekanisme error-recovery transmisi."
+      },
+      {
+        "text": "presentasi",
+        "isCorrect": false,
+        "rationale": "Layer presentasi berfokus pada sintaks dan format representasi data."
+      },
+      {
+        "text": "session",
+        "isCorrect": false,
+        "rationale": "Layer session mengatur sinkronisasi dialog komunikasi, bukan pengurutan segmen data."
+      },
+      {
+        "text": "transport",
+        "isCorrect": true,
+        "rationale": "Layer Transport bertanggung jawab melakukan segmentasi, pengurutan kembali (resequencing), kendali aliran (flow control), serta pemulihan kesalahan (error-recovery) pada pengiriman data."
+      }
+    ]
+  },
+  {
+    "questionNumber": 15,
+    "question": "RJ45 merupakan contoh dari layer ....",
+    "answerOptions": [
+      {
+        "text": "aplikasi",
+        "isCorrect": false,
+        "rationale": "RJ45 adalah konektor fisik kabel jaringan, bukan protokol lapisan aplikasi."
+      },
+      {
+        "text": "presentasi",
+        "isCorrect": false,
+        "rationale": "Layer presentasi berkaitan dengan format data perangkat lunak, bukan konektor perangkat keras."
+      },
+      {
+        "text": "physical",
+        "isCorrect": true,
+        "rationale": "Konektor RJ45, kabel UTP, dan spesifikasi sinyal elektrik merupakan bagian dari Layer Physical (Layer 1) pada model OSI."
+      },
+      {
+        "text": "data link",
+        "isCorrect": false,
+        "rationale": "Layer data link menangani pengalamatan fisik MAC dan pembingkaian (framing), sedangkan konektor fisiknya berada pada layer physical."
+      }
+    ]
+  },
+  {
+    "questionNumber": 16,
+    "question": "Layer yang bertugas untuk mengurusi format data yang dapat dipahami oleh berbagai macam media adalah layer ....",
+    "answerOptions": [
+      {
+        "text": "aplikasi",
+        "isCorrect": false,
+        "rationale": "Layer aplikasi menyediakan layanan komunikasi bagi program pengguna."
+      },
+      {
+        "text": "presentasi",
+        "isCorrect": true,
+        "rationale": "Layer Presentasi (Layer 6) berfungsi menerjemahkan dan mengatur format data (seperti ASCII, JPEG, MPEG) agar dapat dibaca dan dipahami oleh sistem maupun media yang berbeda."
+      },
+      {
+        "text": "physical",
+        "isCorrect": false,
+        "rationale": "Layer physical hanya mentransmisikan aliran bit biner mentah melalui media fisik."
+      },
+      {
+        "text": "data link",
+        "isCorrect": false,
+        "rationale": "Layer data link mengatur akses media fisik dan deteksi kesalahan pada level frame."
+      }
+    ]
+  },
+  {
+    "questionNumber": 17,
+    "question": "Data yang dikirim diubah dalam bentuk segmen. Hal ini terjadi pada layer ....",
+    "answerOptions": [
+      {
+        "text": "transport",
+        "isCorrect": true,
+        "rationale": "Pada proses enkapsulasi data, Layer Transport memecah data dari lapisan atas menjadi unit-unit kecil yang disebut segmen (segment)."
+      },
+      {
+        "text": "network",
+        "isCorrect": false,
+        "rationale": "Pada Layer Network, unit data (PDU) berbentuk paket (packet)."
+      },
+      {
+        "text": "data link",
+        "isCorrect": false,
+        "rationale": "Pada Layer Data Link, unit data (PDU) berbentuk bingkai (frame)."
+      },
+      {
+        "text": "physical",
+        "isCorrect": false,
+        "rationale": "Pada Layer Physical, data ditransmisikan dalam bentuk bit."
+      }
+    ]
+  },
+  {
+    "questionNumber": 18,
+    "question": "Langkah yang dilakukan ketika melaksanakan enkapsulasi data ada ....",
+    "answerOptions": [
+      {
+        "text": "4",
+        "isCorrect": false,
+        "rationale": "Proses enkapsulasi data mengikuti tahapan lapisan pengiriman dari atas ke bawah."
+      },
+      {
+        "text": "5",
+        "isCorrect": true,
+        "rationale": "Sesuai penjelasan materi modul, tahapan enkapsulasi data terdiri atas 5 langkah utama: pembentukan data (user information), konversi menjadi segmen, pengubahan menjadi paket, pengubahan menjadi frame, dan konversi menjadi bit."
+      },
+      {
+        "text": "6",
+        "isCorrect": false,
+        "rationale": "Jumlah langkah enkapsulasi yang dijelaskan dalam modul bukan 6 langkah."
+      },
+      {
+        "text": "7",
+        "isCorrect": false,
+        "rationale": "Meskipun model OSI memiliki 7 lapisan, proses konversi unit data enkapsulasi dikelompokkan dalam 5 langkah."
+      }
+    ]
+  },
+  {
+    "questionNumber": 19,
+    "question": "Perbedaan model referensi OSI dan TCP/IP salah satunya terdapat pada network interface yang setara pada OSI di layer ....",
+    "answerOptions": [
+      {
+        "text": "physical dan data link",
+        "isCorrect": true,
+        "rationale": "Lapisan Network Interface (Host-to-Network) pada model TCP/IP menggabungkan fungsi dari dua lapisan terbawah model OSI, yaitu Layer Physical (Layer 1) dan Layer Data Link (Layer 2)."
+      },
+      {
+        "text": "data link dan network",
+        "isCorrect": false,
+        "rationale": "Layer Network pada OSI setara dengan layer Internet/Internetwork pada TCP/IP."
+      },
+      {
+        "text": "network dan transport",
+        "isCorrect": false,
+        "rationale": "Kedua lapisan ini masing-masing memiliki padanan terpisah pada model TCP/IP (Internet dan Transport)."
+      },
+      {
+        "text": "transport dan session",
+        "isCorrect": false,
+        "rationale": "Layer Session pada OSI digabungkan ke dalam layer Application pada model TCP/IP."
+      }
+    ]
+  },
+  {
+    "questionNumber": 20,
+    "question": "Ukuran MAC atau Media Access Control yang ditanamkan pada pengalamatan perangkat jaringan adalah ....",
+    "answerOptions": [
+      {
+        "text": "32 bit",
+        "isCorrect": false,
+        "rationale": "32 bit adalah ukuran panjang alamat logis IPv4."
+      },
+      {
+        "text": "48 bit",
+        "isCorrect": true,
+        "rationale": "Alamat fisik MAC (Media Access Control) memiliki panjang 48 bit (6 oktet) yang umumnya ditulis dalam 12 digit bilangan heksadesimal."
+      },
+      {
+        "text": "64 bit",
+        "isCorrect": false,
+        "rationale": "Alamat MAC standar IEEE 802 berukuran 48 bit, bukan 64 bit."
+      },
+      {
+        "text": "128 bit",
+        "isCorrect": false,
+        "rationale": "128 bit adalah ukuran panjang alamat IPv6."
+      }
+    ]
+  },
+  {
+    "questionNumber": 21,
+    "question": "Berikut ini yang termasuk ke dalam area WAN adalah ....",
+    "answerOptions": [
+      {
+        "text": "kampus",
+        "isCorrect": false,
+        "rationale": "Jaringan dalam area satu kampus termasuk dalam cakupan LAN atau Campus Area Network (CAN)."
+      },
+      {
+        "text": "gedung",
+        "isCorrect": false,
+        "rationale": "Jaringan di dalam satu gedung termasuk dalam cakupan Local Area Network (LAN)."
+      },
+      {
+        "text": "kota",
+        "isCorrect": false,
+        "rationale": "Jaringan yang mencakup area satu kota merupakan wilayah Metropolitan Area Network (MAN)."
+      },
+      {
+        "text": "negara",
+        "isCorrect": true,
+        "rationale": "Wide Area Network (WAN) adalah jaringan komputer dengan cakupan geografis yang sangat luas, meliputi antarwilayah, antarkota, negara, hingga benua."
+      }
+    ]
+  },
+  {
+    "questionNumber": 22,
+    "question": "Gambar berikut merupakan simbol dari perangkat ....",
+    "image": "22.png",
+    "answerOptions": [
+      {
+        "text": "hub",
+        "isCorrect": false,
+        "rationale": "Simbol standar jaringan untuk hub berupa kotak persegi panjang dengan satu anak panah dua arah lurus."
+      },
+      {
+        "text": "bridge",
+        "isCorrect": false,
+        "rationale": "Simbol standar bridge umumnya digambarkan sebagai kotak persegi dengan garis penghubung segmen."
+      },
+      {
+        "text": "switch",
+        "isCorrect": false,
+        "rationale": "Simbol standar switch berupa kotak persegi panjang dengan empat anak panah sejajar yang menunjuk ke kiri dan kanan."
+      },
+      {
+        "text": "router",
+        "isCorrect": true,
+        "rationale": "Ikon berbentuk silinder (tabung) dengan empat anak panah mengarah ke dalam dan ke luar secara menyilang di bagian atas merupakan simbol standar Cisco untuk perangkat router."
+      }
+    ]
+  },
+  {
+    "questionNumber": 23,
+    "question": "Pada teknologi Ethernet digunakan format [ x ][ y ][ z ], di mana x merupakan simbol dari ....",
+    "answerOptions": [
+      {
+        "text": "kecepatan",
+        "isCorrect": true,
+        "rationale": "Dalam penamaan standar Ethernet seperti 10BASE-T atau 100BASE-TX, bagian pertama [x] menunjukkan kecepatan transmisi data dalam satuan Mbps (misalnya 10 Mbps atau 100 Mbps)."
+      },
+      {
+        "text": "jenis teknologi",
+        "isCorrect": false,
+        "rationale": "Jenis teknologi/metode pensinyalan (BASE untuk baseband atau BROAD untuk broadband) diwakili oleh bagian tengah [y]."
+      },
+      {
+        "text": "jenis media",
+        "isCorrect": false,
+        "rationale": "Jenis media fisik atau panjang segmen maksimal (seperti T untuk twisted pair atau F untuk fiber) diwakili oleh bagian akhir [z]."
+      },
+      {
+        "text": "kabel",
+        "isCorrect": false,
+        "rationale": "Spesifikasi jenis kabel terletak pada bagian akhir [z]."
+      }
+    ]
+  },
+  {
+    "questionNumber": 24,
+    "question": "Terdapat dua media transmisi, yaitu media terarah dan media tidak terarah, yang termasuk dalam media tidak terarah adalah ....",
+    "answerOptions": [
+      {
+        "text": "transmisi radio",
+        "isCorrect": true,
+        "rationale": "Media transmisi tidak terarah (unguided media) menyalurkan gelombang elektromagnetik tanpa menggunakan konduktor fisik, seperti gelombang radio, gelombang mikro, dan inframerah."
+      },
+      {
+        "text": "ciaxial",
+        "isCorrect": false,
+        "rationale": "Kabel coaxial (tertulis 'ciaxial') merupakan media transmisi terarah (guided media) berbasis kabel."
+      },
+      {
+        "text": "twisted pair",
+        "isCorrect": false,
+        "rationale": "Kabel twisted pair (UTP/STP) adalah media transmisi terarah yang menggunakan pasangan kabel tembaga terpilin."
+      },
+      {
+        "text": "fiber",
+        "isCorrect": false,
+        "rationale": "Kabel serat optik (fiber optic) adalah media transmisi terarah yang memandu cahaya melalui inti kaca/plastik."
+      }
+    ]
+  },
+  {
+    "questionNumber": 25,
+    "question": "Gambar berikut merupakan jenis kabel ....",
+    "image": "25.png",
+    "answerOptions": [
+      {
+        "text": "UTP",
+        "isCorrect": false,
+        "rationale": "Kabel UTP terdiri atas 4 pasang kabel tembaga kecil yang saling terpilin tanpa anyaman pelindung logam."
+      },
+      {
+        "text": "coaxial",
+        "isCorrect": true,
+        "rationale": "Struktur kabel yang memiliki satu konduktor inti tembaga di pusat yang dikelilingi lapisan isolator, anyaman serabut logam (braided shield), dan jaket pelindung plastik luar adalah ciri khas kabel coaxial."
+      },
+      {
+        "text": "fiber",
+        "isCorrect": false,
+        "rationale": "Kabel fiber optik menggunakan inti serat kaca atau plastik (core dan cladding) untuk menghantarkan cahaya, bukan inti tembaga."
+      },
+      {
+        "text": "STP",
+        "isCorrect": false,
+        "rationale": "Kabel STP berisi pasangan kawat terpilin yang dibungkus foil pelindung, bukan satu inti tembaga tunggal di tengah."
+      }
+    ]
+  },
+  {
+    "questionNumber": 26,
+    "question": "Urutan pemasangan kabel jenis TIA/EIA-586-B adalah ....",
+    "answerOptions": [
+      {
+        "text": "putih orange, orange, putih hijau, biru, putih biru hijau, putih coklat coklat",
+        "isCorrect": true,
+        "rationale": "Urutan standar warna pengkabelan TIA/EIA-568-B (tertulis 586-B pada soal) dari pin 1 hingga pin 8 adalah: Putih Oranye, Oranye, Putih Hijau, Biru, Putih Biru, Hijau, Putih Cokelat, Cokelat."
+      },
+      {
+        "text": "putih orange, orange, putih hijau, putih biru, biru, hijau, putih coklat coklat",
+        "isCorrect": false,
+        "rationale": "Urutan pin 4 dan 5 terbalik; pada standar B, kabel Biru menempati pin 4 dan Putih Biru menempati pin 5."
+      },
+      {
+        "text": "putih hijau, hijau, putih orange, biru, putih biru, orange, putih coklat, coklat",
+        "isCorrect": false,
+        "rationale": "Susunan warna ini adalah urutan untuk standar TIA/EIA-568-A, bukan standar B."
+      },
+      {
+        "text": "putih hijau, hijau, putih orange, putih biru, biru, orange, putih coklat, coklat",
+        "isCorrect": false,
+        "rationale": "Susunan ini diawali pasangan hijau (standar A) serta menukar posisi pin 4 dan 5."
+      }
+    ]
+  },
+  {
+    "questionNumber": 27,
+    "question": "Jenis konektor berikut adalah ....",
+    "image": "27.png",
+    "answerOptions": [
+      {
+        "text": "LC",
+        "isCorrect": false,
+        "rationale": "Konektor LC (Lucent Connector) berukuran lebih ramping dengan tuas pengunci mirip klip RJ45."
+      },
+      {
+        "text": "MT Array",
+        "isCorrect": false,
+        "rationale": "Konektor MT Array (seperti MPO/MTP) memiliki kepala datar lebar untuk menampung banyak serat optik sekaligus dalam satu baris."
+      },
+      {
+        "text": "SC",
+        "isCorrect": true,
+        "rationale": "Gambar tersebut menampilkan konektor SC (Subscriber Connector / Standard Connector) tunggal yang berbentuk persegi kotak dan menggunakan sistem penguncian push-pull."
+      },
+      {
+        "text": "SC Duplex",
+        "isCorrect": false,
+        "rationale": "SC Duplex terdiri atas dua buah konektor SC yang digabungkan secara berpasangan menjadi satu unit."
+      }
+    ]
+  },
+  {
+    "questionNumber": 28,
+    "question": "Salah satu ciri dari kabel Straight-Through adalah ....",
+    "answerOptions": [
+      {
+        "text": "kedua ujung mempunyai aturan yang sama",
+        "isCorrect": true,
+        "rationale": "Kabel UTP tipe Straight-Through memiliki susunan urutan warna pin yang identik pada kedua ujung konektornya (ujung A menggunakan T568B dan ujung B juga T568B, atau keduanya T568A)."
+      },
+      {
+        "text": "kedua ujung mempunyai aturan yang berbeda",
+        "isCorrect": false,
+        "rationale": "Susunan urutan warna berbeda pada kedua ujung (T568A di satu sisi dan T568B di sisi lain) adalah ciri kabel Cross-Over."
+      },
+      {
+        "text": "digunakan pada perangkat sejenis",
+        "isCorrect": false,
+        "rationale": "Kabel Straight-Through digunakan untuk menghubungkan perangkat yang berbeda jenis (misalnya PC ke switch atau switch ke router)."
+      },
+      {
+        "text": "menggunakan kabel coaxial",
+        "isCorrect": false,
+        "rationale": "Istilah Straight-Through merujuk pada pengkabelan pasangan terpilin (UTP/STP), bukan kabel coaxial."
+      }
+    ]
+  },
+  {
+    "questionNumber": 29,
+    "question": "Gambar berikut merupakan aturan pemasangan kabel berdasarkan ....",
+    "image": "29.png",
+    "answerOptions": [
+      {
+        "text": "TIA/EIA-586-B",
+        "isCorrect": false,
+        "rationale": "Standar B diawali dengan pasangan kabel Putih Oranye dan Oranye pada pin 1 dan 2."
+      },
+      {
+        "text": "TIA/EIA-586-A",
+        "isCorrect": false,
+        "rationale": "Penulisan nomor kode standar resmi dari Telecommunications Industry Association adalah 568, bukan 586."
+      },
+      {
+        "text": "TIA/EIA-568-B",
+        "isCorrect": false,
+        "rationale": "Pada standar TIA/EIA-568-B, pasangan warna oranye berada di posisi pin 1-2 dan hijau di pin 3 dan 6."
+      },
+      {
+        "text": "TIA/EIA-568-A",
+        "isCorrect": true,
+        "rationale": "Gambar menunjukkan urutan warna Putih Hijau, Hijau, Putih Oranye, Biru, Putih Biru, Oranye, Putih Cokelat, Cokelat, yang merupakan standar resmi pengkabelan TIA/EIA-568-A."
+      }
+    ]
+  },
+  {
+    "questionNumber": 30,
+    "question": "Salah satu ciri dari kabel kategori CAT 3 adalah ....",
+    "answerOptions": [
+      {
+        "text": "1 Mbps",
+        "isCorrect": false,
+        "rationale": "Kecepatan hingga 1 Mbps merupakan karakteristik kabel UTP Kategori 1 (CAT 1) untuk komunikasi suara telepon."
+      },
+      {
+        "text": "4 Mbps",
+        "isCorrect": false,
+        "rationale": "Kecepatan maksimal 4 Mbps merupakan karakteristik kabel UTP Kategori 2 (CAT 2)."
+      },
+      {
+        "text": "16 Mbps",
+        "isCorrect": true,
+        "rationale": "Kabel UTP Kategori 3 (CAT 3) dirancang untuk transmisi data dengan kecepatan maksimal hingga 16 Mbps (digunakan pada Ethernet 10BASE-T)."
+      },
+      {
+        "text": "30 Mbps",
+        "isCorrect": false,
+        "rationale": "Kabel CAT 3 memiliki batas bandwidth/kecepatan hingga 16 Mbps, bukan 30 Mbps."
+      }
+    ]
+  },
+  {
+    "questionNumber": 31,
+    "question": "Bilangan biner dari IP address 243.123.111.6 adalah ....",
+    "answerOptions": [
+      {
+        "text": "11110011.01111011.01101110.00000110",
+        "isCorrect": false,
+        "rationale": "Oktet ketiga 01101110 bernilai desimal 110, bukan 111."
+      },
+      {
+        "text": "11110011.01111011.01101111.00000110",
+        "isCorrect": true,
+        "rationale": "Konversi tiap oktet ke biner 8-bit: 243 = 128+64+32+16+2+1 (11110011), 123 = 64+32+16+8+2+1 (01111011), 111 = 64+32+8+4+2+1 (01101111), dan 6 = 4+2 (00000110)."
+      },
+      {
+        "text": "11110011.10000000.01101110.00000110",
+        "isCorrect": false,
+        "rationale": "Oktet kedua 10000000 bernilai 128 dan oktet ketiga 01101110 bernilai 110."
+      },
+      {
+        "text": "11110011.01111011.01101111.00001000",
+        "isCorrect": false,
+        "rationale": "Oktet keempat 00001000 bernilai desimal 8, bukan 6."
+      }
+    ]
+  },
+  {
+    "questionNumber": 32,
+    "question": "Jumlah jaringan yang dapat ditampung IP address kelas A adalah ....",
+    "answerOptions": [
+      {
+        "text": "126",
+        "isCorrect": true,
+        "rationale": "IP address Kelas A menggunakan 7 bit untuk Network ID (2^7 = 128), dikurangi 2 alamat cadangan (0.0.0.0 untuk default route dan 127.0.0.0 untuk loopback), sehingga tersedia 126 jaringan."
+      },
+      {
+        "text": "127",
+        "isCorrect": false,
+        "rationale": "Blok 127.x.x.x dicadangkan khusus untuk pengujian loopback lokal sehingga tidak dihitung sebagai jaringan publik yang dapat dialokasikan."
+      },
+      {
+        "text": "128",
+        "isCorrect": false,
+        "rationale": "128 adalah total kombinasi 7 bit sebelum dikurangi alamat cadangan 0 dan 127."
+      },
+      {
+        "text": "129",
+        "isCorrect": false,
+        "rationale": "Oktet pertama 128 dan 129 sudah termasuk ke dalam rentang IP address Kelas B."
+      }
+    ]
+  },
+  {
+    "questionNumber": 33,
+    "question": "Kelas IP address yang dapat menampung host paling banyak adalah ....",
+    "answerOptions": [
+      {
+        "text": "Kelas A",
+        "isCorrect": true,
+        "rationale": "IP address Kelas A menyediakan 24 bit untuk Host ID, sehingga mampu menampung hingga 2^24 - 2 = 16.777.214 host per jaringan."
+      },
+      {
+        "text": "Kelas B",
+        "isCorrect": false,
+        "rationale": "Kelas B hanya menyediakan 16 bit Host ID (maksimal 65.534 host per jaringan)."
+      },
+      {
+        "text": "Kelas C",
+        "isCorrect": false,
+        "rationale": "Kelas C hanya menyediakan 8 bit Host ID (maksimal 254 host per jaringan)."
+      },
+      {
+        "text": "Kelas D",
+        "isCorrect": false,
+        "rationale": "Kelas D tidak memiliki pembagian Network/Host ID karena dicadangkan untuk alamat multicast."
+      }
+    ]
+  },
+  {
+    "questionNumber": 34,
+    "question": "IP address yang digunakan untuk alamat jaringan adalah ....",
+    "answerOptions": [
+      {
+        "text": "192.168.10.4",
+        "isCorrect": false,
+        "rationale": "192.168.10.4 adalah alamat host yang valid pada jaringan 192.168.10.0/24."
+      },
+      {
+        "text": "192.168.10.5",
+        "isCorrect": false,
+        "rationale": "192.168.10.5 adalah alamat host yang dapat digunakan oleh perangkat."
+      },
+      {
+        "text": "192.168.10.0",
+        "isCorrect": true,
+        "rationale": "Pada jaringan Kelas C standar (/24), alamat paling awal di mana seluruh bit host bernilai 0 (192.168.10.0) berfungsi sebagai alamat jaringan (Network Address/Network ID)."
+      },
+      {
+        "text": "192.168.10.255",
+        "isCorrect": false,
+        "rationale": "192.168.10.255 (semua bit host bernilai 1) berfungsi sebagai alamat broadcast (Broadcast Address)."
+      }
+    ]
+  },
+  {
+    "questionNumber": 35,
+    "question": "Apabila kita menggunakan subnetmask 255.255.255.192, maka jumlah host yang bisa kita dapatkan sebanyak ....",
+    "answerOptions": [
+      {
+        "text": "60",
+        "isCorrect": false,
+        "rationale": "Jumlah host yang valid dihitung dari 2^n - 2, bukan dikurangi 4."
+      },
+      {
+        "text": "61",
+        "isCorrect": false,
+        "rationale": "Perhitungan 64 - 2 menghasilkan 62 host, bukan 61."
+      },
+      {
+        "text": "62",
+        "isCorrect": true,
+        "rationale": "Oktet terakhir 192 dalam biner adalah 11000000, menyisakan 6 bit untuk host (n = 6). Jumlah host valid adalah 2^6 - 2 = 64 - 2 = 62 host."
+      },
+      {
+        "text": "63",
+        "isCorrect": false,
+        "rationale": "Harus dikurangi 2 alamat khusus (Network ID dan Broadcast ID), sehingga bukan 63."
+      }
+    ]
+  },
+  {
+    "questionNumber": 36,
+    "question": "Apabila menggunakan subneting 255.255.255.128, maka jumlah subnet yang bisa didapatkan adalah ....",
+    "answerOptions": [
+      {
+        "text": "2",
+        "isCorrect": true,
+        "rationale": "Pada subnet mask Kelas C 255.255.255.128 (/25), oktet terakhir 128 (10000000) meminjam 1 bit untuk subnet (x = 1), sehingga jumlah subnet adalah 2^1 = 2 subnet."
+      },
+      {
+        "text": "4",
+        "isCorrect": false,
+        "rationale": "4 subnet diperoleh jika meminjam 2 bit (subnet mask 255.255.255.192)."
+      },
+      {
+        "text": "6",
+        "isCorrect": false,
+        "rationale": "Jumlah subnet selalu merupakan perpangkatan dari basis 2 (2^x)."
+      },
+      {
+        "text": "8",
+        "isCorrect": false,
+        "rationale": "8 subnet diperoleh jika meminjam 3 bit (subnet mask 255.255.255.224)."
+      }
+    ]
+  },
+  {
+    "questionNumber": 37,
+    "question": "Apabila menggunakan subneting 255.255.255.252, maka jumlah subnet yang bisa didapatkan adalah ....",
+    "answerOptions": [
+      {
+        "text": "16",
+        "isCorrect": false,
+        "rationale": "16 subnet diperoleh dari subnet mask 255.255.255.240 (/28)."
+      },
+      {
+        "text": "32",
+        "isCorrect": false,
+        "rationale": "32 subnet diperoleh dari subnet mask 255.255.255.248 (/29)."
+      },
+      {
+        "text": "64",
+        "isCorrect": true,
+        "rationale": "Pada subnet mask 255.255.255.252 (/30), oktet terakhir 252 (11111100) meminjam 6 bit untuk subnet (x = 6), sehingga jumlah subnet yang terbentuk adalah 2^6 = 64 subnet."
+      },
+      {
+        "text": "128",
+        "isCorrect": false,
+        "rationale": "128 subnet diperoleh jika meminjam 7 bit (255.255.255.254)."
+      }
+    ]
+  },
+  {
+    "questionNumber": 38,
+    "question": "Metode pengiriman data dengan tujuan semua alamat berada dalam 1 jaringan adalah ....",
+    "answerOptions": [
+      {
+        "text": "broadcast",
+        "isCorrect": true,
+        "rationale": "Broadcast adalah metode transmisi paket data dari satu pengirim ke seluruh perangkat/alamat yang berada dalam satu segmen jaringan (one-to-all)."
+      },
+      {
+        "text": "unicast",
+        "isCorrect": false,
+        "rationale": "Unicast adalah pengiriman paket data dari satu pengirim ke satu penerima spesifik (one-to-one)."
+      },
+      {
+        "text": "multycast",
+        "isCorrect": false,
+        "rationale": "Multicast (tertulis 'multycast') adalah pengiriman paket data ke sekelompok penerima tertentu yang tergabung dalam grup multicast (one-to-many)."
+      },
+      {
+        "text": "anycast",
+        "isCorrect": false,
+        "rationale": "Anycast adalah pengiriman data dari satu pengirim ke satu node terdekat di antara kelompok penerima yang berbagi alamat sama."
+      }
+    ]
+  },
+  {
+    "questionNumber": 39,
+    "question": "Kemampuan berbeda-beda yang dimiliki interface dalam mengirimkan frame data adalah ....",
+    "answerOptions": [
+      {
+        "text": "minimum transfer unit (MTU)",
+        "isCorrect": false,
+        "rationale": "Istilah resmi dalam jaringan adalah Maximum Transmission/Transfer Unit, bukan minimum."
+      },
+      {
+        "text": "maximum transfer unit (MTU)",
+        "isCorrect": true,
+        "rationale": "Maximum Transmission/Transfer Unit (MTU) adalah ukuran paket atau frame terbesar (dalam byte) yang dapat ditransmisikan oleh suatu antarmuka jaringan."
+      },
+      {
+        "text": "fragmentasi",
+        "isCorrect": false,
+        "rationale": "Fragmentasi adalah proses pemecahan paket IP menjadi ukuran lebih kecil apabila melebihi nilai MTU antarmuka."
+      },
+      {
+        "text": "time to live (TTL)",
+        "isCorrect": false,
+        "rationale": "TTL adalah nilai batas waktu hidup atau jumlah hop maksimal paket sebelum dibuang oleh router."
+      }
+    ]
+  },
+  {
+    "questionNumber": 40,
+    "question": "Salah satu ciri dari metode pengiriman multicast adalah ....",
+    "answerOptions": [
+      {
+        "text": "data dikirim ke semua alamat yang berada pada jaringan",
+        "isCorrect": false,
+        "rationale": "Pengiriman ke seluruh alamat dalam jaringan merupakan ciri metode broadcast."
+      },
+      {
+        "text": "menggunakan alamat kelas D",
+        "isCorrect": true,
+        "rationale": "Pengalamatan multicast pada IPv4 secara khusus menggunakan rentang alamat IP Kelas D (224.0.0.0 hingga 239.255.255.255)."
+      },
+      {
+        "text": "menggunakan Private IP",
+        "isCorrect": false,
+        "rationale": "Private IP digunakan untuk komunikasi jaringan internal unicast, bukan ciri khusus multicast."
+      },
+      {
+        "text": "tidak perlu mendaftarkan alamat IP",
+        "isCorrect": false,
+        "rationale": "Host penerima tetap harus bergabung dan mendaftarkan diri ke grup multicast melalui protokol IGMP."
+      }
+    ]
+  },
+  {
+    "questionNumber": 41,
+    "question": "Jenis pesan ICMP dengan nomor 30 adalah ....",
+    "answerOptions": [
+      {
+        "text": "IPv6 Where-are-you",
+        "isCorrect": false,
+        "rationale": "IPv6 Where-Are-You menggunakan kode pesan ICMP tipe 33."
+      },
+      {
+        "text": "Timestamp request",
+        "isCorrect": false,
+        "rationale": "Timestamp Request menggunakan kode pesan ICMP tipe 13."
+      },
+      {
+        "text": "Traceroute",
+        "isCorrect": true,
+        "rationale": "Berdasarkan tabel tipe pesan ICMP pada modul, pesan ICMP dengan nomor tipe 30 adalah Traceroute."
+      },
+      {
+        "text": "Router solicitation",
+        "isCorrect": false,
+        "rationale": "Router Solicitation menggunakan kode pesan ICMP tipe 10."
+      }
+    ]
+  },
+  {
+    "questionNumber": 42,
+    "question": "Pesan berasal dari suatu router di mana memberitahukan bahwa host tujuan tidak dapat dicapai adalah ....",
+    "answerOptions": [
+      {
+        "text": "echo",
+        "isCorrect": false,
+        "rationale": "Pesan ICMP Echo Request/Reply digunakan untuk menguji keterjangkauan dan keaktifan host."
+      },
+      {
+        "text": "destination unreachable",
+        "isCorrect": true,
+        "rationale": "Pesan ICMP Destination Unreachable (Tipe 3) dikirimkan oleh router atau gateway untuk memberitahukan pengirim bahwa jaringan, host, atau port tujuan tidak dapat dijangkau."
+      },
+      {
+        "text": "source quench",
+        "isCorrect": false,
+        "rationale": "Source Quench digunakan untuk meminta pengirim memperlambat laju pengiriman paket saat terjadi kemacetan jaringan."
+      },
+      {
+        "text": "time exceeded",
+        "isCorrect": false,
+        "rationale": "Time Exceeded dikirimkan apabila nilai TTL paket habis sebelum mencapai tujuan."
+      }
+    ]
+  },
+  {
+    "questionNumber": 43,
+    "question": "Pesan dari router yang dikirim karena sudah kehabisan waktu sesuai batas TTL adalah ....",
+    "answerOptions": [
+      {
+        "text": "destination unreachable",
+        "isCorrect": false,
+        "rationale": "Destination Unreachable menunjukkan rute ke tujuan tidak tersedia atau diblokir."
+      },
+      {
+        "text": "router solicitation",
+        "isCorrect": false,
+        "rationale": "Router Solicitation dikirimkan oleh host untuk mencari keberadaan router di jaringan lokal."
+      },
+      {
+        "text": "router advertisement",
+        "isCorrect": false,
+        "rationale": "Router Advertisement dikirimkan oleh router untuk mengumumkan keberadaannya kepada host."
+      },
+      {
+        "text": "time exceeded",
+        "isCorrect": true,
+        "rationale": "Pesan ICMP Time Exceeded (Tipe 11) dikirimkan oleh router ketika nilai Time to Live (TTL) suatu datagram mencapai nol sehingga paket dibuang untuk mencegah looping."
+      }
+    ]
+  },
+  {
+    "questionNumber": 44,
+    "question": "Pada ICMP terdapat beberapa penjelasan pada setiap pesannya. Salah satu pesan yang digunakan untuk mendapatkan IP address adalah ....",
+    "answerOptions": [
+      {
+        "text": "timestamp request",
+        "isCorrect": false,
+        "rationale": "Timestamp Request digunakan untuk sinkronisasi waktu dan mengukur latensi pengiriman."
+      },
+      {
+        "text": "information request",
+        "isCorrect": true,
+        "rationale": "Sesuai rincian fungsi pesan ICMP pada modul, Information Request (Tipe 15) digunakan oleh perangkat (seperti workstation diskless) untuk memperoleh informasi konfigurasi jaringan termasuk alamat IP-nya."
+      },
+      {
+        "text": "address mask request",
+        "isCorrect": false,
+        "rationale": "Address Mask Request digunakan untuk meminta informasi subnet mask jaringan dari router."
+      },
+      {
+        "text": "parameter problem",
+        "isCorrect": false,
+        "rationale": "Parameter Problem dikirimkan apabila terdapat kesalahan sintaks atau nilai pada header paket IP."
+      }
+    ]
+  },
+  {
+    "questionNumber": 45,
+    "question": "Broadcast oleh client untuk menemukan server adalah ....",
+    "answerOptions": [
+      {
+        "text": "DHCPDISCOVER",
+        "isCorrect": true,
+        "rationale": "Pada tahap pertama proses DORA (Discover, Offer, Request, Acknowledge), klien mengirimkan pesan broadcast DHCPDISCOVER untuk mencari server DHCP yang aktif di jaringan."
+      },
+      {
+        "text": "DHCPOFFER",
+        "isCorrect": false,
+        "rationale": "DHCPOFFER adalah pesan balasan dari server DHCP yang menawarkan konfigurasi alamat IP kepada klien."
+      },
+      {
+        "text": "DHCPREQUEST",
+        "isCorrect": false,
+        "rationale": "DHCPREQUEST dikirimkan oleh klien untuk menerima penawaran IP dari server atau memperpanjang masa sewa IP."
+      },
+      {
+        "text": "DHCPACK",
+        "isCorrect": false,
+        "rationale": "DHCPACK (Acknowledgement) adalah konfirmasi akhir dari server kepada klien."
+      }
+    ]
+  },
+  {
+    "questionNumber": 46,
+    "question": "Pesan dari client yang menyatakan bahwa dia sedang menggunakan informasi dari server adalah ....",
+    "answerOptions": [
+      {
+        "text": "DHCPACK",
+        "isCorrect": false,
+        "rationale": "DHCPACK adalah pesan konfirmasi yang dikirim oleh server, bukan dari client."
+      },
+      {
+        "text": "DHCPNACK",
+        "isCorrect": false,
+        "rationale": "DHCPNACK dikirim oleh server untuk menolak permintaan alamat IP dari client."
+      },
+      {
+        "text": "DHCPDECLINE",
+        "isCorrect": false,
+        "rationale": "DHCPDECLINE dikirim oleh client apabila alamat IP yang ditawarkan ternyata sudah digunakan perangkat lain."
+      },
+      {
+        "text": "DHCPRELEASE",
+        "isCorrect": true,
+        "rationale": "Sesuai materi penjelasan jenis pesan DHCP pada modul, pesan yang dikirimkan client kepada server terkait status penggunaan/pelepasan informasi konfigurasi sewa IP adalah DHCPRELEASE (atau pada tahap permintaan penggunaan adalah DHCPREQUEST yang tidak tercantum di opsi)."
+      }
+    ]
+  },
+  {
+    "questionNumber": 47,
+    "question": "Sebuah protokol yang digunakan untuk mengecek apakah suatu host dapat bergabung dengan IP Multicast adalah ....",
+    "answerOptions": [
+      {
+        "text": "ICMP",
+        "isCorrect": false,
+        "rationale": "ICMP digunakan untuk pelaporan kesalahan dan diagnostik konektivitas jaringan."
+      },
+      {
+        "text": "IGMPs",
+        "isCorrect": true,
+        "rationale": "IGMP (Internet Group Management Protocol) adalah protokol lapisan jaringan yang mengelola keanggotaan host dalam grup IP Multicast."
+      },
+      {
+        "text": "ARP",
+        "isCorrect": false,
+        "rationale": "ARP berfungsi memetakan alamat IP menjadi alamat MAC."
+      },
+      {
+        "text": "RARP",
+        "isCorrect": false,
+        "rationale": "RARP berfungsi memetakan alamat MAC menjadi alamat IP."
+      }
+    ]
+  },
+  {
+    "questionNumber": 48,
+    "question": "Protokol yang digunakan untuk mengubah pengalamatan pada layer yang lebih atas (IP address) menjadi alamat fisik jaringan adalah ....",
+    "answerOptions": [
+      {
+        "text": "ARP",
+        "isCorrect": true,
+        "rationale": "ARP (Address Resolution Protocol) menerjemahkan alamat logis layer atas (IPv4 address) menjadi alamat fisik perangkat keras (MAC address) pada jaringan lokal."
+      },
+      {
+        "text": "RARP",
+        "isCorrect": false,
+        "rationale": "RARP (Reverse ARP) bekerja sebaliknya, yakni menerjemahkan alamat fisik MAC menjadi alamat IP."
+      },
+      {
+        "text": "ICMP",
+        "isCorrect": false,
+        "rationale": "ICMP bertugas mengirimkan pesan kontrol dan kesalahan antar perangkat jaringan."
+      },
+      {
+        "text": "IGMPs",
+        "isCorrect": false,
+        "rationale": "IGMP bertugas mengatur keanggotaan grup multicast."
+      }
+    ]
+  },
+  {
+    "questionNumber": 49,
+    "question": "Sebuah perintah yang mengirimkan IP datagram ke suatu host dan mengukur waktu round trip dan menerima respon adalah ....",
+    "answerOptions": [
+      {
+        "text": "PING",
+        "isCorrect": true,
+        "rationale": "PING mengirimkan paket ICMP Echo Request ke host tujuan dan menghitung waktu tempuh bolak-balik (Round-Trip Time / RTT) hingga menerima balasan Echo Reply."
+      },
+      {
+        "text": "TRACEROUTE",
+        "isCorrect": false,
+        "rationale": "TRACEROUTE digunakan untuk melacak setiap hop router yang dilalui paket menuju tujuan."
+      },
+      {
+        "text": "ARP",
+        "isCorrect": false,
+        "rationale": "Perintah ARP digunakan untuk melihat dan mengelola tabel pemetaan IP ke MAC."
+      },
+      {
+        "text": "BOOTP",
+        "isCorrect": false,
+        "rationale": "BOOTP (Bootstrap Protocol) adalah protokol pendahulu DHCP untuk memberikan alamat IP otomatis saat booting."
+      }
+    ]
+  },
+  {
+    "questionNumber": 50,
+    "question": "Jenis pesan ICMP yang digunakan untuk mengecek keaktifan dari suatu host adalah ....",
+    "answerOptions": [
+      {
+        "text": "echo",
+        "isCorrect": true,
+        "rationale": "Pesan ICMP Echo (Echo Request tipe 8 dan Echo Reply tipe 0) digunakan oleh perintah ping untuk memeriksa apakah suatu host dalam keadaan aktif dan dapat dijangkau."
+      },
+      {
+        "text": "destination unreachable",
+        "isCorrect": false,
+        "rationale": "Destination Unreachable menginformasikan bahwa host atau jaringan tujuan tidak dapat dijangkau."
+      },
+      {
+        "text": "source quench",
+        "isCorrect": false,
+        "rationale": "Source Quench berfungsi mengendalikan kemacetan lalu lintas paket."
+      },
+      {
+        "text": "redirect",
+        "isCorrect": false,
+        "rationale": "Redirect digunakan oleh router untuk memberi tahu host rute alternatif yang lebih singkat."
+      }
+    ]
+  },
+  {
+    "questionNumber": 51,
+    "question": "Contoh dari External Gateway Protocol (EGP) adalah ....",
+    "answerOptions": [
+      {
+        "text": "OSPF",
+        "isCorrect": false,
+        "rationale": "OSPF (Open Shortest Path First) termasuk dalam kelompok Interior Gateway Protocol (IGP) yang digunakan di dalam satu Autonomous System (AS)."
+      },
+      {
+        "text": "IGP",
+        "isCorrect": false,
+        "rationale": "IGP (Interior Gateway Protocol) adalah kategori protokol routing internal, bukan contoh EGP."
+      },
+      {
+        "text": "BGP",
+        "isCorrect": true,
+        "rationale": "BGP (Border Gateway Protocol) merupakan contoh utama External Gateway Protocol (EGP) yang digunakan untuk pertukaran informasi routing antar-Autonomous System (AS) yang berbeda di internet."
+      },
+      {
+        "text": "OSPF",
+        "isCorrect": false,
+        "rationale": "OSPF merupakan protokol routing internal (IGP) berbasis link-state."
+      }
+    ]
+  },
+  {
+    "questionNumber": 52,
+    "question": "Jenis routing yang menggunakan algoritma Bellman-Ford adalah ....",
+    "answerOptions": [
+      {
+        "text": "static routing",
+        "isCorrect": false,
+        "rationale": "Static routing dikonfigurasi secara manual oleh administrator jaringan tanpa menggunakan algoritma pencarian jalur otomatis."
+      },
+      {
+        "text": "distance vector routing",
+        "isCorrect": true,
+        "rationale": "Distance vector routing (seperti RIP) menggunakan algoritma Bellman-Ford untuk menghitung jalur terbaik berdasarkan jumlah hop (jarak) menuju tujuan."
+      },
+      {
+        "text": "hybrid routing",
+        "isCorrect": false,
+        "rationale": "Hybrid routing menggabungkan karakteristik distance vector dan link-state (seperti algoritma DUAL pada EIGRP)."
+      },
+      {
+        "text": "link state routing",
+        "isCorrect": false,
+        "rationale": "Link-state routing (seperti OSPF) menggunakan algoritma Dijkstra (Shortest Path First), bukan Bellman-Ford."
+      }
+    ]
+  },
+  {
+    "questionNumber": 53,
+    "question": "Salah satu contoh dari aplikasi RouteD adalah ....",
+    "answerOptions": [
+      {
+        "text": "OSPF",
+        "isCorrect": false,
+        "rationale": "OSPF biasanya dijalankan oleh daemon routing seperti GateD atau Quagga/FRRouting, sedangkan daemon standar RouteD secara spesifik mengimplementasikan RIP."
+      },
+      {
+        "text": "RIP",
+        "isCorrect": true,
+        "rationale": "RouteD (network routing daemon pada sistem operasi Unix) merupakan program latar belakang yang mengelola tabel routing dinamis menggunakan protokol RIP (Routing Information Protocol)."
+      },
+      {
+        "text": "BGP-4",
+        "isCorrect": false,
+        "rationale": "BGP-4 tidak diimplementasikan oleh daemon dasar RouteD."
+      },
+      {
+        "text": "RIPng",
+        "isCorrect": false,
+        "rationale": "RIPng (RIP next generation untuk IPv6) menggunakan daemon terpisah seperti route6d."
+      }
+    ]
+  },
+  {
+    "questionNumber": 54,
+    "question": "Algoritma yang dapat membuat perangkat router untuk menentukan jalur routingnya secara otomatis adalah ....",
+    "answerOptions": [
+      {
+        "text": "static routing",
+        "isCorrect": false,
+        "rationale": "Static routing mengharuskan administrator memasukkan setiap entri rute secara manual."
+      },
+      {
+        "text": "atomatic routing",
+        "isCorrect": false,
+        "rationale": "Istilah teknis standar untuk mekanisme perutean otomatis antar-router adalah dynamic routing, bukan 'atomatic routing'."
+      },
+      {
+        "text": "dynamic routing",
+        "isCorrect": true,
+        "rationale": "Dynamic routing (perutean dinamis) menggunakan algoritma dan protokol routing tertentu agar router dapat bertukar informasi dan memperbarui jalur secara otomatis saat topologi berubah."
+      },
+      {
+        "text": "direct routing",
+        "isCorrect": false,
+        "rationale": "Direct routing merujuk pada pengiriman langsung paket ke host yang berada dalam satu jaringan lokal tanpa melalui router perantara."
+      }
+    ]
+  },
+  {
+    "questionNumber": 55,
+    "question": "Contoh penggunaan algoritma pada hybrid routing adalah ....",
+    "answerOptions": [
+      {
+        "text": "distance vector",
+        "isCorrect": false,
+        "rationale": "Distance vector adalah kategori protokol routing tradisional, bukan nama contoh protokol/algoritma hybrid."
+      },
+      {
+        "text": "Bellman-Ford",
+        "isCorrect": false,
+        "rationale": "Bellman-Ford adalah algoritma yang digunakan oleh protokol distance vector murni."
+      },
+      {
+        "text": "Dijkstra",
+        "isCorrect": false,
+        "rationale": "Dijkstra adalah algoritma yang digunakan oleh protokol link-state murni."
+      },
+      {
+        "text": "EIGRP",
+        "isCorrect": true,
+        "rationale": "EIGRP (Enhanced Interior Gateway Routing Protocol) adalah contoh utama protokol hybrid routing (advanced distance vector) yang memadukan keunggulan distance vector dan link-state melalui algoritma DUAL."
+      }
+    ]
+  },
+  {
+    "questionNumber": 56,
+    "question": "Cara yang bisa digunakan untuk membangun table routing ada ....",
+    "answerOptions": [
+      {
+        "text": "1",
+        "isCorrect": false,
+        "rationale": "Terdapat lebih dari satu metode untuk membangun entri tabel routing."
+      },
+      {
+        "text": "2",
+        "isCorrect": true,
+        "rationale": "Terdapat 2 cara utama untuk membangun tabel routing pada router, yaitu secara statis (static routing) oleh administrator dan secara dinamis (dynamic routing) melalui protokol routing."
+      },
+      {
+        "text": "3",
+        "isCorrect": false,
+        "rationale": "Metode pembangunan tabel routing secara mendasar terbagi menjadi dua (statis dan dinamis)."
+      },
+      {
+        "text": "4",
+        "isCorrect": false,
+        "rationale": "Pilihan 4 tidak sesuai dengan pembagian cara membangun tabel routing dalam modul."
+      }
+    ]
+  },
+  {
+    "questionNumber": 57,
+    "question": "Jenis routing yang menggabungkan antara distance vector dan link state routing adalah ....",
+    "answerOptions": [
+      {
+        "text": "static routing",
+        "isCorrect": false,
+        "rationale": "Static routing adalah konfigurasi rute manual tanpa menggunakan algoritma distance vector maupun link-state."
+      },
+      {
+        "text": "hybrid routing",
+        "isCorrect": true,
+        "rationale": "Hybrid routing adalah jenis perutean dinamis yang mengombinasikan konsep dan keunggulan dari metode distance vector serta link-state routing."
+      },
+      {
+        "text": "dynamik routing",
+        "isCorrect": false,
+        "rationale": "Dynamic routing adalah istilah payung umum yang mencakup distance vector, link-state, dan hybrid."
+      },
+      {
+        "text": "combined routing",
+        "isCorrect": false,
+        "rationale": "Combined routing bukan merupakan istilah standar dalam klasifikasi protokol routing."
+      }
+    ]
+  },
+  {
+    "questionNumber": 58,
+    "question": "Pemilihan jalan pada saat routing dilakukan pada ....",
+    "answerOptions": [
+      {
+        "text": "host",
+        "isCorrect": false,
+        "rationale": "Host akhir umumnya hanya meneruskan paket keluar menuju default gateway-nya."
+      },
+      {
+        "text": "hop",
+        "isCorrect": false,
+        "rationale": "Hop adalah istilah untuk setiap segmen atau lompatan antar perangkat router yang dilalui paket."
+      },
+      {
+        "text": "router",
+        "isCorrect": true,
+        "rationale": "Router adalah perangkat jaringan pada lapisan Network yang bertugas memeriksa alamat tujuan IP dan menentukan pemilihan jalan (path selection) bagi paket data."
+      },
+      {
+        "text": "IP",
+        "isCorrect": false,
+        "rationale": "IP adalah protokol pengalamatan logisnya, bukan perangkat yang menjalankan proses pemilihan jalur."
+      }
+    ]
+  },
+  {
+    "questionNumber": 59,
+    "question": "Route yang dilakukan oleh seorang administrator untuk mengatur jalur dari sebuah paket data adalah ....",
+    "answerOptions": [
+      {
+        "text": "static routing",
+        "isCorrect": true,
+        "rationale": "Static routing adalah proses konfigurasi jalur rute pada tabel routing yang dilakukan secara manual oleh administrator jaringan."
+      },
+      {
+        "text": "distance vector",
+        "isCorrect": false,
+        "rationale": "Distance vector merupakan metode perutean dinamis otomatis berdasarkan metrik jarak."
+      },
+      {
+        "text": "link state",
+        "isCorrect": false,
+        "rationale": "Link-state merupakan metode perutean dinamis otomatis berdasarkan peta topologi jaringan."
+      },
+      {
+        "text": "hybrid",
+        "isCorrect": false,
+        "rationale": "Hybrid adalah jenis perutean dinamis gabungan yang berjalan otomatis."
+      }
+    ]
+  },
+  {
+    "questionNumber": 60,
+    "question": "Algortima Bellman-Ford pertama kali dikenal pada tahun ....",
+    "answerOptions": [
+      {
+        "text": "1959",
+        "isCorrect": true,
+        "rationale": "Sesuai uraian sejarah algoritma routing pada modul, algoritma Bellman-Ford pertama kali diperkenalkan pada tahun 1959 (sebelum kemudian diimplementasikan pada jaringan ARPANET pada akhir tahun 1960-an)."
+      },
+      {
+        "text": "1969",
+        "isCorrect": false,
+        "rationale": "Tahun 1969 merupakan tahun penerapan algoritma ini sebagai algoritma routing awal pada ARPANET."
+      },
+      {
+        "text": "1979",
+        "isCorrect": false,
+        "rationale": "Tahun 1979 ARPANET mulai beralih dari algoritma distance vector ke algoritma link-state."
+      },
+      {
+        "text": "1988",
+        "isCorrect": false,
+        "rationale": "Tahun 1988 merupakan tahun rilis spesifikasi standar RIPv1 (RFC 1058)."
+      }
+    ]
+  },
+  {
+    "questionNumber": 61,
+    "question": "Telnet merupakan salah satu aplikasi yang menggunakan jaringan. Untuk menjalankan telnet memerlukan port ke ....",
+    "answerOptions": [
+      {
+        "text": "21",
+        "isCorrect": false,
+        "rationale": "Port 21 adalah well-known port untuk layanan kontrol FTP."
+      },
+      {
+        "text": "22",
+        "isCorrect": false,
+        "rationale": "Port 22 adalah well-known port untuk layanan SSH (Secure Shell)."
+      },
+      {
+        "text": "23",
+        "isCorrect": true,
+        "rationale": "Protokol TELNET secara standar menggunakan nomor port TCP 23 untuk komunikasi terminal jarak jauh."
+      },
+      {
+        "text": "24",
+        "isCorrect": false,
+        "rationale": "Port 24 dicadangkan untuk sistem surat elektronik privat, bukan Telnet."
+      }
+    ]
+  },
+  {
+    "questionNumber": 62,
+    "question": "Segmen TCP yang digunakan untuk pilihan lain pada datagram adalah ....",
+    "answerOptions": [
+      {
+        "text": "padding",
+        "isCorrect": false,
+        "rationale": "Padding berisi bit nol tambahan untuk memastikan header TCP berakhir pada batas kelipatan 32 bit."
+      },
+      {
+        "text": "options",
+        "isCorrect": true,
+        "rationale": "Field Options pada struktur segmen header TCP digunakan untuk mengakomodasi pengaturan atau fitur tambahan (seperti Maximum Segment Size / MSS) di luar field standar."
+      },
+      {
+        "text": "checksum",
+        "isCorrect": false,
+        "rationale": "Checksum digunakan untuk memverifikasi integritas dan mendeteksi kesalahan pada header serta data segmen TCP."
+      },
+      {
+        "text": "window",
+        "isCorrect": false,
+        "rationale": "Window digunakan untuk mekanisme flow control dengan menginformasikan ukuran buffer penerima yang tersedia."
+      }
+    ]
+  },
+  {
+    "questionNumber": 63,
+    "image": "63.png",
+    "question": "Pada gambar berikut, fungsi dari Length adalah ....",
+    "answerOptions": [
+      {
+        "text": "port yang digunakan untuk mengirimkan data",
+        "isCorrect": false,
+        "rationale": "Nomor port pengirim disimpan pada field Source Port."
+      },
+      {
+        "text": "panjang data paket keseluruhan",
+        "isCorrect": true,
+        "rationale": "Pada header UDP, field Length (16 bit) menyatakan panjang total keseluruhan datagram UDP dalam satuan byte, yang mencakup ukuran header (8 byte) ditambah muatan data."
+      },
+      {
+        "text": "port yang digunakan untuk tujuan data",
+        "isCorrect": false,
+        "rationale": "Nomor port penerima disimpan pada field Destination Port."
+      },
+      {
+        "text": "16 bit komplemen-1 dari pseudo-ip-header yang merupakan error check dari paket data",
+        "isCorrect": false,
+        "rationale": "Deskripsi tersebut merupakan fungsi dari field Checksum pada UDP."
+      }
+    ]
+  },
+  {
+    "questionNumber": 64,
+    "question": "Segmen TCP yang berfungsi mengaktifkan titik yang darurat pada suatu segmen adalah ....",
+    "answerOptions": [
+      {
+        "text": "URG",
+        "isCorrect": true,
+        "rationale": "Control flag URG (Urgent) pada header TCP menandakan bahwa data di dalam segmen bersifat darurat dan nilai pada field Urgent Pointer harus segera diproses."
+      },
+      {
+        "text": "ACK",
+        "isCorrect": false,
+        "rationale": "Flag ACK (Acknowledgement) menandakan bahwa nilai pada field Acknowledgement Number valid sebagai tanda terima segmen."
+      },
+      {
+        "text": "PSH",
+        "isCorrect": false,
+        "rationale": "Flag PSH (Push) meminta perangkat penerima untuk segera meneruskan data dari buffer ke aplikasi."
+      },
+      {
+        "text": "SYN",
+        "isCorrect": false,
+        "rationale": "Flag SYN (Synchronize) digunakan untuk menyinkronkan nomor urut saat proses pembukaan koneksi (three-way handshake)."
+      }
+    ]
+  },
+  {
+    "questionNumber": 65,
+    "question": "Well-known port memiliki range antara ....",
+    "answerOptions": [
+      {
+        "text": "1 sampai dengan 1023",
+        "isCorrect": true,
+        "rationale": "Rentang Well-Known Ports yang ditetapkan oleh IANA adalah nomor port 0 hingga 1023 (atau 1 sampai dengan 1023 untuk layanan standar umum)."
+      },
+      {
+        "text": "1 sampai dengan 1024",
+        "isCorrect": false,
+        "rationale": "Nomor port 1024 sudah masuk ke dalam kategori Registered Ports (1024–49151)."
+      },
+      {
+        "text": "1 sampai dengan 1025",
+        "isCorrect": false,
+        "rationale": "Batas atas well-known port berhenti pada angka 1023."
+      },
+      {
+        "text": "1 sampai dengan 1026",
+        "isCorrect": false,
+        "rationale": "Nomor port 1026 termasuk dalam kategori Registered Ports."
+      }
+    ]
+  },
+  {
+    "questionNumber": 66,
+    "question": "Menerima dan meng-copy data kepada buffer milik pengguna yang digunakan pada komunikasi TCP merupakan fungsi dari ....",
+    "answerOptions": [
+      {
+        "text": "Open",
+        "isCorrect": false,
+        "rationale": "Primitif Open digunakan untuk membuka koneksi aktif atau pasif dengan host tujuan."
+      },
+      {
+        "text": "Send",
+        "isCorrect": false,
+        "rationale": "Primitif Send digunakan untuk mengirimkan data dari buffer pengguna ke jaringan."
+      },
+      {
+        "text": "Receive",
+        "isCorrect": true,
+        "rationale": "Primitif layanan TCP Receive berfungsi menerima segmen data yang masuk dan menyalinnya ke dalam buffer aplikasi milik pengguna."
+      },
+      {
+        "text": "Close",
+        "isCorrect": false,
+        "rationale": "Primitif Close digunakan untuk mengakhiri sesi koneksi TCP secara teratur."
+      }
+    ]
+  },
+  {
+    "questionNumber": 67,
+    "question": "Penulisan socket pada terminologi asosiasi yang benar adalah ....",
+    "answerOptions": [
+      {
+        "text": " ",
+        "image" : "67A.png",
+        "isCorrect": false,
+        "rationale": "Penulisan asosiasi tersebut kurang lengkap karena tidak mencantumkan nomor port milik host tujuan."
+      },
+      {
+        "text": " ",
+        "image" : "67B.png",
+        "isCorrect": true,
+        "rationale": "Dalam terminologi jaringan TCP/IP, sebuah asosiasi (association) koneksi lengkap terdiri atas 5-tuple: <protokol, IP lokal, port lokal, IP remote, port remote>."
+      },
+      {
+        "text": " ",
+        "image" : "67C.png",
+        "isCorrect": false,
+        "rationale": "Format ini tidak mencantumkan alamat IP tujuan."
+      },
+      {
+        "text": " ",
+        "image" : "67D.png",
+        "isCorrect": false,
+        "rationale": "Format 3-tuple tersebut merupakan definisi setengah asosiasi (half-association / satu titik akhir socket), bukan pasangan asosiasi penuh."
+      }
+    ]
+  },
+  {
+    "questionNumber": 68,
+    "question": "Jumlah tipe port yang digunakan untuk komunikasi host-to-host adalah ....",
+    "answerOptions": [
+      {
+        "text": "1",
+        "isCorrect": false,
+        "rationale": "Terdapat lebih dari satu pengelompokan rentang nomor port dalam protokol transport."
+      },
+      {
+        "text": "2",
+        "isCorrect": false,
+        "rationale": "Terdapat 3 kategori utama pembagian nomor port."
+      },
+      {
+        "text": "3",
+        "isCorrect": true,
+        "rationale": "Nomor port pada komunikasi host-to-host dibagi menjadi 3 tipe/kategori utama, yaitu Well-Known Ports (0–1023), Registered Ports (1024–49151), dan Dynamic/Private/Ephemeral Ports (49152–65535)."
+      },
+      {
+        "text": "4",
+        "isCorrect": false,
+        "rationale": "Pembagian standar nomor port terdiri atas 3 kelompok rentang, bukan 4."
+      }
+    ]
+  },
+  {
+    "questionNumber": 69,
+    "question": "Untuk mengetahui lebih lengkap dari spesifikasi UDP dapat dilihat pada standar ....",
+    "answerOptions": [
+      {
+        "text": "RFC 768",
+        "isCorrect": true,
+        "rationale": "Spesifikasi teknis standar untuk User Datagram Protocol (UDP) didefinisikan secara resmi dalam dokumen IETF RFC 768."
+      },
+      {
+        "text": "RFC 867",
+        "isCorrect": false,
+        "rationale": "RFC 867 adalah spesifikasi untuk Daytime Protocol."
+      },
+      {
+        "text": "RFC 667",
+        "isCorrect": false,
+        "rationale": "RFC 667 bukan dokumen spesifikasi protokol UDP."
+      },
+      {
+        "text": "RFC 767",
+        "isCorrect": false,
+        "rationale": "RFC 767 membahas format dokumen terstruktur, sedangkan UDP berada pada nomor urut berikutnya yaitu RFC 768."
+      }
+    ]
+  },
+  {
+    "questionNumber": 70,
+    "question": "Aplikasi jaringan pada TCP yang digunakan sebagai protokol untuk melakukan transfer file adalah ....",
+    "answerOptions": [
+      {
+        "text": "Telnet",
+        "isCorrect": false,
+        "rationale": "Telnet digunakan untuk akses login dan kendali terminal jarak jauh."
+      },
+      {
+        "text": "FTP",
+        "isCorrect": true,
+        "rationale": "FTP (File Transfer Protocol) merupakan protokol lapisan aplikasi berbasis TCP yang dirancang khusus untuk proses unggah dan unduh (transfer) berkas antar-host."
+      },
+      {
+        "text": "SMTP",
+        "isCorrect": false,
+        "rationale": "SMTP (Simple Mail Transfer Protocol) digunakan untuk pengiriman surat elektronik (email)."
+      },
+      {
+        "text": "HTTP",
+        "isCorrect": false,
+        "rationale": "HTTP (Hypertext Transfer Protocol) digunakan untuk pertukaran dokumen dan halaman web di World Wide Web."
+      }
+    ]
+  },
+  {
+    "questionNumber": 71,
+    "question": "Salah satu aplikasi yang digunakan untuk mengakses remote host melalui terminal yang interaktif adalah ....",
+    "answerOptions": [
+      {
+        "text": "TELNET",
+        "isCorrect": true,
+        "rationale": "TELNET (Telecommunication Network) memungkinkan pengguna mengakses dan menjalankan perintah pada komputer jarak jauh melalui sesi terminal berbasis teks secara interaktif."
+      },
+      {
+        "text": "FTP",
+        "isCorrect": false,
+        "rationale": "FTP difokuskan untuk pertukaran dan manajemen berkas, bukan sesi terminal interaktif."
+      },
+      {
+        "text": "SMTP",
+        "isCorrect": false,
+        "rationale": "SMTP adalah protokol pengiriman pesan email antar-server."
+      },
+      {
+        "text": "UDP",
+        "isCorrect": false,
+        "rationale": "UDP adalah protokol lapisan transport, bukan aplikasi terminal jarak jauh."
+      }
+    ]
+  },
+  {
+    "questionNumber": 72,
+    "question": "Pada script di bawah ini penulisan “in” mempunyai arti ....\n```c\nstruct sockaddr_in {\n    short int sin_family; // Address family\n    unsigned short int sin_port; // Port number\n    struct in_addr sin_addr; // Internet address\n    unsigned char sin_zero[8]; /* Same size as struct sockaddr */\n};\n```",
+    "answerOptions": [
+      {
+        "text": "Intranet",
+        "isCorrect": false,
+        "rationale": "Singkatan 'in' pada struct sockaddr_in dan in_addr bukan merujuk pada intranet."
+      },
+      {
+        "text": "Internet",
+        "isCorrect": true,
+        "rationale": "Dalam pemrograman socket C/POSIX, akhiran '_in' pada struktur `sockaddr_in` dan awalan `in_addr` merupakan singkatan dari 'Internet' (alamat socket domain Internet/IPv4)."
+      },
+      {
+        "text": "Internetworking",
+        "isCorrect": false,
+        "rationale": "Istilah resmi dalam spesifikasi API socket Berkeley/POSIX adalah Internet, bukan internetworking."
+      },
+      {
+        "text": "Input",
+        "isCorrect": false,
+        "rationale": "'in' pada struktur tersebut menandakan keluarga protokol Internet (AF_INET), bukan input."
+      }
+    ]
+  },
+  {
+    "questionNumber": 73,
+    "question": "Fungsi perubahan network ke host dengan sistem short digunakan perintah ....",
+    "answerOptions": [
+      {
+        "text": "htons()",
+        "isCorrect": false,
+        "rationale": "htons() (Host to Network Short) mengubah urutan byte dari host ke network."
+      },
+      {
+        "text": "htonl()",
+        "isCorrect": false,
+        "rationale": "htonl() (Host to Network Long) mengubah bilangan 32-bit dari host ke network."
+      },
+      {
+        "text": "ntohs()",
+        "isCorrect": true,
+        "rationale": "ntohs() merupakan singkatan dari 'Network to Host Short', yang berfungsi mengonversi bilangan bulat 16-bit (short) dari urutan byte jaringan (big-endian) ke urutan byte host lokal."
+      },
+      {
+        "text": "ntohl()",
+        "isCorrect": false,
+        "rationale": "ntohl() (Network to Host Long) mengonversi bilangan 32-bit (long) dari network ke host."
+      }
+    ]
+  },
+  {
+    "questionNumber": 74,
+    "question": "System call yang digunakan untuk mengakses suatu remote host adalah ....",
+    "answerOptions": [
+      {
+        "text": "socket",
+        "isCorrect": false,
+        "rationale": "System call socket() hanya berfungsi membuat titik akhir (descriptor) komunikasi baru."
+      },
+      {
+        "text": "bind",
+        "isCorrect": false,
+        "rationale": "System call bind() berfungsi mengaitkan socket dengan alamat IP dan nomor port lokal."
+      },
+      {
+        "text": "connect",
+        "isCorrect": true,
+        "rationale": "System call connect() digunakan oleh program client untuk memulai dan membangun hubungan koneksi ke alamat serta port remote host tujuan."
+      },
+      {
+        "text": "listen",
+        "isCorrect": false,
+        "rationale": "System call listen() digunakan pada sisi server untuk menandai socket agar siap menerima permintaan koneksi masuk."
+      }
+    ]
+  },
+  {
+    "questionNumber": 75,
+    "question": "System call yang digunakan untuk menunggu koneksi dari suatu host ....",
+    "answerOptions": [
+      {
+        "text": "listen",
+        "isCorrect": false,
+        "rationale": "listen() mengatur kapasitas antrean koneksi pada socket pasif, sedangkan fungsi yang memblokir dan menunggu hingga koneksi masuk diterima adalah accept()."
+      },
+      {
+        "text": "accept",
+        "isCorrect": true,
+        "rationale": "Dalam pemrograman socket TCP server, system call accept() digunakan untuk menunggu dan menerima permintaan koneksi yang datang dari client."
+      },
+      {
+        "text": "send",
+        "isCorrect": false,
+        "rationale": "send() digunakan untuk mengirimkan data melalui socket yang sudah terhubung."
+      },
+      {
+        "text": "recy",
+        "isCorrect": false,
+        "rationale": "recv() (tertulis 'recy') digunakan untuk menerima aliran data dari socket."
+      }
+    ]
+  },
+  {
+    "questionNumber": 76,
+    "question": "System call yang digunakan mengetahui informasi tentang tujuan adalah ....",
+    "answerOptions": [
+      {
+        "text": "recyfrom",
+        "isCorrect": false,
+        "rationale": "recvfrom() digunakan untuk menerima datagram pada komunikasi connectionless."
+      },
+      {
+        "text": "sendto",
+        "isCorrect": false,
+        "rationale": "sendto() digunakan untuk mengirimkan datagram ke alamat tujuan pada socket UDP."
+      },
+      {
+        "text": "close",
+        "isCorrect": false,
+        "rationale": "close() digunakan untuk menutup descriptor socket dan mengakhiri sesi."
+      },
+      {
+        "text": "getpeername",
+        "isCorrect": true,
+        "rationale": "System call getpeername() mengembalikan informasi alamat IP dan nomor port dari host lawan (remote peer/tujuan) yang terhubung ke socket."
+      }
+    ]
+  },
+  {
+    "questionNumber": 77,
+    "question": "Pada script di bawah ini perintah h_aliases menunjukkan ....\n```c\nstruct hostent {\n    char *h_name;\n    char **h_aliases;\n    int h_addrtype;\n    int h_length;\n    char **h_addr_list;\n};\n#define h_addr h_addr_list[0]\n```",
+    "answerOptions": [
+      {
+        "text": "nama resmi dari suatu host",
+        "isCorrect": false,
+        "rationale": "Nama resmi (official/canonical name) dari suatu host disimpan pada anggota `h_name`."
+      },
+      {
+        "text": "nama alternatif dari suatu host",
+        "isCorrect": true,
+        "rationale": "Pada struktur `hostent`, anggota `char **h_aliases` menyimpan daftar array string berisi nama-nama alternatif (alias) lain yang dimiliki oleh host tersebut."
+      },
+      {
+        "text": "type dari alamat, contoh AF_INET",
+        "isCorrect": false,
+        "rationale": "Tipe keluarga alamat disimpan pada anggota `h_addrtype`."
+      },
+      {
+        "text": "panjang dari data alamat IP",
+        "isCorrect": false,
+        "rationale": "Panjang byte alamat IP disimpan pada anggota `h_length`."
+      }
+    ]
+  },
+  {
+    "questionNumber": 78,
+    "question": "Contoh penggunaan inet_addr() yang benar adalah ....",
+    "answerOptions": [
+      {
+        "text": "inet_addr(“10.252.102.23”);",
+        "isCorrect": false,
+        "rationale": "Pemanggilan fungsi tersebut tidak menyimpan nilai kembalian alamat IP biner ke dalam variabel struktur."
+      },
+      {
+        "text": "addr.s_addr = inet_addr(“10.252.102.23”);",
+        "isCorrect": false,
+        "rationale": "Dalam struktur alamat socket lengkap yang digunakan pada modul, variabel bertipe `struct sockaddr_in` (misalnya `ina`) mengakses anggota `sin_addr.s_addr`."
+      },
+      {
+        "text": "ina.sin_addr.s_addr = inet_addr;",
+        "isCorrect": false,
+        "rationale": "Sintaks salah karena fungsi `inet_addr()` tidak dipanggil dengan tanda kurung dan argumen string alamat IP."
+      },
+      {
+        "text": "ina.sin_addr.s_addr = inet_addr(“10.252.102.23”);",
+        "isCorrect": true,
+        "rationale": "Penulisan `ina.sin_addr.s_addr = inet_addr(\"10.252.102.23\");` adalah contoh penggunaan yang tepat untuk mengonversi string IPv4 ke nilai biner network byte order dan menyimpannya ke dalam anggota `s_addr` pada struktur `sockaddr_in`."
+      }
+    ]
+  },
+  {
+    "questionNumber": 79,
+    "question": "Perbedaan antara SOCK_STREAM dan SOCK_DGRAM adalah ....",
+    "answerOptions": [
+      {
+        "text": "SOCK_STREAM digunakan apabila menggunakan protokol TCP",
+        "isCorrect": true,
+        "rationale": "SOCK_STREAM menyediakan aliran byte dua arah yang andal dan berbasis koneksi (connection-oriented) menggunakan protokol TCP, sedangkan SOCK_DGRAM digunakan untuk protokol UDP."
+      },
+      {
+        "text": "SOCK_DGRAM digunakan untuk protokol TCP.",
+        "isCorrect": false,
+        "rationale": "SOCK_DGRAM digunakan untuk komunikasi datagram connectionless pada protokol UDP, bukan TCP."
+      },
+      {
+        "text": "SOCK_STREAM digunakan apabila menggunakan protokol UDP",
+        "isCorrect": false,
+        "rationale": "Protokol UDP menggunakan tipe socket SOCK_DGRAM, bukan SOCK_STREAM."
+      },
+      {
+        "text": "Type berisikan SOCK_STREAM atau SOCK_DGRAM dan protocol berisikan angka 1",
+        "isCorrect": false,
+        "rationale": "Argumen protocol pada fungsi `socket()` biasanya diisi angka 0 agar sistem otomatis memilih protokol default sesuai tipe socket."
+      }
+    ]
+  },
+  {
+    "questionNumber": 80,
+    "question": "Pertukaran data protokol berbasis connectionless-oriented menggunakan fungsi ....",
+    "answerOptions": [
+      {
+        "text": "send()",
+        "isCorrect": false,
+        "rationale": "send() digunakan pada socket berbasis koneksi (TCP) yang telah menjalankan `connect()`."
+      },
+      {
+        "text": "recv()",
+        "isCorrect": false,
+        "rationale": "recv() digunakan untuk menerima data pada socket berbasis koneksi (TCP)."
+      },
+      {
+        "text": "sendto()",
+        "isCorrect": true,
+        "rationale": "Pada komunikasi tanpa koneksi (connectionless / UDP), pengiriman datagram menggunakan fungsi `sendto()` (dan penerimaannya menggunakan `recvfrom()`) karena alamat tujuan harus disertakan di setiap pengiriman paket."
+      },
+      {
+        "text": "close()",
+        "isCorrect": false,
+        "rationale": "close() adalah fungsi untuk menutup descriptor socket, bukan fungsi pertukaran data."
+      }
+    ]
+  },
+  {
+    "questionNumber": 81,
+    "question": "Berikut yang merupakan nama domain untuk organisasi internasional adalah ....",
+    "answerOptions": [
+      {
+        "text": "com",
+        "isCorrect": false,
+        "rationale": "Domain .com digunakan untuk entitas komersial atau bisnis."
+      },
+      {
+        "text": "edu",
+        "isCorrect": false,
+        "rationale": "Domain .edu digunakan untuk institusi pendidikan."
+      },
+      {
+        "text": "gov",
+        "isCorrect": false,
+        "rationale": "Domain .gov digunakan untuk lembaga pemerintahan."
+      },
+      {
+        "text": "int",
+        "isCorrect": true,
+        "rationale": "Top-Level Domain (TLD) .int secara khusus diperuntukkan bagi organisasi internasional yang dibentuk berdasarkan perjanjian antarnegara (seperti PBB atau WHO)."
+      }
+    ]
+  },
+  {
+    "questionNumber": 82,
+    "question": "Singapura menggunakan nama domain dengan kode ....",
+    "answerOptions": [
+      {
+        "text": "sp",
+        "isCorrect": false,
+        "rationale": ".sp bukan kode negara (ccTLD) untuk Singapura."
+      },
+      {
+        "text": "sg",
+        "isCorrect": true,
+        "rationale": "Berdasarkan standar kode negara ISO 3166-1 alpha-2, Country Code Top-Level Domain (ccTLD) untuk Singapura adalah .sg."
+      },
+      {
+        "text": "si",
+        "isCorrect": false,
+        "rationale": "Kode domain .si adalah milik negara Slovenia."
+      },
+      {
+        "text": "sa",
+        "isCorrect": false,
+        "rationale": "Kode domain .sa adalah milik negara Arab Saudi."
+      }
+    ]
+  },
+  {
+    "questionNumber": 83,
+    "question": "Format dari resource record yang berfungsi untuk mengidentifikasikan nama protokol adalah ....",
+    "answerOptions": [
+      {
+        "text": "Nama",
+        "isCorrect": false,
+        "rationale": "Field Name (Nama) berisi nama domain atau host pemilik record tersebut."
+      },
+      {
+        "text": "TTL",
+        "isCorrect": false,
+        "rationale": "TTL (Time to Live) menentukan berapa lama record boleh disimpan di dalam cache DNS."
+      },
+      {
+        "text": "Class",
+        "isCorrect": true,
+        "rationale": "Dalam struktur Resource Record DNS (Name, TTL, Class, Type, Value), field Class berfungsi mengidentifikasi keluarga protokol jaringan yang digunakan (umumnya bernilai 'IN' untuk Internet)."
+      },
+      {
+        "text": "Tipe",
+        "isCorrect": false,
+        "rationale": "Field Type (Tipe) menentukan jenis catatan DNS tersebut (seperti A, MX, CNAME, NS, atau PTR)."
+      }
+    ]
+  },
+  {
+    "questionNumber": 84,
+    "question": "CNAME merupakan salah satu tipe dari resource record yang mempunyai arti ....",
+    "answerOptions": [
+      {
+        "text": "Canonical Name, nama alias dari suatu host",
+        "isCorrect": true,
+        "rationale": "CNAME (Canonical Name) adalah tipe Resource Record DNS yang memetakan satu nama domain alias ke nama domain kanonik (utama/asli) lainnya."
+      },
+      {
+        "text": "CPU dan OS yang digunakan suatu host, bersifat komentar",
+        "isCorrect": false,
+        "rationale": "Informasi mengenai perangkat keras CPU dan sistem operasi disimpan pada tipe record HINFO (Host Information)."
+      },
+      {
+        "text": "Nameserver yang memiliki authority untuk suatu domain",
+        "isCorrect": false,
+        "rationale": "Informasi nameserver otoritatif disimpan pada tipe record NS (Name Server)."
+      },
+      {
+        "text": "Pointer untuk nama domain",
+        "isCorrect": false,
+        "rationale": "Pointer untuk pemetaan balik IP ke nama domain menggunakan tipe record PTR."
+      }
+    ]
+  },
+  {
+    "questionNumber": 85,
+    "question": "Pesan DNS dikirimkan melalui UDP dan TCP menggunakan port ke ....",
+    "answerOptions": [
+      {
+        "text": "50",
+        "isCorrect": false,
+        "rationale": "Port 50 digunakan oleh Remote Mail Checking Protocol, bukan DNS."
+      },
+      {
+        "text": "51",
+        "isCorrect": false,
+        "rationale": "Port 51 bukan merupakan well-known port untuk layanan DNS."
+      },
+      {
+        "text": "52",
+        "isCorrect": false,
+        "rationale": "Port 52 digunakan oleh protokol Xerox Network Systems (XNS)."
+      },
+      {
+        "text": "53",
+        "isCorrect": true,
+        "rationale": "Domain Name System (DNS) menggunakan nomor port 53 baik pada protokol transport UDP (untuk kueri standar) maupun TCP (untuk zone transfer atau paket berukuran besar)."
+      }
+    ]
+  },
+  {
+    "questionNumber": 86,
+    "question": "Protokol yang digunakan untuk mengirimkan pesan kepada nameserver untuk mencatat IP dan nama host adalah ....",
+    "answerOptions": [
+      {
+        "text": "DHCP",
+        "isCorrect": true,
+        "rationale": "Sesuai rangkuman pada modul (Dynamic DNS / DDNS), server DHCP mengirimkan pesan pembaruan dinamis kepada nameserver DNS untuk mencatat pasangan alamat IP dan nama host milik client."
+      },
+      {
+        "text": "FTP",
+        "isCorrect": false,
+        "rationale": "FTP digunakan untuk transfer berkas, bukan pencatatan IP ke nameserver."
+      },
+      {
+        "text": "IP",
+        "isCorrect": false,
+        "rationale": "IP adalah protokol pengalamatan jaringan dasar."
+      },
+      {
+        "text": "UDP",
+        "isCorrect": false,
+        "rationale": "UDP adalah protokol lapisan transport, bukan protokol pembaruan catatan DHCP-DNS."
+      }
+    ]
+  },
+  {
+    "questionNumber": 87,
+    "question": "Sistem NIS yang berfungsi mengelola peta atau database dari password pengguna adalah ....",
+    "answerOptions": [
+      {
+        "text": "NIS master server",
+        "isCorrect": true,
+        "rationale": "NIS (Network Information Service) master server menyimpan dan mengelola salinan asli peta konfigurasi terpusat (seperti database akun dan kata sandi pengguna) lalu mendistribusikannya ke slave server."
+      },
+      {
+        "text": "NIS slave server",
+        "isCorrect": false,
+        "rationale": "NIS slave server hanya menyimpan salinan cadangan (read-only) peta yang disinkronkan dari master server."
+      },
+      {
+        "text": "NIS Client",
+        "isCorrect": false,
+        "rationale": "NIS client adalah komputer pengguna yang meminta informasi autentikasi dari server NIS."
+      },
+      {
+        "text": "NIS Host",
+        "isCorrect": false,
+        "rationale": "NIS host merujuk pada mesin peserta dalam domain NIS secara umum."
+      }
+    ]
+  },
+  {
+    "questionNumber": 88,
+    "question": "Untuk mengetahui lebih lengkap tentang DNS maka kita bisa melihat penjelasan tersebut pada ....",
+    "answerOptions": [
+      {
+        "text": "RFC 1035",
+        "isCorrect": true,
+        "rationale": "Implementasi dan spesifikasi teknis Domain Name System (DNS) dijelaskan secara rinci dalam dokumen standar IETF RFC 1034 dan RFC 1035."
+      },
+      {
+        "text": "RFC 1036",
+        "isCorrect": false,
+        "rationale": "RFC 1036 membahas standar pertukaran pesan USENET."
+      },
+      {
+        "text": "RFC 1037",
+        "isCorrect": false,
+        "rationale": "RFC 1037 membahas NFILE (protokol akses berkas)."
+      },
+      {
+        "text": "RFC 1038",
+        "isCorrect": false,
+        "rationale": "RFC 1038 membahas spesifikasi keamanan IP yang sudah tidak digunakan."
+      }
+    ]
+  },
+  {
+    "questionNumber": 89,
+    "question": "Tipe PRT pada resource record mempunyai arti ....",
+    "answerOptions": [
+      {
+        "text": "Mail Exchange untuk suatu domain",
+        "isCorrect": false,
+        "rationale": "Mail Exchange untuk suatu domain menggunakan tipe record MX."
+      },
+      {
+        "text": "Start of Authority",
+        "isCorrect": false,
+        "rationale": "Start of Authority menggunakan tipe record SOA."
+      },
+      {
+        "text": "Pointer untuk nama domain",
+        "isCorrect": true,
+        "rationale": "Record PTR (Pointer, tertulis 'PRT' pada soal) berfungsi menunjuk dari alamat IP ke nama domain kanonik dalam proses Reverse DNS lookup."
+      },
+      {
+        "text": "Canonical Name, nama alias dari suatu host",
+        "isCorrect": false,
+        "rationale": "Nama alias dari suatu host menggunakan tipe record CNAME."
+      }
+    ]
+  },
+  {
+    "questionNumber": 90,
+    "question": "Nama domain yang menunjukkan arti organisasi non-profit adalah ....",
+    "answerOptions": [
+      {
+        "text": "org",
+        "isCorrect": true,
+        "rationale": "Top-Level Domain .org (organization) secara tradisional dan umum digunakan oleh organisasi nirlaba (non-profit), yayasan, dan komunitas terbuka."
+      },
+      {
+        "text": "gov",
+        "isCorrect": false,
+        "rationale": "Domain .gov digunakan untuk instansi pemerintah."
+      },
+      {
+        "text": "id",
+        "isCorrect": false,
+        "rationale": "Domain .id merupakan kode negara (ccTLD) untuk negara Indonesia."
+      },
+      {
+        "text": "net",
+        "isCorrect": false,
+        "rationale": "Domain .net digunakan untuk penyedia infrastruktur jaringan dan layanan internet."
+      }
+    ]
+  },
+  {
+    "questionNumber": 91,
+    "question": "Port yang digunakan untuk REXECD adalah ....",
+    "answerOptions": [
+      {
+        "text": "128",
+        "isCorrect": false,
+        "rationale": "Port 128 bukan merupakan port layanan remote execution."
+      },
+      {
+        "text": "256",
+        "isCorrect": false,
+        "rationale": "Port 256 tidak digunakan oleh daemon REXECD."
+      },
+      {
+        "text": "512",
+        "isCorrect": true,
+        "rationale": "Daemon REXECD (Remote Execution Server) mendengarkan permintaan eksekusi perintah jarak jauh pada nomor port TCP 512."
+      },
+      {
+        "text": "650",
+        "isCorrect": false,
+        "rationale": "Port 650 bukan merupakan well-known port untuk REXECD."
+      }
+    ]
+  },
+  {
+    "questionNumber": 92,
+    "question": "Port yang digunakan untuk SSH adalah ....",
+    "answerOptions": [
+      {
+        "text": "22",
+        "isCorrect": true,
+        "rationale": "SSH (Secure Shell) secara default menggunakan nomor port TCP 22 untuk komunikasi terminal jarak jauh yang terenkripsi."
+      },
+      {
+        "text": "23",
+        "isCorrect": false,
+        "rationale": "Port 23 adalah port default untuk protokol Telnet (tanpa enkripsi)."
+      },
+      {
+        "text": "24",
+        "isCorrect": false,
+        "rationale": "Port 24 tidak digunakan oleh layanan SSH."
+      },
+      {
+        "text": "25",
+        "isCorrect": false,
+        "rationale": "Port 25 adalah port default untuk protokol pengiriman email SMTP."
+      }
+    ]
+  },
+  {
+    "questionNumber": 93,
+    "question": "SSH mulai dikembangkan pada tahun ....",
+    "answerOptions": [
+      {
+        "text": "1992",
+        "isCorrect": false,
+        "rationale": "Protokol SSH belum dirancang pada tahun 1992."
+      },
+      {
+        "text": "1993",
+        "isCorrect": false,
+        "rationale": "Pada tahun 1993 protokol akses remote masih didominasi oleh Telnet dan rlogin."
+      },
+      {
+        "text": "1994",
+        "isCorrect": false,
+        "rationale": "SSH mulai dirancang setelah terjadinya insiden penyadapan kata sandi pada tahun 1995."
+      },
+      {
+        "text": "1995",
+        "isCorrect": true,
+        "rationale": "SSH (Secure Shell) pertama kali dirancang dan dikembangkan pada tahun 1995 oleh Tatu Ylönen di Helsinki University of Technology untuk menggantikan Telnet dan rsh yang tidak aman."
+      }
+    ]
+  },
+  {
+    "questionNumber": 94,
+    "question": "VNC pada Windows menggunakan port ....",
+    "answerOptions": [
+      {
+        "text": "5900",
+        "isCorrect": true,
+        "rationale": "VNC (Virtual Network Computing) menggunakan protokol RFB (Remote Frame Buffer) dengan nomor port default TCP 5900 untuk layar utama (display :0) pada sistem Windows."
+      },
+      {
+        "text": "5901",
+        "isCorrect": false,
+        "rationale": "Port 5901 biasanya digunakan untuk sesi display virtual kedua (:1), bukan port default utama pada Windows."
+      },
+      {
+        "text": "5902",
+        "isCorrect": false,
+        "rationale": "Port 5902 digunakan untuk sesi display ketiga (:2)."
+      },
+      {
+        "text": "5903",
+        "isCorrect": false,
+        "rationale": "Port 5903 digunakan untuk sesi display keempat (:3)."
+      }
+    ]
+  },
+  {
+    "questionNumber": 95,
+    "question": "Salah satu keunggulan penggunaan Remote Desktop Protocol adalah ....",
+    "answerOptions": [
+      {
+        "text": "mendukung penggunaan warna 32bit",
+        "isCorrect": true,
+        "rationale": "RDP (Remote Desktop Protocol) mendukung kedalaman tampilan warna hingga 32-bit, enkripsi data, pengalihan sistem berkas (File System Redirection), dan berbagai perangkat lokal lainnya."
+      },
+      {
+        "text": "enkripsi 128bit",
+        "isCorrect": false,
+        "rationale": "Dalam rincian keunggulan RDP pada modul, fitur yang disebutkan secara eksplisit adalah dukungan warna 32-bit (serta enkripsi yang ditingkatkan), bukan sekadar enkripsi 128-bit."
+      },
+      {
+        "text": "File System Direction",
+        "isCorrect": false,
+        "rationale": "Istilah fitur yang tepat pada RDP adalah File System Redirection, bukan 'File System Direction'."
+      },
+      {
+        "text": "tidak berbagi sumber hard disk dengan komputer remote",
+        "isCorrect": false,
+        "rationale": "Justru sebaliknya, RDP memungkinkan pengguna mengakses dan berbagi sumber daya penyimpanan lokal dengan komputer remote."
+      }
+    ]
+  },
+  {
+    "questionNumber": 96,
+    "question": "TELNET merupakan standar protokol yang dijelaskan pada standar ....",
+    "answerOptions": [
+      {
+        "text": "RFC 855",
+        "isCorrect": false,
+        "rationale": "RFC 855 membahas spesifikasi opsi Telnet (Telnet Option Specifications)."
+      },
+      {
+        "text": "RFC 856",
+        "isCorrect": false,
+        "rationale": "RFC 856 membahas transmisi biner pada Telnet."
+      },
+      {
+        "text": "RFC 857",
+        "isCorrect": false,
+        "rationale": "RFC 857 membahas opsi Echo pada Telnet."
+      },
+      {
+        "text": "RFC 858",
+        "isCorrect": false,
+        "rationale": "Catatan: Standar utama protokol Telnet adalah RFC 854, sedangkan dalam modul sering merujuk pada rangkaian standar Telnet RFC 854–858 (RFC 855/858)."
+      }
+    ]
+  },
+  {
+    "questionNumber": 97,
+    "question": "Port yang digunakan untuk RSHD adalah ....",
+    "answerOptions": [
+      {
+        "text": "512",
+        "isCorrect": false,
+        "rationale": "Port 512 digunakan oleh daemon REXECD."
+      },
+      {
+        "text": "513",
+        "isCorrect": false,
+        "rationale": "Port 513 digunakan oleh daemon RLOGIND (remote login)."
+      },
+      {
+        "text": "514",
+        "isCorrect": true,
+        "rationale": "Daemon RSHD (Remote Shell Server) menggunakan nomor port TCP 514 untuk mengeksekusi perintah shell jarak jauh."
+      },
+      {
+        "text": "515",
+        "isCorrect": false,
+        "rationale": "Port 515 digunakan oleh layanan pencetakan jaringan LPD (Line Printer Daemon)."
+      }
+    ]
+  },
+  {
+    "questionNumber": 98,
+    "question": "Penggunaan SSH yang digabungkan dengan SFTP dapat melakukan ....",
+    "answerOptions": [
+      {
+        "text": "transfer file",
+        "isCorrect": true,
+        "rationale": "SFTP (SSH File Transfer Protocol) berjalan di atas jalur aman SSH untuk melakukan transfer dan manajemen berkas secara terenkripsi."
+      },
+      {
+        "text": "mirror backup",
+        "isCorrect": false,
+        "rationale": "Mirror backup adalah metode pencadangan data, bukan fungsi spesifik SFTP."
+      },
+      {
+        "text": "pengamanan data",
+        "isCorrect": false,
+        "rationale": "Fungsi spesifik kombinasi SSH dan SFTP adalah layanan transfer file yang aman."
+      },
+      {
+        "text": "tunneling",
+        "isCorrect": false,
+        "rationale": "Port forwarding/tunneling merupakan fitur bawaan SSH sendiri tanpa memerlukan SFTP."
+      }
+    ]
+  },
+  {
+    "questionNumber": 99,
+    "question": "Salah satu keunggulan penggunaan VNC adalah ....",
+    "answerOptions": [
+      {
+        "text": "MIT License",
+        "isCorrect": false,
+        "rationale": "VNC tidak dirilis di bawah lisensi MIT."
+      },
+      {
+        "text": "BSD License",
+        "isCorrect": false,
+        "rationale": "VNC tidak menggunakan lisensi BSD sebagai lisensi utamanya."
+      },
+      {
+        "text": "Unlicense",
+        "isCorrect": false,
+        "rationale": "VNC memiliki lisensi perangkat lunak bebas resmi, bukan Unlicense."
+      },
+      {
+        "text": "GPL",
+        "isCorrect": true,
+        "rationale": "VNC merupakan perangkat lunak sumber terbuka (open-source) yang didistribusikan secara bebas di bawah lisensi GNU General Public License (GPL)."
+      }
+    ]
+  },
+  {
+    "questionNumber": 100,
+    "question": "Contoh aplikasi yang bisa digunakan untuk Remote Desktop Protocol adalah ....",
+    "answerOptions": [
+      {
+        "text": "TeamViewer",
+        "isCorrect": true,
+        "rationale": "TeamViewer merupakan salah satu contoh aplikasi pengendali desktop jarak jauh (remote desktop) yang populer di samping Microsoft Remote Desktop Connection."
+      },
+      {
+        "text": "Filezilla",
+        "isCorrect": false,
+        "rationale": "FileZilla adalah aplikasi klien untuk transfer berkas melalui protokol FTP dan SFTP."
+      },
+      {
+        "text": "XAMPP",
+        "isCorrect": false,
+        "rationale": "XAMPP adalah paket perangkat lunak server web lokal (Apache, MariaDB, PHP, Perl)."
+      },
+      {
+        "text": "AeroClien",
+        "isCorrect": false,
+        "rationale": "AeroClien bukan merupakan nama aplikasi standar untuk Remote Desktop Protocol."
+      }
+    ]
+  },
+  {
+    "questionNumber": 101,
+    "question": "FTP menggunakan TCP dengan menggunakan port ....",
+    "answerOptions": [
+      {
+        "text": "20 dan 21",
+        "isCorrect": true,
+        "rationale": "Protokol FTP menggunakan dua port TCP terpisah, yakni port 20 untuk jalur pengiriman data (FTP-Data) dan port 21 untuk jalur perintah kontrol (FTP-Control)."
+      },
+      {
+        "text": "22 dan 23",
+        "isCorrect": false,
+        "rationale": "Port 22 digunakan oleh SSH dan port 23 digunakan oleh Telnet."
+      },
+      {
+        "text": "20 dan 22",
+        "isCorrect": false,
+        "rationale": "Port 22 adalah port layanan SSH, bukan saluran kontrol FTP."
+      },
+      {
+        "text": "21 dan 23",
+        "isCorrect": false,
+        "rationale": "Port 23 digunakan untuk layanan Telnet, bukan saluran data FTP."
+      }
+    ]
+  },
+  {
+    "questionNumber": 102,
+    "question": "Ketika melakukan login TELNET pada FTP menggunakan port ....",
+    "answerOptions": [
+      {
+        "text": "19",
+        "isCorrect": false,
+        "rationale": "Port 19 digunakan oleh layanan Character Generator (CHARGEN)."
+      },
+      {
+        "text": "20",
+        "isCorrect": false,
+        "rationale": "Port 20 digunakan khusus untuk saluran transmisi data FTP, bukan saluran perintah login."
+      },
+      {
+        "text": "21",
+        "isCorrect": true,
+        "rationale": "Koneksi kontrol FTP bekerja menggunakan protokol mirip Telnet pada port TCP 21 untuk menangani proses autentikasi login dan pengiriman perintah."
+      },
+      {
+        "text": "22",
+        "isCorrect": false,
+        "rationale": "Port 22 adalah port standar untuk SSH/SFTP."
+      }
+    ]
+  },
+  {
+    "questionNumber": 103,
+    "question": "Perintah operasional yang digunakan untuk mengambil file pada FTP adalah ....",
+    "answerOptions": [
+      {
+        "text": "dir",
+        "isCorrect": false,
+        "rationale": "Perintah `dir` digunakan untuk menampilkan daftar berkas dan direktori secara rinci di server."
+      },
+      {
+        "text": "ls",
+        "isCorrect": false,
+        "rationale": "Perintah `ls` digunakan untuk menampilkan daftar nama berkas di direktori server."
+      },
+      {
+        "text": "get",
+        "isCorrect": true,
+        "rationale": "Perintah `get` (atau `recv`) digunakan untuk mengunduh/mengambil sebuah berkas dari server FTP menuju komputer lokal."
+      },
+      {
+        "text": "mget",
+        "isCorrect": false,
+        "rationale": "Perintah `mget` (multiple get) digunakan khusus untuk mengambil banyak berkas sekaligus."
+      }
+    ]
+  },
+  {
+    "questionNumber": 104,
+    "question": "Perintah operasional yang digunakan untuk menunjuk ke direktori yang dituju adalah ....",
+    "answerOptions": [
+      {
+        "text": "open",
+        "isCorrect": false,
+        "rationale": "Perintah `open` digunakan untuk membuka koneksi sesi baru ke alamat server FTP."
+      },
+      {
+        "text": "cd",
+        "isCorrect": true,
+        "rationale": "Perintah `cd` (change directory) digunakan untuk berpindah dan menunjuk ke direktori kerja yang dituju pada server FTP."
+      },
+      {
+        "text": "dir",
+        "isCorrect": false,
+        "rationale": "Perintah `dir` berfungsi menampilkan isi direktori saat ini."
+      },
+      {
+        "text": "ls",
+        "isCorrect": false,
+        "rationale": "Perintah `ls` berfungsi mendaftar nama berkas pada direktori aktif."
+      }
+    ]
+  },
+  {
+    "questionNumber": 105,
+    "question": "Ketika TFTP melakukan inisialisasi dengan mengirimkan permintaan maka operasi tersebut menggunakan port ....",
+    "answerOptions": [
+      {
+        "text": "66",
+        "isCorrect": false,
+        "rationale": "Port 66 digunakan oleh layanan Oracle SQL*NET."
+      },
+      {
+        "text": "67",
+        "isCorrect": false,
+        "rationale": "Port 67 digunakan oleh server DHCP/BOOTP."
+      },
+      {
+        "text": "68",
+        "isCorrect": false,
+        "rationale": "Port 68 digunakan oleh klien DHCP/BOOTP."
+      },
+      {
+        "text": "69",
+        "isCorrect": true,
+        "rationale": "TFTP (Trivial File Transfer Protocol) mengirimkan permintaan inisialisasi baca/tulis (RRQ/WRQ) melalui protokol transport UDP pada port 69."
+      }
+    ]
+  },
+  {
+    "questionNumber": 106,
+    "question": "Standar FTP dijelaskan juga pada ....",
+    "answerOptions": [
+      {
+        "text": "FC 949",
+        "isCorrect": false,
+        "rationale": "RFC 949 membahas protokol FTP Unique Named Store, bukan standar utama protokol FTP."
+      },
+      {
+        "text": "FC 969",
+        "isCorrect": false,
+        "rationale": "RFC 969 membahas protokol NETBLT."
+      },
+      {
+        "text": "FC 959",
+        "isCorrect": true,
+        "rationale": "Spesifikasi standar resmi File Transfer Protocol (FTP) tertuang dalam dokumen IETF RFC 959 (tertulis 'FC 959' pada soal)."
+      },
+      {
+        "text": "FC 929",
+        "isCorrect": false,
+        "rationale": "RFC 929 membahas manajemen host pada jaringan."
+      }
+    ]
+  },
+  {
+    "questionNumber": 107,
+    "question": "Mekanisme yang bisa dilakukan untuk melakukan transfer file ada ....",
+    "answerOptions": [
+      {
+        "text": "1",
+        "isCorrect": false,
+        "rationale": "Terdapat lebih dari satu mekanisme transfer berkas pada FTP."
+      },
+      {
+        "text": "2",
+        "isCorrect": false,
+        "rationale": "Selain pengiriman dari server ke klien dan sebaliknya, terdapat mekanisme transfer antar-dua server."
+      },
+      {
+        "text": "3",
+        "isCorrect": true,
+        "rationale": "Mekanisme transfer berkas pada FTP terdiri atas 3 jenis, yaitu: mengunduh dari server ke klien (retrieve), mengunggah dari klien ke server (store), dan transfer antar-dua server yang dikendalikan oleh klien (proxy/FXP)."
+      },
+      {
+        "text": "4",
+        "isCorrect": false,
+        "rationale": "Mekanisme transfer berkas dalam spesifikasi FTP terbagi menjadi 3 model utama."
+      }
+    ]
+  },
+  {
+    "questionNumber": 108,
+    "question": "Operasi yang digunakan untuk mengambil file dengan jumlah lebih dari satu adalah ....",
+    "answerOptions": [
+      {
+        "text": "get",
+        "isCorrect": false,
+        "rationale": "Perintah `get` hanya mengambil satu berkas tunggal dalam satu waktu."
+      },
+      {
+        "text": "mget",
+        "isCorrect": true,
+        "rationale": "Perintah `mget` (multiple get) digunakan pada klien FTP untuk mengambil atau mengunduh beberapa berkas sekaligus dari server."
+      },
+      {
+        "text": "put",
+        "isCorrect": false,
+        "rationale": "Perintah `put` digunakan untuk mengunggah satu berkas dari komputer lokal ke server."
+      },
+      {
+        "text": "cd",
+        "isCorrect": false,
+        "rationale": "Perintah `cd` digunakan untuk berpindah direktori di server."
+      }
+    ]
+  },
+  {
+    "questionNumber": 109,
+    "question": "Sebuah perintah pada TFTP yang berfungsi untuk menentukan mode pengiriman adalah ....",
+    "answerOptions": [
+      {
+        "text": "Connect <host>",
+        "isCorrect": false,
+        "rationale": "Perintah `connect <host>` berfungsi menentukan alamat host tujuan pengiriman."
+      },
+      {
+        "text": "Mode <ascii/binary>",
+        "isCorrect": true,
+        "rationale": "Perintah `mode <ascii/binary>` pada klien TFTP digunakan untuk menetapkan mode pengkodean transfer berkas (netascii atau octet/binary)."
+      },
+      {
+        "text": "Get <nama file remote> [<nama file lokal>]",
+        "isCorrect": false,
+        "rationale": "Perintah `get` digunakan untuk mengambil berkas dari host tujuan."
+      },
+      {
+        "text": "Verbose",
+        "isCorrect": false,
+        "rationale": "Perintah `verbose` digunakan untuk mengaktifkan tampilan informasi proses transfer secara rinci."
+      }
+    ]
+  },
+  {
+    "questionNumber": 110,
+    "question": "Sebuah perintah pada TFTP yang berfungsi untuk menentukan tujuan adalah ....",
+    "answerOptions": [
+      {
+        "text": "Connect <host>",
+        "isCorrect": true,
+        "rationale": "Perintah `connect <host>` pada TFTP digunakan untuk menetapkan nama atau alamat IP host tujuan yang akan dihubungi."
+      },
+      {
+        "text": "Mode <ascii/binary>",
+        "isCorrect": false,
+        "rationale": "Perintah `mode` mengatur format transfer data (ASCII atau biner)."
+      },
+      {
+        "text": "Get <nama file remote> [<nama file lokal>]",
+        "isCorrect": false,
+        "rationale": "Perintah `get` berfungsi mengunduh berkas dari host tujuan."
+      },
+      {
+        "text": "Verbose",
+        "isCorrect": false,
+        "rationale": "Perintah `verbose` mengatur mode pelaporan status pada layar terminal."
+      }
+    ]
+  },
+  {
+    "questionNumber": 111,
+    "question": "Port yang digunakan oleh SMTP untuk melayani pengguna adalah ....",
+    "answerOptions": [
+      {
+        "text": "23",
+        "isCorrect": false,
+        "rationale": "Port 23 adalah port default untuk protokol terminal jarak jauh Telnet."
+      },
+      {
+        "text": "24",
+        "isCorrect": false,
+        "rationale": "Port 24 dicadangkan untuk sistem surat elektronik privat, bukan port standar SMTP."
+      },
+      {
+        "text": "25",
+        "isCorrect": true,
+        "rationale": "SMTP (Simple Mail Transfer Protocol) secara standar menggunakan nomor port TCP 25 untuk melayani pengiriman dan relai pesan email."
+      },
+      {
+        "text": "26",
+        "isCorrect": false,
+        "rationale": "Port 26 bukan merupakan well-known port resmi IANA untuk layanan SMTP."
+      }
+    ]
+  },
+  {
+    "questionNumber": 112,
+    "question": "Header yang biasanya digunakan untuk tujuan kedua dari email (carbon-copy) adalah ....",
+    "answerOptions": [
+      {
+        "text": "to",
+        "isCorrect": false,
+        "rationale": "Header `To` digunakan untuk mencantumkan alamat penerima utama email."
+      },
+      {
+        "text": "cc",
+        "isCorrect": true,
+        "rationale": "Header `Cc` (Carbon Copy) digunakan untuk mengirimkan salinan email kepada penerima sekunder atau tujuan kedua yang dapat dilihat oleh semua penerima."
+      },
+      {
+        "text": "reply-to",
+        "isCorrect": false,
+        "rationale": "Header `Reply-To` menentukan alamat tujuan apabila penerima membalas email tersebut."
+      },
+      {
+        "text": "return-path",
+        "isCorrect": false,
+        "rationale": "Header `Return-Path` menentukan alamat pengembalian pesan jika email gagal terkirim (bounce)."
+      }
+    ]
+  },
+  {
+    "questionNumber": 113,
+    "question": "Port yang digunakan POP3 untuk melayani pengguna adalah port ....",
+    "answerOptions": [
+      {
+        "text": "100",
+        "isCorrect": false,
+        "rationale": "Port 100 bukan merupakan port standar untuk layanan pengambilan email POP3."
+      },
+      {
+        "text": "110",
+        "isCorrect": true,
+        "rationale": "POP3 (Post Office Protocol version 3) secara standar menggunakan nomor port TCP 110 untuk mengunduh email dari server ke klien."
+      },
+      {
+        "text": "120",
+        "isCorrect": false,
+        "rationale": "Port 120 digunakan oleh layanan CFDPTKT, bukan POP3."
+      },
+      {
+        "text": "130",
+        "isCorrect": false,
+        "rationale": "Port 130 digunakan oleh Cisco FNATIVE, bukan POP3."
+      }
+    ]
+  },
+  {
+    "questionNumber": 114,
+    "question": "Protokol yang didisain untuk pengguna dengan jaringan yang sebentar-sebentar harus dimatikan adalah ....",
+    "answerOptions": [
+      {
+        "text": "SMTP",
+        "isCorrect": false,
+        "rationale": "SMTP adalah protokol untuk mengirimkan pesan email keluar antar-server."
+      },
+      {
+        "text": "POP3",
+        "isCorrect": true,
+        "rationale": "POP3 dirancang untuk pengguna dengan koneksi jaringan terputus-putus (offline/dial-up), di mana klien terhubung sebentar untuk mengunduh seluruh email ke penyimpanan lokal lalu memutus koneksi."
+      },
+      {
+        "text": "IMAP",
+        "isCorrect": false,
+        "rationale": "IMAP dirancang agar klien tetap sinkron secara daring dengan folder email yang tersimpan di server."
+      },
+      {
+        "text": "MIME",
+        "isCorrect": false,
+        "rationale": "MIME adalah standar ekstensi format pesan email agar mendukung lampiran non-teks dan karakter non-ASCII."
+      }
+    ]
+  },
+  {
+    "questionNumber": 115,
+    "question": "Metode yang digunakan untuk pengiriman pada email adalah ....",
+    "answerOptions": [
+      {
+        "text": "8bit",
+        "isCorrect": false,
+        "rationale": "8bit adalah salah satu nilai Content-Transfer-Encoding pada MIME untuk karakter 8-bit, namun tidak semua server SMTP mendukungnya tanpa konversi."
+      },
+      {
+        "text": "quoted-printable",
+        "isCorrect": true,
+        "rationale": "Dalam spesifikasi MIME untuk pengiriman email, `quoted-printable` (bersama `base64`) merupakan metode pengodean transfer standar agar data dapat dikirimkan dengan aman melalui protokol SMTP 7-bit ASCII."
+      },
+      {
+        "text": "base128",
+        "isCorrect": false,
+        "rationale": "Metode pengodean biner standar pada MIME adalah Base64, bukan base128."
+      },
+      {
+        "text": "digest",
+        "isCorrect": false,
+        "rationale": "Digest adalah subtipe konten multipart (`multipart/digest`) untuk menggabungkan beberapa pesan email, bukan metode pengodean pengiriman."
+      }
+    ]
+  },
+  {
+    "questionNumber": 116,
+    "question": "Standar untuk pertukaran email antar komputer atau standar SMTP terdapat pada ....",
+    "answerOptions": [
+      {
+        "text": "RFC 820",
+        "isCorrect": false,
+        "rationale": "RFC 820 membahas nomor protokol dan port yang ditetapkan pada masanya."
+      },
+      {
+        "text": "RFC 821",
+        "isCorrect": true,
+        "rationale": "Spesifikasi awal standar protokol SMTP (Simple Mail Transfer Protocol) untuk pertukaran email didefinisikan pada dokumen IETF RFC 821 (sedangkan format pesannya pada RFC 822)."
+      },
+      {
+        "text": "RFC 921",
+        "isCorrect": false,
+        "rationale": "RFC 921 membahas jadwal implementasi Domain Name System (DNS)."
+      },
+      {
+        "text": "RFC 830",
+        "isCorrect": false,
+        "rationale": "RFC 830 membahas konsep awal sistem distribusi nama domain."
+      }
+    ]
+  },
+  {
+    "questionNumber": 117,
+    "question": "Port yang digunakan IMAP dalam proses pengiriman email adalah ....",
+    "answerOptions": [
+      {
+        "text": "110",
+        "isCorrect": false,
+        "rationale": "Port 110 adalah port standar untuk protokol POP3."
+      },
+      {
+        "text": "145",
+        "isCorrect": false,
+        "rationale": "Port 145 digunakan oleh protokol UAAC, bukan IMAP."
+      },
+      {
+        "text": "143",
+        "isCorrect": true,
+        "rationale": "IMAP (Internet Message Access Protocol) secara standar beroperasi menggunakan nomor port TCP 143."
+      },
+      {
+        "text": "146",
+        "isCorrect": false,
+        "rationale": "Port 146 digunakan oleh protokol ISO-TP0, bukan IMAP."
+      }
+    ]
+  },
+  {
+    "questionNumber": 118,
+    "question": "Port yang digunakan SMTP dalam proses pengiriman email adalah ....",
+    "answerOptions": [
+      {
+        "text": "22",
+        "isCorrect": false,
+        "rationale": "Port 22 digunakan oleh layanan SSH (Secure Shell)."
+      },
+      {
+        "text": "23",
+        "isCorrect": false,
+        "rationale": "Port 23 digunakan oleh layanan Telnet."
+      },
+      {
+        "text": "24",
+        "isCorrect": false,
+        "rationale": "Port 24 bukan nomor port standar SMTP."
+      },
+      {
+        "text": "25",
+        "isCorrect": true,
+        "rationale": "Nomor port default TCP untuk komunikasi SMTP dalam proses pengiriman surat elektronik adalah port 25."
+      }
+    ]
+  },
+  {
+    "questionNumber": 119,
+    "question": "E-mail adalah singkatan dari ....",
+    "answerOptions": [
+      {
+        "text": "Elektric Mail",
+        "isCorrect": false,
+        "rationale": "Kepanjangan yang benar menggunakan kata 'Electronic', bukan 'Elektric'."
+      },
+      {
+        "text": "Extra Mail",
+        "isCorrect": false,
+        "rationale": "Huruf 'E' pada e-mail merujuk pada kata elektronik, bukan extra."
+      },
+      {
+        "text": "Elektronic Mail",
+        "isCorrect": true,
+        "rationale": "E-mail merupakan singkatan dari Electronic Mail (surat elektronik), yakni sarana pengiriman pesan secara digital melalui jaringan komputer."
+      },
+      {
+        "text": "Elect Mail",
+        "isCorrect": false,
+        "rationale": "Elect Mail bukan merupakan kepanjangan resmi dari e-mail."
+      }
+    ]
+  },
+  {
+    "questionNumber": 120,
+    "question": "Penulisan alamat e-mail yang benar adalah ....",
+    "answerOptions": [
+      {
+        "text": "Siswa yahoo.com",
+        "isCorrect": false,
+        "rationale": "Alamat email wajib menggunakan simbol `@` sebagai pemisah antara nama pengguna dan nama domain, serta tidak boleh mengandung spasi."
+      },
+      {
+        "text": "Siswa $yahoo.com",
+        "isCorrect": false,
+        "rationale": "Pemisah yang sah pada format alamat email adalah tanda `@`, bukan tanda `$`."
+      },
+      {
+        "text": "siswa @yahoo.com",
+        "isCorrect": false,
+        "rationale": "Penulisan alamat email yang valid tidak boleh memiliki spasi sebelum atau sesudah tanda `@`."
+      },
+      {
+        "text": "siswa@yahoo.com",
+        "isCorrect": true,
+        "rationale": "Format standar alamat email yang benar adalah `nama_pengguna@nama_domain` tanpa spasi, seperti `siswa@yahoo.com`."
+      }
+    ]
+  },
+  {
+    "questionNumber": 121,
+    "question": "World Wide Web pertama kali dikembangkan pada tahun ....",
+    "answerOptions": [
+      {
+        "text": "1989",
+        "isCorrect": true,
+        "rationale": "World Wide Web (WWW) pertama kali diusulkan dan mulai dikembangkan pada tahun 1989 oleh Tim Berners-Lee saat bekerja di CERN."
+      },
+      {
+        "text": "1991",
+        "isCorrect": false,
+        "rationale": "Tahun 1991 merupakan tahun peluncuran situs web pertama ke publik luar CERN."
+      },
+      {
+        "text": "1992",
+        "isCorrect": false,
+        "rationale": "Pada tahun 1992 mulai bermunculan beberapa server web awal di universitas."
+      },
+      {
+        "text": "1993",
+        "isCorrect": false,
+        "rationale": "Pada tahun 1993 CERN merilis teknologi WWW ke domain publik secara bebas royalti."
+      }
+    ]
+  },
+  {
+    "questionNumber": 122,
+    "question": "Jenis web browser berbasis grafik user interface bernama ....",
+    "answerOptions": [
+      {
+        "text": "NCSA",
+        "isCorrect": false,
+        "rationale": "NCSA (National Center for Supercomputing Applications) adalah lembaga riset tempat browser tersebut dikembangkan, bukan nama browser-nya."
+      },
+      {
+        "text": "Mosaic",
+        "isCorrect": true,
+        "rationale": "NCSA Mosaic (rilis 1993) merupakan peramban web (web browser) berbasis Graphical User Interface (GUI) pertama yang memopulerkan World Wide Web secara luas."
+      },
+      {
+        "text": "Particle Physic",
+        "isCorrect": false,
+        "rationale": "Particle Physics adalah bidang riset di CERN, bukan nama web browser."
+      },
+      {
+        "text": "Berners Lee",
+        "isCorrect": false,
+        "rationale": "Tim Berners-Lee adalah penemu World Wide Web dan pembuat browser berbasis teks pertama (WorldWideWeb/Nexus)."
+      }
+    ]
+  },
+  {
+    "questionNumber": 123,
+    "question": "Metode yang digunakan untuk transfer suatu informasi melalui World Wide Web adalah ....",
+    "answerOptions": [
+      {
+        "text": "HTTP",
+        "isCorrect": true,
+        "rationale": "HTTP (Hypertext Transfer Protocol) adalah protokol aplikasi utama yang digunakan untuk mentransfer dokumen hiperteks dan informasi pada World Wide Web."
+      },
+      {
+        "text": "FTP",
+        "isCorrect": false,
+        "rationale": "FTP (File Transfer Protocol) digunakan khusus untuk transfer berkas antar-host, bukan protokol utama halaman web."
+      },
+      {
+        "text": "MIME",
+        "isCorrect": false,
+        "rationale": "MIME adalah standar identifikasi jenis media dan format lampiran email/web."
+      },
+      {
+        "text": "SMTP",
+        "isCorrect": false,
+        "rationale": "SMTP adalah protokol untuk pengiriman surat elektronik (email)."
+      }
+    ]
+  },
+  {
+    "questionNumber": 124,
+    "question": "Reques method yang berfungsi meminta sumber daya yang spesifik, dan digunakan untuk mengakses halaman web adalah ....",
+    "answerOptions": [
+      {
+        "text": "HEAD",
+        "isCorrect": false,
+        "rationale": "Metode `HEAD` hanya meminta bagian header respons HTTP tanpa mengunduh isi badan (body) halaman."
+      },
+      {
+        "text": "GET",
+        "isCorrect": true,
+        "rationale": "Metode permintaan HTTP `GET` berfungsi meminta representasi dari suatu sumber daya spesifik pada server untuk mengambil dan menampilkan halaman web."
+      },
+      {
+        "text": "POST",
+        "isCorrect": false,
+        "rationale": "Metode `POST` digunakan untuk mengirimkan data formulir atau muatan ke server guna diproses."
+      },
+      {
+        "text": "PUT",
+        "isCorrect": false,
+        "rationale": "Metode `PUT` digunakan untuk mengunggah atau mengganti sumber daya tertentu pada URL tujuan."
+      }
+    ]
+  },
+  {
+    "questionNumber": 125,
+    "question": "Kode status yang menunjukkan not found adalah ....",
+    "answerOptions": [
+      {
+        "text": "401",
+        "isCorrect": false,
+        "rationale": "Kode status HTTP 401 berarti `Unauthorized` (akses memerlukan autentikasi pengguna)."
+      },
+      {
+        "text": "402",
+        "isCorrect": false,
+        "rationale": "Kode status HTTP 402 berarti `Payment Required`."
+      },
+      {
+        "text": "403",
+        "isCorrect": false,
+        "rationale": "Kode status HTTP 403 berarti `Forbidden` (server memahami permintaan tetapi menolak memberikan izin akses)."
+      },
+      {
+        "text": "404",
+        "isCorrect": true,
+        "rationale": "Kode status HTTP `404 Not Found` menandakan bahwa server tidak dapat menemukan berkas atau halaman web pada URL yang diminta klien."
+      }
+    ]
+  },
+  {
+    "questionNumber": 126,
+    "question": "Kode status yang menunjukkan internal server error adalah ....",
+    "answerOptions": [
+      {
+        "text": "500",
+        "isCorrect": true,
+        "rationale": "Kode status HTTP `500 Internal Server Error` menunjukkan terjadinya kesalahan atau kegagalan tak terduga di sisi server saat memproses permintaan."
+      },
+      {
+        "text": "501",
+        "isCorrect": false,
+        "rationale": "Kode status HTTP 501 berarti `Not Implemented` (server tidak mendukung metode permintaan)."
+      },
+      {
+        "text": "502",
+        "isCorrect": false,
+        "rationale": "Kode status HTTP 502 berarti `Bad Gateway`."
+      },
+      {
+        "text": "503",
+        "isCorrect": false,
+        "rationale": "Kode status HTTP 503 berarti `Service Unavailable` (server sedang kelebihan beban atau dalam pemeliharaan)."
+      }
+    ]
+  },
+  {
+    "questionNumber": 127,
+    "question": "Web browser yang dikeluarkan oleh Macintosh adalah ....",
+    "answerOptions": [
+      {
+        "text": "Opera",
+        "isCorrect": false,
+        "rationale": "Opera dikembangkan oleh perusahaan perangkat lunak asal Norwegia, Opera Software."
+      },
+      {
+        "text": "Apple Safari",
+        "isCorrect": true,
+        "rationale": "Apple Safari merupakan peramban web bawaan yang dikembangkan oleh Apple Inc. untuk sistem operasi Macintosh (macOS) dan iOS."
+      },
+      {
+        "text": "Mozilla",
+        "isCorrect": false,
+        "rationale": "Mozilla (Firefox) dikembangkan oleh Mozilla Corporation secara lintas platform."
+      },
+      {
+        "text": "Netscape",
+        "isCorrect": false,
+        "rationale": "Netscape Navigator dikembangkan oleh Netscape Communications Corporation."
+      }
+    ]
+  },
+  {
+    "questionNumber": 128,
+    "question": "Fitur fundamental yang harus didukung web browser antara lain ....",
+    "answerOptions": [
+      {
+        "text": "autocompletition dari URL",
+        "isCorrect": false,
+        "rationale": "Pelengkapan otomatis URL pada bilah alamat merupakan fitur kenyamanan antarmuka pengguna, bukan syarat fundamental rendering web."
+      },
+      {
+        "text": "filter iklan",
+        "isCorrect": false,
+        "rationale": "Pemblokir iklan umumnya merupakan ekstensi tambahan atau fitur privasi sekunder."
+      },
+      {
+        "text": "book mark",
+        "isCorrect": false,
+        "rationale": "Bookmark adalah fitur penyimpanan tautan favorit bagi pengguna."
+      },
+      {
+        "text": "cookie",
+        "isCorrect": true,
+        "rationale": "Dalam pembahasan fitur teknis fundamental web browser pada modul, dukungan terhadap `cookie` (berkas kecil penyimpan status sesi dan autentikasi HTTP) merupakan mekanisme dasar penting agar aplikasi web dapat mengenali pengguna."
+      }
+    ]
+  },
+  {
+    "questionNumber": 129,
+    "question": "Fasilitas penghilang pengganggu yang harus dimiliki oleh web broser adalah ....",
+    "answerOptions": [
+      {
+        "text": "HTML, XML dan XHTML",
+        "isCorrect": false,
+        "rationale": "HTML, XML, dan XHTML adalah bahasa markah standar untuk menyusun struktur halaman web."
+      },
+      {
+        "text": "Navigasi spasial",
+        "isCorrect": false,
+        "rationale": "Navigasi spasial adalah fitur perpindahan fokus tautan menggunakan tombol arah papan ketik."
+      },
+      {
+        "text": "Screen Reader",
+        "isCorrect": false,
+        "rationale": "Screen reader adalah teknologi bantu aksesibilitas bagi penyandang tunanetra."
+      },
+      {
+        "text": "Pop-Up advertisement",
+        "isCorrect": true,
+        "rationale": "Fasilitas pemblokir iklan menyembul (`Pop-Up advertisement` blocker) merupakan fitur standar pada peramban web modern untuk menghilangkan jendela iklan yang mengganggu kenyamanan pengguna."
+      }
+    ]
+  },
+  {
+    "questionNumber": 130,
+    "question": "Request method yang digunakan untuk proxy apabila mengakses suatu site yang mendukung SSL adalah ....",
+    "answerOptions": [
+      {
+        "text": "DELETE",
+        "isCorrect": false,
+        "rationale": "Metode `DELETE` digunakan untuk menghapus sumber daya tertentu pada server."
+      },
+      {
+        "text": "TRACE",
+        "isCorrect": false,
+        "rationale": "Metode `TRACE` digunakan untuk melakukan uji loop-back pesan sepanjang jalur menuju sumber daya target."
+      },
+      {
+        "text": "OPTIONS",
+        "isCorrect": false,
+        "rationale": "Metode `OPTIONS` digunakan untuk menanyakan metode komunikasi HTTP apa saja yang didukung oleh server."
+      },
+      {
+        "text": "CONNECT",
+        "isCorrect": true,
+        "rationale": "Metode HTTP `CONNECT` digunakan oleh klien untuk meminta server proxy membangun terowongan (tunnel) TCP dua arah langsung ke server tujuan, terutama untuk lalu lintas terenkripsi SSL/TLS (HTTPS)."
+      }
+    ]
+  },
+  {
+    "questionNumber": 131,
+    "question": "SNMP termasuk contoh protokol yang berada pada layer ke ....",
+    "answerOptions": [
+      {
+        "text": "4",
+        "isCorrect": false,
+        "rationale": "Layer 4 adalah lapisan Transport (seperti TCP dan UDP)."
+      },
+      {
+        "text": "5",
+        "isCorrect": false,
+        "rationale": "Layer 5 pada model OSI adalah lapisan Session."
+      },
+      {
+        "text": "6",
+        "isCorrect": false,
+        "rationale": "Layer 6 pada model OSI adalah lapisan Presentation."
+      },
+      {
+        "text": "7",
+        "isCorrect": true,
+        "rationale": "SNMP (Simple Network Management Protocol) adalah protokol manajemen jaringan yang beroperasi pada lapisan teratas model referensi OSI, yaitu Layer 7 (Application Layer)."
+      }
+    ]
+  },
+  {
+    "questionNumber": 132,
+    "question": "Perangkat lunak pada SNMP yang bertujuan untuk merespon permintaan dari SNMP dari management station adalah ....",
+    "answerOptions": [
+      {
+        "text": "Master Agent",
+        "isCorrect": true,
+        "rationale": "Master Agent adalah perangkat lunak agen SNMP pada perangkat terkelola yang berkomunikasi langsung dengan Network Management Station (NMS) untuk menerima dan merespons permintaan informasi."
+      },
+      {
+        "text": "Subagent",
+        "isCorrect": false,
+        "rationale": "Subagent hanya mengumpulkan informasi dari komponen tertentu dan melaporkannya ke Master Agent, tidak berinteraksi langsung dengan management station."
+      },
+      {
+        "text": "Manajemen Station",
+        "isCorrect": false,
+        "rationale": "Management Station (NMS) adalah sistem pusat yang mengirimkan permintaan pemantauan ke agen, bukan yang merespons."
+      },
+      {
+        "text": "MIB",
+        "isCorrect": false,
+        "rationale": "MIB (Management Information Base) adalah struktur basis data variabel objek yang dikelola, bukan perangkat lunak perespons."
+      }
+    ]
+  },
+  {
+    "questionNumber": 133,
+    "question": "PDU dari SNMP yang digunakan untuk melakukan perubahan terhadap subsistem adalah ....",
+    "answerOptions": [
+      {
+        "text": "GET REQUEST",
+        "isCorrect": false,
+        "rationale": "`GetRequest` digunakan oleh manajer untuk membaca atau mengambil nilai suatu variabel dari agen."
+      },
+      {
+        "text": "GETNEXT REQUEST",
+        "isCorrect": false,
+        "rationale": "`GetNextRequest` digunakan untuk membaca nilai variabel berikutnya secara berurutan di dalam pohon MIB."
+      },
+      {
+        "text": "GET RESPONSE",
+        "isCorrect": false,
+        "rationale": "`GetResponse` digunakan oleh agen untuk mengirimkan jawaban atas permintaan manajer."
+      },
+      {
+        "text": "SET",
+        "isCorrect": true,
+        "rationale": "PDU `SetRequest` (`SET`) dikirimkan oleh management station kepada agen SNMP untuk mengubah atau menetapkan nilai konfigurasi parameter pada subsistem perangkat yang dikelola."
+      }
+    ]
+  },
+  {
+    "questionNumber": 134,
+    "question": "Ketika berjalan, SNMP membutuhkan port pada UDP, port yang digunakan untuk manajer adalah ....",
+    "answerOptions": [
+      {
+        "text": "161",
+        "isCorrect": false,
+        "rationale": "Port UDP 161 digunakan oleh agen SNMP untuk menerima permintaan kueri (Get/Set) dari manajer."
+      },
+      {
+        "text": "162",
+        "isCorrect": true,
+        "rationale": "SNMP Manager (Network Management Station) mendengarkan pesan peringatan asinkron (`SNMP Trap` / `Inform`) dari agen pada nomor port UDP 162."
+      },
+      {
+        "text": "163",
+        "isCorrect": false,
+        "rationale": "Port 163 digunakan oleh protokol CMIP/TCP, bukan SNMP."
+      },
+      {
+        "text": "164",
+        "isCorrect": false,
+        "rationale": "Port 164 digunakan oleh protokol CMIP/TCP, bukan SNMP."
+      }
+    ]
+  },
+  {
+    "questionNumber": 135,
+    "question": "Simple Network Management Protocol version 3 dikeluarkan pada tahun ....",
+    "answerOptions": [
+      {
+        "text": "2001",
+        "isCorrect": false,
+        "rationale": "Pada tahun 2001 SNMPv3 masih berstatus Draft Standard sebelum disahkan sebagai Full Standard."
+      },
+      {
+        "text": "2002",
+        "isCorrect": true,
+        "rationale": "SNMP versi 3 (SNMPv3) yang menambahkan fitur keamanan autentikasi dan enkripsi resmi ditetapkan sebagai standar penuh IETF (RFC 3411–3418) pada tahun 2002."
+      },
+      {
+        "text": "2003",
+        "isCorrect": false,
+        "rationale": "Standar penuh SNMPv3 diterbitkan pada akhir tahun 2002, bukan 2003."
+      },
+      {
+        "text": "2004",
+        "isCorrect": false,
+        "rationale": "Tahun 2004 bukan tahun rilis standar SNMPv3."
+      }
+    ]
+  },
+  {
+    "questionNumber": 136,
+    "question": "Perangkat lunak yang berjalan pada perangkat yang mendukung SNMP dan mengimplementasikan MIB adalah ....",
+    "answerOptions": [
+      {
+        "text": "Master Agent",
+        "isCorrect": false,
+        "rationale": "Master Agent bertugas meneruskan pesan antara management station dan subagent."
+      },
+      {
+        "text": "Subagent",
+        "isCorrect": true,
+        "rationale": "Dalam arsitektur agen SNMP modular (AgentX), `Subagent` adalah perangkat lunak yang berjalan pada perangkat terkelola untuk mengimplementasikan objek-objek MIB spesifik serta memantau perangkat keras/lunak terkait."
+      },
+      {
+        "text": "Manajemen Station",
+        "isCorrect": false,
+        "rationale": "Management Station adalah konsol pusat pemantauan yang dijalankan oleh administrator jaringan."
+      },
+      {
+        "text": "MIB",
+        "isCorrect": false,
+        "rationale": "MIB adalah struktur basis data informasinya, bukan perangkat lunak yang menjalankannya."
+      }
+    ]
+  },
+  {
+    "questionNumber": 137,
+    "question": "PDU dari SNMP yang digunakan untuk melakukan pelaporan terhadap subsistem manajemen adalah ....",
+    "answerOptions": [
+      {
+        "text": "TRAP",
+        "isCorrect": true,
+        "rationale": "PDU `TRAP` dikirimkan secara otomatis oleh agen SNMP tanpa diminta terlebih dahulu untuk melaporkan kejadian penting atau gangguan pada subsistem kepada management station."
+      },
+      {
+        "text": "GETNEXT REQUEST",
+        "isCorrect": false,
+        "rationale": "`GetNextRequest` adalah permintaan pembacaan data berurutan dari manajer ke agen."
+      },
+      {
+        "text": "GET RESPONSE",
+        "isCorrect": false,
+        "rationale": "`GetResponse` adalah balasan atas kueri eksplisit dari manajer."
+      },
+      {
+        "text": "SET",
+        "isCorrect": false,
+        "rationale": "`SET` adalah perintah dari manajer untuk mengubah parameter pada agen."
+      }
+    ]
+  },
+  {
+    "questionNumber": 138,
+    "question": "RFC untuk SNMP yang mempunyai kode RFC 1067 dikenal dengan nama ....",
+    "answerOptions": [
+      {
+        "text": "Management information base for network management of TCP/IP-based internets",
+        "isCorrect": false,
+        "rationale": "Judul tersebut adalah nama dokumen untuk RFC 1066 (MIB-I)."
+      },
+      {
+        "text": "A Simple Network Management Protocol",
+        "isCorrect": true,
+        "rationale": "Dokumen spesifikasi awal SNMPv1 yang terbit pada Agustus 1988 dengan nomor RFC 1067 berjudul resmi 'A Simple Network Management Protocol'."
+      },
+      {
+        "text": "Structure and identification of management information for TCP/IP-based internets",
+        "isCorrect": false,
+        "rationale": "Judul tersebut adalah nama dokumen untuk RFC 1065 (SMI)."
+      },
+      {
+        "text": "Management information base for network management of TCP/IP-based internets",
+        "isCorrect": false,
+        "rationale": "Judul tersebut merupakan spesifikasi MIB pada RFC 1066, bukan RFC 1067."
+      }
+    ]
+  },
+  {
+    "questionNumber": 139,
+    "question": "Contoh SNMP yang digunakan untuk berkomunikasi antara manajemen station adalah ....",
+    "answerOptions": [
+      {
+        "text": "console",
+        "isCorrect": true,
+        "rationale": "Sesuai uraian perangkat/antarmuka manajemen pada modul, antarmuka `console` (konsol manajemen) digunakan untuk interaksi dan komunikasi operator pada manajemen station."
+      },
+      {
+        "text": "router",
+        "isCorrect": false,
+        "rationale": "Router adalah contoh perangkat jaringan terkelola (managed device) yang menjalankan agen SNMP."
+      },
+      {
+        "text": "gateway",
+        "isCorrect": false,
+        "rationale": "Gateway merupakan perangkat jaringan terkelola yang dipantau oleh manajemen station."
+      },
+      {
+        "text": "switch",
+        "isCorrect": false,
+        "rationale": "Switch merupakan perangkat infrastruktur jaringan yang menjalankan agen SNMP."
+      }
+    ]
+  },
+  {
+    "questionNumber": 140,
+    "question": "Router Graphing Software umumnya digunakan untuk menampilkan informasi pada suatu alat jaringan seperti ....",
+    "answerOptions": [
+      {
+        "text": "router",
+        "isCorrect": true,
+        "rationale": "Sesuai namanya, Router Graphing Software (seperti MRTG - Multi Router Traffic Grapher) digunakan untuk memantau dan memvisualisasikan grafik lalu lintas data pada perangkat router."
+      },
+      {
+        "text": "hub",
+        "isCorrect": false,
+        "rationale": "Hub adalah perangkat lapisan fisik sederhana yang tidak mendukung protokol pemantauan SNMP."
+      },
+      {
+        "text": "modem",
+        "isCorrect": false,
+        "rationale": "Modem standar bukan fokus utama dari perangkat lunak pembuat grafik trafik router."
+      },
+      {
+        "text": "access point",
+        "isCorrect": false,
+        "rationale": "Meskipun beberapa AP enterprise mendukung SNMP, sasaran utama Router Graphing Software adalah router."
+      }
+    ]
+  },
+  {
+    "questionNumber": 141,
+    "question": "Jaringan komputer yang menghubungkan beberapa perangkat dengan menggunakan distribusi nirkabel adalah ....",
+    "answerOptions": [
+      {
+        "text": "MAC",
+        "isCorrect": false,
+        "rationale": "MAC (Media Access Control) adalah sublapisan pengalamatan fisik pada Data Link Layer."
+      },
+      {
+        "text": "WLAN",
+        "isCorrect": true,
+        "rationale": "WLAN (Wireless Local Area Network) adalah jaringan komputer lokal yang menghubungkan dua atau lebih perangkat menggunakan metode distribusi gelombang nirkabel (radio)."
+      },
+      {
+        "text": "PHY",
+        "isCorrect": false,
+        "rationale": "PHY merujuk pada lapisan fisik (Physical Layer) pada spesifikasi protokol jaringan."
+      },
+      {
+        "text": "WNIC",
+        "isCorrect": false,
+        "rationale": "WNIC (Wireless Network Interface Card) adalah kartu antarmuka perangkat keras jaringan nirkabel pada komputer."
+      }
+    ]
+  },
+  {
+    "questionNumber": 142,
+    "question": "Teknologi yang digunakan dalam Wireless Local Area Network adalah ....",
+    "answerOptions": [
+      {
+        "text": "Spread-sprectrum",
+        "isCorrect": true,
+        "rationale": "WLAN memanfaatkan teknologi transmisi radio `spread-spectrum` (seperti FHSS dan DSSS) serta OFDM untuk menyebarkan sinyal data pada pita frekuensi guna mengurangi interferensi."
+      },
+      {
+        "text": "IEEE 802.11",
+        "isCorrect": false,
+        "rationale": "IEEE 802.11 adalah standar spesifikasi protokolnya, sedangkan teknik transmisi sinyal radio yang digunakan dalam WLAN adalah spread-spectrum."
+      },
+      {
+        "text": "PHY",
+        "isCorrect": false,
+        "rationale": "PHY adalah singkatan dari Physical Layer."
+      },
+      {
+        "text": "WNIC",
+        "isCorrect": false,
+        "rationale": "WNIC adalah komponen kartu adaptor nirkabel pada perangkat klien."
+      }
+    ]
+  },
+  {
+    "questionNumber": 143,
+    "question": "Sebuah standardisasi yang mengatur Media Access Control dan Layer Fisik untuk implementasi WLAN adalah ....",
+    "answerOptions": [
+      {
+        "text": "ISO 9001",
+        "isCorrect": false,
+        "rationale": "ISO 9001 adalah standar internasional untuk sistem manajemen mutu organisasi."
+      },
+      {
+        "text": "ISO 27001",
+        "isCorrect": false,
+        "rationale": "ISO 27001 adalah standar internasional untuk sistem manajemen keamanan informasi (ISMS)."
+      },
+      {
+        "text": "IEEE 802.11",
+        "isCorrect": true,
+        "rationale": "IEEE 802.11 merupakan keluarga standar teknis yang menetapkan spesifikasi lapisan Media Access Control (MAC) dan Physical Layer (PHY) untuk komunikasi jaringan lokal nirkabel (WLAN / Wi-Fi)."
+      },
+      {
+        "text": "Tidak ada jawaban yang benar",
+        "isCorrect": false,
+        "rationale": "Jawaban yang benar tersedia pada pilihan C (IEEE 802.11)."
+      }
+    ]
+  },
+  {
+    "questionNumber": 144,
+    "question": "Teknologi WLAN pada tahun 2009 menggunakan protokol ....",
+    "answerOptions": [
+      {
+        "text": "802.11a",
+        "isCorrect": false,
+        "rationale": "Standar IEEE 802.11a disahkan pada tahun 1999."
+      },
+      {
+        "text": "802.11b",
+        "isCorrect": false,
+        "rationale": "Standar IEEE 802.11b disahkan pada tahun 1999."
+      },
+      {
+        "text": "802.11g",
+        "isCorrect": false,
+        "rationale": "Standar IEEE 802.11g disahkan pada tahun 2003."
+      },
+      {
+        "text": "802.11n",
+        "isCorrect": true,
+        "rationale": "Standar protokol WLAN IEEE 802.11n (Wi-Fi 4) yang memperkenalkan teknologi MIMO secara resmi diratifikasi pada tahun 2009."
+      }
+    ]
+  },
+  {
+    "questionNumber": 145,
+    "question": "Teknologi WLAN dengan protokol 802.11ac memiliki spesifikasi ....",
+    "answerOptions": [
+      {
+        "text": "Data rate 54 Mbps",
+        "isCorrect": false,
+        "rationale": "Kecepatan maksimal 54 Mbps merupakan spesifikasi dari standar lama 802.11a dan 802.11g."
+      },
+      {
+        "text": "Frekuensi 2.4 GHz",
+        "isCorrect": false,
+        "rationale": "Protokol IEEE 802.11ac (Wi-Fi 5) beroperasi eksklusif pada pita frekuensi 5 GHz, bukan 2.4 GHz."
+      },
+      {
+        "text": "Modulasi 256 QAM",
+        "isCorrect": true,
+        "rationale": "Salah satu peningkatan utama pada standar IEEE 802.11ac adalah penggunaan skema modulasi berdensitas tinggi hingga 256-QAM untuk mencapai laju data gigabit."
+      },
+      {
+        "text": "Antena 1x1 SISO",
+        "isCorrect": false,
+        "rationale": "Protokol 802.11ac menggunakan teknologi Multi-User MIMO (MU-MIMO) dengan banyak aliran spasial, bukan terbatas pada 1x1 SISO."
+      }
+    ]
+  },
+  {
+    "questionNumber": 146,
+    "question": "Sekumpulan station yang dapat berkomunikasi satu dengan lainnya pada jaringan nirkabel yang sama adalah ....",
+    "answerOptions": [
+      {
+        "text": "station",
+        "isCorrect": false,
+        "rationale": "Station (STA) adalah satu unit perangkat tunggal yang memiliki antarmuka jaringan nirkabel."
+      },
+      {
+        "text": "basic service set",
+        "isCorrect": true,
+        "rationale": "Basic Service Set (BSS) adalah blok bangunan dasar arsitektur IEEE 802.11 yang terdiri atas sekumpulan station (perangkat nirkabel) yang saling terhubung dan berkomunikasi dalam satu area jangkauan."
+      },
+      {
+        "text": "extended service set",
+        "isCorrect": false,
+        "rationale": "Extended Service Set (ESS) merupakan gabungan dari dua atau lebih BSS yang dihubungkan melalui sistem distribusi (Distribution System)."
+      },
+      {
+        "text": "access point",
+        "isCorrect": false,
+        "rationale": "Access Point (AP) adalah perangkat pemancar pusat yang melayani station di dalam mode infrastruktur."
+      }
+    ]
+  },
+  {
+    "questionNumber": 147,
+    "question": "Sebuah komponen yang melengkapi setiap station adalah ....",
+    "answerOptions": [
+      {
+        "text": "spread-sprectrum",
+        "isCorrect": false,
+        "rationale": "Spread-spectrum adalah metode modulasi sinyal gelombang radio."
+      },
+      {
+        "text": "IEEE 802.11",
+        "isCorrect": false,
+        "rationale": "IEEE 802.11 adalah dokumen standar teknis protokol WLAN."
+      },
+      {
+        "text": "PHY",
+        "isCorrect": false,
+        "rationale": "PHY adalah lapisan fisik dalam arsitektur protokol."
+      },
+      {
+        "text": "WNIC",
+        "isCorrect": true,
+        "rationale": "Setiap perangkat station (STA) dilengkapi dengan komponen perangkat keras WNIC (Wireless Network Interface Card) agar dapat terhubung dan berkomunikasi melalui jaringan nirkabel."
+      }
+    ]
+  },
+  {
+    "questionNumber": 148,
+    "question": "Dalam arsitektur WLAN, terdapat perangkat nirkabel yang digunakan untuk menyambungkan jaringan kabel dengan jaringan nirkabel, yaitu ....",
+    "answerOptions": [
+      {
+        "text": "access point",
+        "isCorrect": true,
+        "rationale": "Wireless Access Point (AP) berfungsi sebagai jembatan penghubung antara jaringan lokal berbasis kabel (Ethernet/LAN) dan perangkat klien nirkabel (WLAN)."
+      },
+      {
+        "text": "wireless NIC",
+        "isCorrect": false,
+        "rationale": "Wireless NIC adalah adaptor nirkabel yang dipasang pada perangkat pengguna akhir (klien)."
+      },
+      {
+        "text": "antena",
+        "isCorrect": false,
+        "rationale": "Antena berfungsi memancarkan dan menangkap gelombang elektromagnetik, bukan menjembatani protokol kabel dan nirkabel."
+      },
+      {
+        "text": "signal splitter",
+        "isCorrect": false,
+        "rationale": "Signal splitter berfungsi membagi sinyal frekuensi radio ke beberapa jalur kabel antena."
+      }
+    ]
+  },
+  {
+    "questionNumber": 149,
+    "question": "Perangkat yang digunakan di sisi penerima yang berupa wireless PCMCIA, Wireless PCI, Wireless USB adalah ....",
+    "answerOptions": [
+      {
+        "text": "Aplifier",
+        "isCorrect": false,
+        "rationale": "Amplifier adalah penguat daya sinyal radio."
+      },
+      {
+        "text": "PoE",
+        "isCorrect": false,
+        "rationale": "PoE (Power over Ethernet) adalah teknologi penyaluran daya listrik melalui kabel jaringan UTP."
+      },
+      {
+        "text": "CAT5",
+        "isCorrect": false,
+        "rationale": "CAT5 adalah jenis kabel pasangan terpilin untuk jaringan kabel."
+      },
+      {
+        "text": "Wireless NIC",
+        "isCorrect": true,
+        "rationale": "Wireless NIC (Wireless Network Interface Card) hadir dalam berbagai bentuk antarmuka pada perangkat penerima/klien, seperti kartu PCMCIA, kartu ekspansi PCI, maupun dongle USB."
+      }
+    ]
+  },
+  {
+    "questionNumber": 150,
+    "question": "Sistem autentifikasi dalam keamanan WLAN menggunakan ....",
+    "answerOptions": [
+      {
+        "text": "RADIUS",
+        "isCorrect": true,
+        "rationale": "RADIUS (Remote Authentication Dial-In User Service) digunakan sebagai server autentikasi, otorisasi, dan akuntansi (AAA) terpusat dalam keamanan jaringan nirkabel (seperti pada WPA2-Enterprise / IEEE 802.1X)."
+      },
+      {
+        "text": "WLAN security",
+        "isCorrect": false,
+        "rationale": "WLAN security adalah istilah umum konsep keamanan nirkabel, bukan nama sistem protokol autentikasinya."
+      },
+      {
+        "text": "Amplifier",
+        "isCorrect": false,
+        "rationale": "Amplifier adalah perangkat keras penguat sinyal pemancar."
+      },
+      {
+        "text": "Lightning Protector",
+        "isCorrect": false,
+        "rationale": "Lightning Protector adalah alat penangkal lonjakan arus petir pada instalasi antena luar ruangan."
+      }
+    ]
+  }
+];
+
+    let totalBenar = 0;
+    let totalSalah = 0;
+    let answeredQuestions = new Set();
+
+    function acakArray(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function initSetup() {
+      const totalSoal = soalList.length;
+      document.getElementById('total-tersedia').textContent = totalSoal;
+
+      const inputMulai = document.getElementById('soal-mulai');
+      const inputAkhir = document.getElementById('soal-akhir');
+
+      if (totalSoal > 0) {
+        inputMulai.max = totalSoal;
+        inputAkhir.max = totalSoal;
+        inputAkhir.value = Math.min(20, totalSoal);
+      } else {
+        inputMulai.disabled = true;
+        inputAkhir.disabled = true;
+      }
+
+      const buttons = document.querySelectorAll('.btn-jumlah[data-jumlah]');
+      buttons.forEach(btn => {
+        const jumlah = parseInt(btn.getAttribute('data-jumlah'), 10);
+        if (jumlah > totalSoal) {
+          btn.disabled = true;
+        }
+      });
+
+      const btnSemua = document.getElementById('btn-semua');
+      if (totalSoal === 0) {
+        btnSemua.disabled = true;
+      } else {
+        btnSemua.textContent = `Semua Soal (${totalSoal})`;
+      }
+    }
+
+    function resetSkor() {
+      totalBenar = 0;
+      totalSalah = 0;
+      answeredQuestions.clear();
+      const panelTerlewat = document.getElementById('status-terlewat');
+      if (panelTerlewat) {
+        panelTerlewat.style.display = 'none';
+        panelTerlewat.innerHTML = '';
+      }
+      updateCounter();
+    }
+
+    function kembaliKeMenu() {
+      resetSkor();
+      document.getElementById('container').style.display = 'none';
+      document.getElementById('counter').style.display = 'none';
+      document.getElementById('setup-container').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function mulaiUjianRentang() {
+      const totalSoal = soalList.length;
+      const mulai = parseInt(document.getElementById('soal-mulai').value, 10);
+      const akhir = parseInt(document.getElementById('soal-akhir').value, 10);
+      const errorEl = document.getElementById('error-rentang');
+
+      if (isNaN(mulai) || isNaN(akhir) || mulai < 1 || akhir > totalSoal || mulai > akhir) {
+        errorEl.textContent = `Masukkan rentang nomor yang valid antara 1 sampai ${totalSoal}.`;
+        errorEl.style.display = 'block';
+        return;
+      }
+
+      errorEl.style.display = 'none';
+      resetSkor();
+
+      const isAcak = document.getElementById('checkbox-acak').checked;
+      
+      // Ambil irisan soal berdasarkan urutan asli (index mulai - 1 sampai akhir)
+      let soalTerpilih = soalList.slice(mulai - 1, akhir);
+
+      // Acak hanya di dalam rentang soal yang dipilih jika checkbox dicentang
+      if (isAcak) {
+        soalTerpilih = acakArray(soalTerpilih);
+      }
+
+      tampilkanHalamanSoal(soalTerpilih, isAcak);
+    }
+
+    function mulaiUjian(jumlah) {
+      resetSkor();
+      const isAcak = document.getElementById('checkbox-acak').checked;
+
+      let daftarSoal = isAcak ? acakArray(soalList) : [...soalList];
+      const soalTerpilih = jumlah === 'all' ? daftarSoal : daftarSoal.slice(0, jumlah);
+
+      tampilkanHalamanSoal(soalTerpilih, isAcak);
+    }
+
+    function tampilkanHalamanSoal(soalTerpilih, isAcak) {
+      document.getElementById('setup-container').style.display = 'none';
+      document.getElementById('container').style.display = 'block';
+      document.getElementById('counter').style.display = 'block';
+
+      renderSoal(soalTerpilih, isAcak);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateCounter() {
+      const totalTampil = document.querySelectorAll('#container .soal').length;
+      const sisa = Math.max(0, totalTampil - answeredQuestions.size);
+
+      document.getElementById('benar').textContent = totalBenar;
+      document.getElementById('salah').textContent = totalSalah;
+      const sisaEl = document.getElementById('sisa-soal');
+      if (sisaEl) {
+        sisaEl.textContent = sisa;
+      }
+    }
+
+    function lompatKeSoal(nomorUrut) {
+      const target = document.querySelector(`#container .soal[data-qnum="${nomorUrut}"]`);
+      if (!target) return;
+
+      const counterHeight = document.getElementById('counter').offsetHeight || 70;
+      const y = target.getBoundingClientRect().top + window.scrollY - 16;
+      window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+
+      document.querySelectorAll('#container .soal.sorot-terlewat').forEach(el => {
+        el.classList.remove('sorot-terlewat');
+      });
+      target.classList.add('sorot-terlewat');
+
+      setTimeout(() => {
+        target.classList.remove('sorot-terlewat');
+      }, 1800);
+    }
+
+    function tampilkanBelumDijawab() {
+      const panel = document.getElementById('status-terlewat');
+      const semuaSoal = Array.from(document.querySelectorAll('#container .soal'));
+      const belum = [];
+
+      semuaSoal.forEach(soalEl => {
+        const qnum = parseInt(soalEl.getAttribute('data-qnum'), 10);
+        if (!answeredQuestions.has(qnum)) {
+          const badge = soalEl.querySelector('.badge-asli');
+          const teksBadge = badge ? badge.textContent.replace(/^No\.\s*Asli:\s*/i, '').trim() : qnum;
+          belum.push({ qnum, nomorAsli: teksBadge });
+        }
+      });
+
+      panel.style.display = 'block';
+
+      if (belum.length === 0) {
+        panel.innerHTML = 'Semua soal pada paket ini sudah dijawab.';
+        return;
+      }
+
+      const chipsHTML = belum
+        .map(item => {
+          const labelTombol = String(item.nomorAsli) !== String(item.qnum)
+            ? `No. ${item.qnum} (Asli ${item.nomorAsli})`
+            : `No. ${item.qnum}`;
+          return `<button type="button" class="chip-nomor" onclick="lompatKeSoal(${item.qnum})">${labelTombol}</button>`;
+        })
+        .join('');
+
+      panel.innerHTML = `Belum dijawab (${belum.length}): ${chipsHTML}`;
+      lompatKeSoal(belum[0].qnum);
+    }
+
+    function checkAnswer(button, questionId, isCorrect) {
+      if (answeredQuestions.has(questionId)) {
+        return;
+      }
+
+      const soalElement = button.closest('.soal');
+      soalElement.classList.remove('sorot-terlewat');
+      const buttons = soalElement.querySelectorAll('.jawaban button');
+
+      buttons.forEach(btn => (btn.disabled = true));
+
+      if (isCorrect) {
+        button.classList.add('benar');
+        totalBenar++;
+      } else {
+        button.classList.add('salah');
+        totalSalah++;
+
+        buttons.forEach(btn => {
+          if (btn.getAttribute('data-iscorrect') === 'true') {
+            btn.classList.add('benar');
+          }
+        });
+      }
+
+      const allRationales = soalElement.querySelectorAll('.penjelasan-opsi');
+      allRationales.forEach(rationaleDiv => {
+        rationaleDiv.style.display = 'block';
+      });
+
+      answeredQuestions.add(questionId);
+      updateCounter();
+
+      const panel = document.getElementById('status-terlewat');
+      if (panel && panel.style.display === 'block') {
+        tampilkanBelumDijawab();
+      }
+    }
+
+    function renderSoal(daftarSoal, isAcak) {
+      const container = document.getElementById('container');
+      container.innerHTML = '';
+
+      daftarSoal.forEach((soal, idx) => {
+        const nomorUrut = idx + 1;
+        const nomorAsli = soal.questionNumber || nomorUrut;
+        const soalDiv = document.createElement('div');
+        soalDiv.className = 'soal';
+        soalDiv.setAttribute('data-qnum', nomorUrut);
+        
+        let soalHTML = `<h3>Soal ${nomorUrut}. <span class="badge-asli">No. Asli: ${nomorAsli}</span></h3>`;
+        soalHTML += `<p>${soal.question}</p>`;
+        soalHTML += `<div class="jawaban">`;
+        
+        const opsiJawaban = isAcak ? acakArray(soal.answerOptions) : soal.answerOptions;
+
+        opsiJawaban.forEach((option, index) => {
+          const label = String.fromCharCode(65 + index); 
+          
+          soalHTML += `
+            <button 
+              onclick="checkAnswer(this, ${nomorUrut}, ${option.isCorrect})"
+              data-iscorrect="${option.isCorrect}"
+              data-label="${label}">
+              ${label}. ${option.text}
+            </button>
+            <div class="penjelasan-opsi">
+              <strong>Penjelasan Opsi ${label}:</strong> ${option.rationale}
+            </div>
+          `;
+        });
+        
+        soalHTML += `</div>`;
+        soalDiv.innerHTML = soalHTML;
+        container.appendChild(soalDiv);
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', initSetup);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,3799 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latihan Soal Ujian</title>
+  <style>
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f4f7f6;
+    margin: 0;
+    padding: 20px 10px;
+  }
+
+  h1, h2 {
+    text-align: center;
+    padding: 10px 0;
+    font-size: 24px;
+    color: #1a237e;
+  }
+
+  .setup-box {
+    background: #ffffff;
+    max-width: 500px;
+    margin: 20px auto;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    border-top: 5px solid #1a237e;
+  }
+
+  .setup-box h2 {
+    margin-top: 0;
+    color: #1a237e;
+    font-size: 18px;
+  }
+
+  .setup-box p {
+    color: #555;
+    font-size: 14px;
+  }
+
+  .opsi-acak {
+    margin: 15px 0;
+    padding: 10px 15px;
+    background: #f3e5f5;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #4a148c;
+    cursor: pointer;
+  }
+
+  .opsi-acak input {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+  }
+
+  .rentang-box {
+    background: #f8f9fa;
+    border: 1px solid #c5cae9;
+    border-radius: 8px;
+    padding: 15px;
+    margin: 15px 0 20px 0;
+  }
+
+  .rentang-title {
+    font-weight: 600;
+    color: #1a237e;
+    margin-bottom: 12px;
+    font-size: 15px;
+  }
+
+  .rentang-inputs {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .rentang-inputs label {
+    font-size: 14px;
+    color: #333;
+    font-weight: 500;
+  }
+
+  .rentang-inputs input[type="number"] {
+    width: 75px;
+    padding: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    text-align: center;
+    border: 1px solid #9fa8da;
+    border-radius: 6px;
+    color: #1a237e;
+  }
+
+  .rentang-inputs input[type="number"]:focus {
+    outline: none;
+    border-color: #3f51b5;
+    box-shadow: 0 0 0 2px rgba(63, 81, 181, 0.2);
+  }
+
+  .btn-rentang {
+    width: 100%;
+    padding: 11px;
+    font-size: 15px;
+    font-weight: bold;
+    border-radius: 8px;
+    border: none;
+    background: #1a237e;
+    color: #ffffff;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .btn-rentang:hover {
+    background: #303f9f;
+  }
+
+  .error-msg {
+    color: #d32f2f;
+    font-size: 13px;
+    margin-top: 8px;
+    margin-bottom: 0;
+    font-weight: 500;
+    display: none;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: #777;
+    font-size: 13px;
+    margin: 18px 0;
+  }
+
+  .divider::before,
+  .divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid #ddd;
+  }
+
+  .divider:not(:empty)::before {
+    margin-right: 10px;
+  }
+
+  .divider:not(:empty)::after {
+    margin-left: 10px;
+  }
+
+  .pilihan-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 10px;
+  }
+
+  .btn-jumlah {
+    padding: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 8px;
+    border: 1px solid #3f51b5;
+    background: #e8eaf6;
+    color: #1a237e;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-jumlah:hover:not(:disabled) {
+    background: #3f51b5;
+    color: #ffffff;
+  }
+
+  .btn-jumlah:disabled {
+    background: #e0e0e0;
+    border-color: #bdbdbd;
+    color: #9e9e9e;
+    cursor: not-allowed;
+  }
+
+  .soal {
+    background: #ffffff;
+    max-width: 800px;
+    margin: 0 auto 25px auto;
+    border-radius: 10px;
+    padding: 18px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-left: 5px solid #42a5f5;
+  }
+
+  h3 {
+    color: #3f51b5;
+    margin-top: 0;
+    margin-bottom: 10px;
+  }
+
+  .badge-asli {
+    font-size: 12px;
+    font-weight: normal;
+    background: #e8eaf6;
+    color: #3f51b5;
+    padding: 2px 8px;
+    border-radius: 12px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+
+  p {
+    line-height: 1.6;
+    margin-bottom: 15px;
+  }
+
+  .jawaban button {
+    color: #2a2a2a;
+    display: block;
+    width: 100%;
+    padding: 12px 15px;
+    margin: 8px 0;
+    font-size: 16px;
+    border-radius: 8px;
+    border: 1px solid #c5cae9;
+    background: #e8eaf6;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .jawaban button:hover:not(:disabled) {
+    background: #c5cae9;
+  }
+
+  .jawaban button.benar {
+    background-color: #dcf9dc;
+    border-color: #388e3c;
+    font-weight: bold;
+  }
+
+  .jawaban button.salah {
+    background-color: #ffcdd2;
+    border-color: #d32f2f;
+    opacity: 0.7;
+  }
+
+  .penjelasan-opsi {
+    background: #f3e5f5;
+    color: #4a148c;
+    padding: 10px;
+    margin-top: -5px;
+    margin-bottom: 15px;
+    border-radius: 0 0 8px 8px;
+    border-top: none;
+    border-left: 5px solid #7b1fa2;
+    font-size: 14px;
+    display: none;
+  }
+
+  .counter {
+    position: sticky;
+    bottom: 0;
+    background: #1a237e;
+    color: white;
+    padding: 12px 15px;
+    border-radius: 10px 10px 0 0;
+    font-size: 16px;
+    text-align: center;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.15);
+    display: none;
+  }
+
+  .counter-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  .btn-kembali {
+    background: #ffffff;
+    color: #1a237e;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .btn-kembali:hover {
+    background: #e8eaf6;
+  }
+
+  @media screen and (max-width: 600px) {
+    h1, h2 {
+      font-size: 20px;
+    }
+    .jawaban button {
+      font-size: 14px;
+      padding: 10px;
+    }
+  }
+
+  .btn-terlewat {
+    background: #ffecb3;
+    color: #4e342e;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .btn-terlewat:hover {
+    background: #ffe082;
+  }
+
+  .status-terlewat {
+    width: 100%;
+    margin-top: 8px;
+    font-size: 13px;
+    color: #fff8e1;
+    display: none;
+  }
+
+  .chip-nomor {
+    display: inline-block;
+    background: #ffffff;
+    color: #1a237e;
+    font-weight: bold;
+    font-size: 12px;
+    padding: 2px 8px;
+    margin: 3px 3px 0 0;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.15s;
+  }
+
+  .chip-nomor:hover {
+    background: #c5cae9;
+    transform: translateY(-1px);
+  }
+
+  .soal.sorot-terlewat {
+    outline: 3px solid #ffa000;
+    box-shadow: 0 0 0 5px rgba(255, 160, 0, 0.22);
+    transition: box-shadow 0.25s ease;
+  }
+
+
+  </style>
+</head>
+<body>
+
+  <h1>Latihan Soal UO UT</h1>
+  <h2>Dasar Infrastruktur TI</h2>
+
+  <div id="setup-container" class="setup-box">
+    <h2>Pengaturan Latihan Soal</h2>
+    <p>Total soal tersedia: <strong id="total-tersedia">0</strong> soal</p>
+    
+    <label class="opsi-acak">
+      <input type="checkbox" id="checkbox-acak" checked />
+      Acak Urutan Soal & Opsi Jawaban
+    </label>
+
+    <!-- Fitur Pilihan Rentang Nomor Soal -->
+    <div class="rentang-box">
+      <div class="rentang-title">Pilih Rentang Nomor Soal</div>
+      <div class="rentang-inputs">
+        <label for="soal-mulai">Dari no:</label>
+        <input type="number" id="soal-mulai" min="1" value="1" />
+        <label for="soal-akhir">Sampai no:</label>
+        <input type="number" id="soal-akhir" min="1" value="20" />
+      </div>
+      <button class="btn-rentang" onclick="mulaiUjianRentang()">Mulai Sesuai Rentang</button>
+      <p id="error-rentang" class="error-msg"></p>
+    </div>
+
+    <div class="divider">atau pilih paket cepat</div>
+
+    <div class="pilihan-grid" id="pilihan-jumlah">
+      <button class="btn-jumlah" data-jumlah="25" onclick="mulaiUjian(25)">25 Soal</button>
+      <button class="btn-jumlah" data-jumlah="35" onclick="mulaiUjian(35)">35 Soal</button>
+      <button class="btn-jumlah" data-jumlah="45" onclick="mulaiUjian(45)">45 Soal</button>
+      <button class="btn-jumlah" data-jumlah="50" onclick="mulaiUjian(50)">50 Soal</button>
+      <button class="btn-jumlah" id="btn-semua" style="grid-column: span 2;" onclick="mulaiUjian('all')">Semua Soal</button>
+    </div>
+  </div>
+
+  <div id="container" style="display: none;"></div>
+  <div id="counter" class="counter">
+    <div class="counter-content">
+      <span>✅ Benar: <strong id="benar">0</strong></span>
+      <span>❌ Salah: <strong id="salah">0</strong></span>
+      <span>⏳ Sisa: <strong id="sisa-soal">0</strong></span>
+      <button type="button" class="btn-terlewat" onclick="tampilkanBelumDijawab()">Cek Belum Dijawab</button>
+      <button type="button" class="btn-kembali" onclick="kembaliKeMenu()">Ganti Paket Soal</button>
+    </div>
+    <div id="status-terlewat" class="status-terlewat"></div>
+  </div>
+
+<script>
+const soalList = [
+{
+    "questionNumber": 1,
+    "question": "Komputasi yang sangat terpusat di bawah kendali programer dan operator sistem terjadi pada era ....",
+    "answerOptions": [
+      {
+        "text": "client server",
+        "isCorrect": false,
+        "rationale": "Era client/server membagi pemrosesan antara komputer klien dan server jaringan, sehingga tidak terpusat sepenuhnya pada satu sistem."
+      },
+      {
+        "text": "mainframe",
+        "isCorrect": true,
+        "rationale": "Pada era mainframe (1959–sekarang), seluruh komputasi terpusat pada satu komputer besar yang dikendalikan penuh oleh programer dan operator sistem profesional."
+      },
+      {
+        "text": "Personal Computer",
+        "isCorrect": false,
+        "rationale": "Era Personal Computer (PC) justru mendesentralisasikan komputasi langsung ke meja masing-masing pengguna individu."
+      },
+      {
+        "text": "Internet",
+        "isCorrect": false,
+        "rationale": "Era komputasi Internet menghubungkan jaringan terdistribusi secara global menggunakan standar TCP/IP."
+      }
+    ]
+  },
+  {
+    "questionNumber": 2,
+    "question": "Salah satu contoh platform pengelolaan data adalah ....",
+    "answerOptions": [
+      {
+        "text": "router",
+        "isCorrect": false,
+        "rationale": "Router adalah perangkat keras jaringan untuk mengarahkan paket data antarjaringan."
+      },
+      {
+        "text": "DB2",
+        "isCorrect": true,
+        "rationale": "IBM DB2 adalah sistem manajemen basis data relasional (RDBMS) yang termasuk dalam komponen platform pengelolaan data (data management)."
+      },
+      {
+        "text": "procurve",
+        "isCorrect": false,
+        "rationale": "HP ProCurve adalah lini produk perangkat keras jaringan (seperti switch) untuk infrastruktur telekomunikasi."
+      },
+      {
+        "text": "cisco",
+        "isCorrect": false,
+        "rationale": "Cisco dikenal sebagai penyedia perangkat keras dan solusi jaringan telekomunikasi, bukan platform DBMS."
+      }
+    ]
+  },
+  {
+    "questionNumber": 3,
+    "question": "Layanan-layanan infrastruktur TI yang merencanakan dan mengembangkan infrastruktur adalah layanan ....",
+    "answerOptions": [
+      {
+        "text": "platform komputasi",
+        "isCorrect": false,
+        "rationale": "Platform komputasi menyediakan daya pemrosesan dan komputasi bagi karyawan, pelanggan, dan pemasok."
+      },
+      {
+        "text": "peranti lunak aplikasi",
+        "isCorrect": false,
+        "rationale": "Layanan peranti lunak aplikasi menyediakan kapabilitas aplikasi enterprise seperti ERP dan CRM."
+      },
+      {
+        "text": "manajemen teknologi informasi",
+        "isCorrect": true,
+        "rationale": "Layanan manajemen TI bertugas merencanakan dan mengembangkan infrastruktur, berkoordinasi dengan unit bisnis, mengelola akuntansi pengeluaran TI, serta menyediakan layanan manajemen proyek."
+      },
+      {
+        "text": "platform internet",
+        "isCorrect": false,
+        "rationale": "Platform internet berkaitan dengan perangkat keras, perangkat lunak, dan layanan manajemen untuk mendukung situs web serta ekstranet perusahaan."
+      }
+    ]
+  },
+  {
+    "questionNumber": 4,
+    "question": "Layanan Gmail yang disediakan oleh Google merupakan bentuk cloud computing jenis ....",
+    "answerOptions": [
+      {
+        "text": "IaaS",
+        "isCorrect": false,
+        "rationale": "Infrastructure as a Service (IaaS) menyediakan sumber daya komputasi dasar seperti server virtual, penyimpanan, dan jaringan."
+      },
+      {
+        "text": "PaaS",
+        "isCorrect": false,
+        "rationale": "Platform as a Service (PaaS) menyediakan lingkungan pengembangan dan deployment aplikasi bagi pengembang."
+      },
+      {
+        "text": "SaaS",
+        "isCorrect": true,
+        "rationale": "Software as a Service (SaaS) menyediakan aplikasi siap pakai yang dihosting di cloud dan diakses langsung oleh pengguna akhir melalui browser, seperti Gmail."
+      },
+      {
+        "text": "hosting",
+        "isCorrect": false,
+        "rationale": "Hosting adalah layanan penyewaan ruang server untuk menempatkan situs web atau aplikasi, bukan kategori model layanan cloud untuk Gmail."
+      }
+    ]
+  },
+  {
+    "questionNumber": 5,
+    "question": "Karakteristik dari infrastruktur yang adaptif adalah sebagai berikut, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "efektivitas",
+        "isCorrect": false,
+        "rationale": "Efektivitas merupakan karakteristik infrastruktur TI yang mampu memenuhi kebutuhan dan tujuan bisnis secara tepat."
+      },
+      {
+        "text": "efisiensi",
+        "isCorrect": false,
+        "rationale": "Efisiensi merupakan karakteristik infrastruktur TI yang mengoptimalkan biaya dan pemanfaatan sumber daya."
+      },
+      {
+        "text": "kompleksitas",
+        "isCorrect": true,
+        "rationale": "Infrastruktur yang adaptif justru dirancang untuk mengurangi kompleksitas (sederhana dan terintegrasi), bukan meningkatkan kompleksitas."
+      },
+      {
+        "text": "agility",
+        "isCorrect": false,
+        "rationale": "Agility (kelincahan) adalah karakteristik utama infrastruktur adaptif agar cepat merespons perubahan kebutuhan bisnis."
+      }
+    ]
+  },
+  {
+    "questionNumber": 6,
+    "question": "Infrastruktur teknologi informasi meliputi hal-hal berikut, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "manusia",
+        "isCorrect": false,
+        "rationale": "Manusia (staf TI dan keahlian manajemen) termasuk bagian dari sumber daya infrastruktur TI yang mengoperasikan layanan."
+      },
+      {
+        "text": "perangkat keras",
+        "isCorrect": false,
+        "rationale": "Perangkat keras komputer merupakan komponen fisik utama dalam infrastruktur TI."
+      },
+      {
+        "text": "perangkat lunak",
+        "isCorrect": false,
+        "rationale": "Perangkat lunak sistem dan aplikasi merupakan komponen inti infrastruktur TI."
+      },
+      {
+        "text": "layanan teknologi informasi",
+        "isCorrect": true,
+        "rationale": "Sesuai definisi komponen infrastruktur TI pada modul ini, infrastruktur TI terdiri atas perangkat keras, perangkat lunak, dan manusia (sebagai pembentuk ekosistem yang menghasilkan layanan TI)."
+      }
+    ]
+  },
+  {
+    "questionNumber": 7,
+    "question": "Jika suatu perusahaan menetapkan kebijakan, misalnya kebijakan terhadap penggunaan sistem operasi yang bersifat open source. Hal tersebut termasuk dalam layanan ....",
+    "answerOptions": [
+      {
+        "text": "manajemen teknologi informasi",
+        "isCorrect": false,
+        "rationale": "Manajemen TI berfokus pada perencanaan, pengembangan, dan manajemen proyek infrastruktur."
+      },
+      {
+        "text": "piranti lunak aplikasi",
+        "isCorrect": false,
+        "rationale": "Layanan piranti lunak aplikasi berfokus pada penyediaan perangkat lunak bisnis seperti ERP dan CRM."
+      },
+      {
+        "text": "standar teknologi informasi",
+        "isCorrect": true,
+        "rationale": "Layanan standar TI (IT standards services) menetapkan kebijakan yang menentukan teknologi informasi apa yang akan digunakan, kapan, dan bagaimana penggunaannya di perusahaan."
+      },
+      {
+        "text": "tidak ada jawaban yang benar",
+        "isCorrect": false,
+        "rationale": "Opsi C (standar teknologi informasi) adalah jawaban yang tepat."
+      }
+    ]
+  },
+  {
+    "questionNumber": 8,
+    "question": "Penggunaan Vmware pada suatu data center menggunakan teknologi ....",
+    "answerOptions": [
+      {
+        "text": "cloud computing",
+        "isCorrect": false,
+        "rationale": "Cloud computing adalah model penyediaan layanan komputasi melalui jaringan, sedangkan VMware adalah perangkat lunak yang menjalankan teknologi dasarnya."
+      },
+      {
+        "text": "virtualisasi",
+        "isCorrect": true,
+        "rationale": "VMware merupakan penyedia perangkat lunak virtualisasi yang memungkinkan satu sumber daya komputasi fisik disajikan seolah-olah menjadi beberapa mesin virtual."
+      },
+      {
+        "text": "green computing",
+        "isCorrect": false,
+        "rationale": "Green computing adalah praktik desain dan penggunaan teknologi komputasi yang ramah lingkungan dan hemat energi."
+      },
+      {
+        "text": "platform digital seluler",
+        "isCorrect": false,
+        "rationale": "Platform digital seluler merujuk pada perangkat mobile seperti smartphone dan tablet."
+      }
+    ]
+  },
+  {
+    "questionNumber": 9,
+    "question": "Pengembangan teknologi informasi yang adaptif dapat dilakukan dengan cara berikut, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "merencanakan infrastruktur secara parsial",
+        "isCorrect": true,
+        "rationale": "Merencanakan infrastruktur secara parsial (terpisah-pisah) justru menyebabkan fragmentasi sistem; pengembangan yang adaptif harus direncanakan secara menyeluruh dan terintegrasi."
+      },
+      {
+        "text": "mempertimbangkan kebutuhan infrastruktur di masa depan dengan mengakomodasi perubahan dan pertumbuhan",
+        "isCorrect": false,
+        "rationale": "Mempertimbangkan skalabilitas dan pertumbuhan masa depan adalah langkah penting dalam membangun infrastruktur yang adaptif."
+      },
+      {
+        "text": "memilih teknologi yang tepat",
+        "isCorrect": false,
+        "rationale": "Pemilihan teknologi yang tepat dan sesuai standar mendukung fleksibilitas infrastruktur TI."
+      },
+      {
+        "text": "menerapkan prosedur standar dalam perencanaan dan pengelolaan infrastruktur",
+        "isCorrect": false,
+        "rationale": "Penerapan prosedur standar memastikan konsistensi dan kemudahan pengelolaan infrastruktur."
+      }
+    ]
+  },
+  {
+    "questionNumber": 10,
+    "question": "Hukum yang menyatakan bahwa nilai atau kekuatan dari jaringan bertumbuh secara eksponensial sebagai fungsi dari jumlah anggota jaringan tersebut merupakan hukum ....",
+    "answerOptions": [
+      {
+        "text": "Moore",
+        "isCorrect": false,
+        "rationale": "Hukum Moore menyatakan bahwa jumlah transistor pada mikroprosesor berlipat ganda setiap sekitar 18–24 bulan."
+      },
+      {
+        "text": "Metcalfe",
+        "isCorrect": true,
+        "rationale": "Hukum Metcalfe (Metcalfe's Law) menyatakan bahwa nilai atau kekuatan suatu jaringan bertumbuh secara eksponensial (sebanding dengan kuadrat) dari jumlah anggota penggunanya."
+      },
+      {
+        "text": "penyimpanan digital massal",
+        "isCorrect": false,
+        "rationale": "Hukum penyimpanan digital massal berkaitan dengan peningkatan kapasitas penyimpanan magnetik dan penurunan biayanya per megabyte."
+      },
+      {
+        "text": "penurunan biaya komunikasi dan internet",
+        "isCorrect": false,
+        "rationale": "Ini adalah pendorong teknologi yang menjelaskan jatuhnya biaya transmisi data melalui internet."
+      }
+    ]
+  },
+  {
+    "questionNumber": 11,
+    "question": "Teknologi komputer digunakan pada tahun 1980-an yang merupakan masa ....",
+    "answerOptions": [
+      {
+        "text": "kolonial",
+        "isCorrect": false,
+        "rationale": "Masa kolonial tidak berkaitan dengan periodisasi sejarah perkembangan teknologi informasi."
+      },
+      {
+        "text": "global",
+        "isCorrect": false,
+        "rationale": "Era globalisasi jaringan luas berkembang pesat pada dekade 1990-an seiring komersialisasi internet."
+      },
+      {
+        "text": "produksi",
+        "isCorrect": false,
+        "rationale": "Menurut periodisasi teknologi informasi dalam modul, tahun 1980-an bukan disebut sebagai masa produksi."
+      },
+      {
+        "text": "jawaban A, B, dan C salah",
+        "isCorrect": true,
+        "rationale": "Tahun 1980-an merupakan era mikrokomputer / Personal Computer (PC) atau masa komputerisasi desktop, sehingga opsi A, B, dan C semuanya salah."
+      }
+    ]
+  },
+  {
+    "questionNumber": 12,
+    "question": "Berikut adalah dampak positif dari penggunaan teknologi informasi, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "mempercepat informasi",
+        "isCorrect": false,
+        "rationale": "Mempercepat arus penyebaran dan akses informasi merupakan dampak positif utama teknologi informasi."
+      },
+      {
+        "text": "kualitas hidup meningkat",
+        "isCorrect": false,
+        "rationale": "Kemudahan akses layanan kesehatan, pendidikan, dan ekonomi meningkatkan kualitas hidup masyarakat."
+      },
+      {
+        "text": "memudahkan komunikasi",
+        "isCorrect": false,
+        "rationale": "Kemudahan berkomunikasi jarak jauh secara real-time adalah manfaat positif dari TIK."
+      },
+      {
+        "text": "timbulnya cyber crime",
+        "isCorrect": true,
+        "rationale": "Timbulnya kejahatan siber (cyber crime) merupakan dampak negatif dari penyalahgunaan teknologi informasi, bukan dampak positif."
+      }
+    ]
+  },
+  {
+    "questionNumber": 13,
+    "question": "Contoh efek negatif dari penggunaan teknologi informasi dan komunikasi adalah ....",
+    "answerOptions": [
+      {
+        "text": "penjualan",
+        "isCorrect": false,
+        "rationale": "Peningkatan jangkauan penjualan melalui e-commerce adalah dampak positif ekonomi."
+      },
+      {
+        "text": "penipuan",
+        "isCorrect": true,
+        "rationale": "Penipuan daring (online fraud) merupakan salah satu contoh nyata dampak negatif dari penyalahgunaan teknologi informasi dan komunikasi."
+      },
+      {
+        "text": "pendidikan",
+        "isCorrect": false,
+        "rationale": "Kemudahan pembelajaran jarak jauh (e-learning) di bidang pendidikan adalah dampak positif."
+      },
+      {
+        "text": "persahabatan",
+        "isCorrect": false,
+        "rationale": "Memperluas jaringan pertemanan dan persahabatan melalui media sosial adalah dampak positif sosial."
+      }
+    ]
+  },
+  {
+    "questionNumber": 14,
+    "question": "Membuat website palsu untuk memancing orang untuk memasukkan data-data pribadinya disebut ....",
+    "answerOptions": [
+      {
+        "text": "illegal content",
+        "isCorrect": false,
+        "rationale": "Illegal content adalah kejahatan memasukkan data atau informasi yang melanggar hukum dan kesusilaan ke internet."
+      },
+      {
+        "text": "data forgery",
+        "isCorrect": false,
+        "rationale": "Data forgery adalah kejahatan memalsukan data pada dokumen-dokumen penting yang tersimpan secara digital."
+      },
+      {
+        "text": "pishing",
+        "isCorrect": true,
+        "rationale": "Phishing (tertulis 'pishing' di soal) adalah teknik penipuan dengan membuat situs web atau pesan palsu yang menyerupai entitas resmi untuk memancing korban menyerahkan data sensitif seperti kata sandi atau informasi finansial."
+      },
+      {
+        "text": "carding",
+        "isCorrect": false,
+        "rationale": "Carding adalah kejahatan penyalahgunaan nomor kartu kredit milik orang lain untuk bertransaksi secara ilegal."
+      }
+    ]
+  },
+  {
+    "questionNumber": 15,
+    "question": "Keuntungan teknologi informasi dalam pemerintahan antara lain ....",
+    "answerOptions": [
+      {
+        "text": "membuka lahan pekerjaan baru",
+        "isCorrect": false,
+        "rationale": "Pembukaan lahan pekerjaan baru secara umum merupakan dampak ekonomi TIK di sektor industri."
+      },
+      {
+        "text": "membuka peluang bisnis baru",
+        "isCorrect": false,
+        "rationale": "Peluang bisnis baru merupakan manfaat TIK dalam sektor dunia usaha/perdagangan."
+      },
+      {
+        "text": "meningkatkan kualitas dan kuantitas layanan publik",
+        "isCorrect": true,
+        "rationale": "Penerapan e-government bertujuan utama meningkatkan transparansi, efisiensi, serta kualitas dan kuantitas layanan publik kepada masyarakat."
+      },
+      {
+        "text": "memperbaiki kualitas pendidikan",
+        "isCorrect": false,
+        "rationale": "Perbaikan kualitas pembelajaran adalah manfaat spesifik TIK di sektor pendidikan."
+      }
+    ]
+  },
+  {
+    "questionNumber": 16,
+    "question": "Manfaat yang diperoleh dari teknologi informasi dan komunikasi saat ini adalah sebagai berikut, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "informasi lebih mudah",
+        "isCorrect": false,
+        "rationale": "Kemudahan mengakses dan menyebarkan informasi adalah manfaat utama TIK."
+      },
+      {
+        "text": "kualitas hidup meningkat",
+        "isCorrect": false,
+        "rationale": "Peningkatan kualitas hidup merupakan manfaat positif dari pemanfaatan TIK."
+      },
+      {
+        "text": "komunikasi efektif",
+        "isCorrect": false,
+        "rationale": "Komunikasi yang cepat dan efektif tanpa batasan jarak adalah manfaat utama TIK."
+      },
+      {
+        "text": "harga mahal",
+        "isCorrect": true,
+        "rationale": "Harga mahal bukanlah manfaat yang diharapkan; perkembangan TIK justru bertujuan menekan biaya komunikasi dan transaksi."
+      }
+    ]
+  },
+  {
+    "questionNumber": 17,
+    "question": "Perdagangan yang dilakukan dengan memanfaatkan jaringan internet disebut ....",
+    "answerOptions": [
+      {
+        "text": "Internet banking",
+        "isCorrect": false,
+        "rationale": "Internet banking adalah layanan transaksi perbankan melalui jaringan internet."
+      },
+      {
+        "text": "SMS banking",
+        "isCorrect": false,
+        "rationale": "SMS banking adalah layanan transaksi perbankan menggunakan pesan singkat seluler."
+      },
+      {
+        "text": "E-commerce",
+        "isCorrect": true,
+        "rationale": "E-commerce (electronic commerce) adalah kegiatan jual beli atau perdagangan barang dan jasa yang dilakukan secara elektronik melalui jaringan internet."
+      },
+      {
+        "text": "Government to citizen",
+        "isCorrect": false,
+        "rationale": "Government to Citizen (G2C) adalah model layanan pemerintahan elektronik yang ditujukan kepada warga negara."
+      }
+    ]
+  },
+  {
+    "questionNumber": 18,
+    "question": "Berikut ini keuntungan perdagangan secara elektronik bagi perusahaan, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "dapat menjual harga barang dengan lebih murah",
+        "isCorrect": false,
+        "rationale": "Efisiensi biaya operasional toko fisik memungkinkan perusahaan menawarkan harga lebih kompetitif."
+      },
+      {
+        "text": "dapat menjangkau pasar yang lebih luas",
+        "isCorrect": false,
+        "rationale": "Internet memungkinkan perusahaan menjangkau konsumen di luar batas geografis lokal."
+      },
+      {
+        "text": "perusahaan tidak perlu membuka toko yang lebih besar",
+        "isCorrect": false,
+        "rationale": "Katalog digital menggantikan kebutuhan ruang pajang fisik yang besar sehingga menghemat biaya sewa/bangunan."
+      },
+      {
+        "text": "perusahaan harus mengirimkan barang yang dibeli ke tempat yang jauh",
+        "isCorrect": true,
+        "rationale": "Keharusan mengirim barang fisik ke lokasi yang jauh merupakan tantangan logistik/biaya pengiriman tambahan, bukan keuntungan."
+      }
+    ]
+  },
+  {
+    "questionNumber": 19,
+    "question": "Dengan adanya perdagangan secara online, konsumen akan memperoleh keuntungan berikut, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "tidak harus datang ke toko untuk memperoleh barang",
+        "isCorrect": false,
+        "rationale": "Konsumen dapat berbelanja dari mana saja tanpa harus berkunjung ke toko fisik."
+      },
+      {
+        "text": "menghemat waktu",
+        "isCorrect": false,
+        "rationale": "Proses pencarian dan transaksi yang cepat sangat menghemat waktu konsumen."
+      },
+      {
+        "text": "dapat membandingkan harga",
+        "isCorrect": false,
+        "rationale": "Konsumen dapat dengan mudah membandingkan harga dan spesifikasi antar penjual secara daring."
+      },
+      {
+        "text": "harga lebih murah",
+        "isCorrect": true,
+        "rationale": "Sesuai rincian poin keuntungan bagi konsumen di dalam modul, opsi 'harga lebih murah' dikelompokkan sebagai keuntungan dari sisi perusahaan ('dapat menjual harga barang dengan lebih murah'), sedangkan keuntungan konsumen berfokus pada kemudahan akses, hemat waktu, dan perbandingan harga."
+      }
+    ]
+  },
+  {
+    "questionNumber": 20,
+    "question": "Bentuk-bentuk hubungan pemerintahan dalam pemanfaatan teknologi informasi antara lain ....",
+    "answerOptions": [
+      {
+        "text": "government to citizen",
+        "isCorrect": false,
+        "rationale": "Government to Citizen (G2C) adalah hubungan layanan pemerintah dengan masyarakat."
+      },
+      {
+        "text": "government to business",
+        "isCorrect": false,
+        "rationale": "Government to Business (G2B) adalah hubungan pemerintah dengan pelaku usaha."
+      },
+      {
+        "text": "government to government",
+        "isCorrect": false,
+        "rationale": "Government to Government (G2G) adalah hubungan pertukaran data antarinstansi pemerintah."
+      },
+      {
+        "text": "jawaban A, B, dan C semuanya benar",
+        "isCorrect": true,
+        "rationale": "Ketiga model tersebut (G2C, G2B, dan G2G) merupakan bentuk-bentuk utama hubungan dalam penerapan e-government."
+      }
+    ]
+  },
+  {
+    "questionNumber": 21,
+    "question": "Komponen perangkat komputer yang digunakan untuk proses perhitungan adalah ....",
+    "answerOptions": [
+      {
+        "text": "memory",
+        "isCorrect": false,
+        "rationale": "Memory (RAM) berfungsi menyimpan data dan instruksi sementara yang sedang diproses."
+      },
+      {
+        "text": "processor",
+        "isCorrect": true,
+        "rationale": "Processor (CPU) berfungsi mengeksekusi instruksi dan melakukan operasi perhitungan aritmatika serta logika (melalui unit ALU)."
+      },
+      {
+        "text": "mouse",
+        "isCorrect": false,
+        "rationale": "Mouse adalah perangkat input untuk menggerakkan kursor."
+      },
+      {
+        "text": "keyboard",
+        "isCorrect": false,
+        "rationale": "Keyboard adalah perangkat input untuk memasukkan karakter teks dan perintah."
+      }
+    ]
+  },
+  {
+    "questionNumber": 22,
+    "question": "Salah satu salah nama microprocessor yang digunakan pada komputer jenis embedded computer adalah ....",
+    "answerOptions": [
+      {
+        "text": "Intel",
+        "isCorrect": false,
+        "rationale": "Intel umumnya memproduksi prosesor untuk komputer desktop, laptop, dan server (meski ada varian tertanam, pada modul ini merujuk pada platform mikrokontroler)."
+      },
+      {
+        "text": "AMD",
+        "isCorrect": false,
+        "rationale": "AMD dikenal sebagai produsen prosesor untuk PC, laptop, dan server."
+      },
+      {
+        "text": "Arduino",
+        "isCorrect": true,
+        "rationale": "Arduino adalah platform mikrokontroler/mikroprosesor populer yang digunakan secara luas pada sistem komputer tertanam (embedded computer)."
+      },
+      {
+        "text": "LoRa",
+        "isCorrect": false,
+        "rationale": "LoRa (Long Range) adalah protokol/teknologi komunikasi nirkabel jarak jauh untuk IoT, bukan mikroprosesor."
+      }
+    ]
+  },
+  {
+    "questionNumber": 23,
+    "question": "Keuntungan menggunakan komputer jenis mobile adalah ....",
+    "answerOptions": [
+      {
+        "text": "memiliki kecepatan proses yang tinggi",
+        "isCorrect": false,
+        "rationale": "Komputer desktop atau server umumnya memiliki kecepatan pemrosesan lebih tinggi dibanding perangkat mobile."
+      },
+      {
+        "text": "memiliki memory yang besar",
+        "isCorrect": false,
+        "rationale": "Kapasitas memori perangkat mobile terbatas dibandingkan komputer desktop atau workstation."
+      },
+      {
+        "text": "memiliki fleksibilitas yang tinggi",
+        "isCorrect": true,
+        "rationale": "Keunggulan utama komputer mobile (seperti laptop, tablet, dan smartphone) adalah portabilitas dan fleksibilitas tinggi sehingga mudah dibawa ke mana saja."
+      },
+      {
+        "text": "dapat menampung data yang banyak",
+        "isCorrect": false,
+        "rationale": "Kapasitas penyimpanan lokal pada perangkat mobile cenderung lebih terbatas dibandingkan server atau PC desktop."
+      }
+    ]
+  },
+  {
+    "questionNumber": 24,
+    "question": "Jenis komputer yang difungsikan sebagai tempat penyimpanan data dengan ukuran yang besar dan melayani setiap permintaan dari komputer client adalah ....",
+    "answerOptions": [
+      {
+        "text": "embedded computer",
+        "isCorrect": false,
+        "rationale": "Embedded computer adalah komputer tertanam dengan fungsi khusus di dalam perangkat elektronik atau mesin."
+      },
+      {
+        "text": "komputer desktop",
+        "isCorrect": false,
+        "rationale": "Komputer desktop dirancang untuk penggunaan personal di meja kerja, bukan untuk melayani banyak klien jaringan."
+      },
+      {
+        "text": "komputer server",
+        "isCorrect": true,
+        "rationale": "Komputer server dirancang dengan kapasitas penyimpanan dan pemrosesan besar untuk mengelola sumber daya jaringan serta melayani permintaan data dari komputer client."
+      },
+      {
+        "text": "komputer portable",
+        "isCorrect": false,
+        "rationale": "Komputer portable (laptop) dirancang untuk mobilitas pengguna individu."
+      }
+    ]
+  },
+  {
+    "questionNumber": 25,
+    "question": "Perangkat berikut termasuk dalam kategori peripheral input, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "scanner",
+        "isCorrect": false,
+        "rationale": "Scanner adalah perangkat input yang memindai dokumen fisik menjadi data digital."
+      },
+      {
+        "text": "keyboard",
+        "isCorrect": false,
+        "rationale": "Keyboard adalah perangkat input utama untuk memasukkan data karakter."
+      },
+      {
+        "text": "IP Camera",
+        "isCorrect": false,
+        "rationale": "IP Camera menangkap sinyal visual/video dari lingkungan sebagai input ke sistem jaringan."
+      },
+      {
+        "text": "printer",
+        "isCorrect": true,
+        "rationale": "Printer adalah perangkat keluaran (peripheral output) yang mencetak informasi digital ke media fisik seperti kertas."
+      }
+    ]
+  },
+  {
+    "questionNumber": 26,
+    "question": "Perangkat berikut termasuk dalam kategori peripheral output, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "scanner",
+        "isCorrect": true,
+        "rationale": "Scanner berfungsi memasukkan citra dokumen ke komputer, sehingga termasuk kategori peripheral input, bukan output."
+      },
+      {
+        "text": "printer",
+        "isCorrect": false,
+        "rationale": "Printer adalah perangkat output yang menghasilkan cetakan fisik."
+      },
+      {
+        "text": "monitor",
+        "isCorrect": false,
+        "rationale": "Monitor adalah perangkat output yang menampilkan informasi secara visual."
+      },
+      {
+        "text": "speaker",
+        "isCorrect": false,
+        "rationale": "Speaker adalah perangkat output yang menghasilkan keluaran suara."
+      }
+    ]
+  },
+  {
+    "questionNumber": 27,
+    "question": "Berikut adalah komponen yang digunakan untuk menyimpan data secara permanen oleh komputer ....",
+    "answerOptions": [
+      {
+        "text": "hard disk",
+        "isCorrect": true,
+        "rationale": "Hard disk merupakan media penyimpanan sekunder bersifat non-volatile yang menyimpan data secara permanen meskipun komputer dimatikan."
+      },
+      {
+        "text": "RAM",
+        "isCorrect": false,
+        "rationale": "RAM (Random Access Memory) bersifat volatile sehingga data di dalamnya akan hilang saat daya listrik terputus."
+      },
+      {
+        "text": "server",
+        "isCorrect": false,
+        "rationale": "Server adalah jenis sistem komputer penyedia layanan, bukan komponen media penyimpanan internal."
+      },
+      {
+        "text": "CPU",
+        "isCorrect": false,
+        "rationale": "CPU adalah unit pemroses utama, bukan media penyimpanan permanen."
+      }
+    ]
+  },
+  {
+    "questionNumber": 28,
+    "question": "Konsep tempat penyimpanan oleh server yang menyediakan tingkat availability tinggi dan menggunakan media fiber sebagai penghubung antara komputer server dengan storage-nya adalah ....",
+    "answerOptions": [
+      {
+        "text": "NAS",
+        "isCorrect": false,
+        "rationale": "Network Attached Storage (NAS) adalah penyimpanan berbasis berkas yang terhubung melalui jaringan LAN standar (TCP/IP)."
+      },
+      {
+        "text": "SAN",
+        "isCorrect": true,
+        "rationale": "Storage Area Network (SAN) adalah jaringan khusus berkecepatan tinggi yang biasanya menggunakan Fibre Channel untuk menghubungkan server dengan perangkat penyimpanan berkapasitas besar dan ketersediaan tinggi."
+      },
+      {
+        "text": "hybrid-storage",
+        "isCorrect": false,
+        "rationale": "Hybrid storage merujuk pada penggabungan media penyimpanan HDD dan SSD dalam satu sistem."
+      },
+      {
+        "text": "hybrid-server",
+        "isCorrect": false,
+        "rationale": "Hybrid server merujuk pada arsitektur server gabungan fisik dan cloud."
+      }
+    ]
+  },
+  {
+    "questionNumber": 29,
+    "question": "Dalam membuat konsep mesin virtual (virtual machine) akan membutuhkan software tambahan, yaitu ....",
+    "answerOptions": [
+      {
+        "text": "sistem operasi Linux",
+        "isCorrect": false,
+        "rationale": "Linux adalah sistem operasi tamu (guest OS) atau induk, bukan perangkat lunak pengelola virtualisasi itu sendiri."
+      },
+      {
+        "text": "sistem operasi Windows",
+        "isCorrect": false,
+        "rationale": "Windows adalah sistem operasi, bukan perangkat lunak lapisan virtualisasi."
+      },
+      {
+        "text": "hypervisor",
+        "isCorrect": true,
+        "rationale": "Hypervisor (Virtual Machine Monitor) adalah perangkat lunak atau firmware yang menciptakan, menjalankan, dan mengelola mesin-mesin virtual di atas perangkat keras fisik."
+      },
+      {
+        "text": "MS-DOS",
+        "isCorrect": false,
+        "rationale": "MS-DOS adalah sistem operasi berbasis baris perintah lama yang tidak memiliki kemampuan virtualisasi."
+      }
+    ]
+  },
+  {
+    "questionNumber": 30,
+    "question": "Teknologi yang digunakan untuk menyatukan beberapa hard disk menjadi satu hard disk secara virtual adalah ....",
+    "answerOptions": [
+      {
+        "text": "HDD",
+        "isCorrect": false,
+        "rationale": "HDD (Hard Disk Drive) adalah satu unit perangkat keras penyimpanan magnetik fisik."
+      },
+      {
+        "text": "SSD",
+        "isCorrect": false,
+        "rationale": "SSD (Solid State Drive) adalah media penyimpanan berbasis chip memori flash."
+      },
+      {
+        "text": "RAID",
+        "isCorrect": true,
+        "rationale": "RAID (Redundant Array of Independent Disks) adalah teknologi virtualisasi penyimpanan yang menggabungkan beberapa drive hard disk fisik menjadi satu unit logis untuk meningkatkan performa dan/atau redundansi data."
+      },
+      {
+        "text": "cloud computing",
+        "isCorrect": false,
+        "rationale": "Cloud computing adalah penyediaan layanan komputasi melalui jaringan internet."
+      }
+    ]
+  },
+  {
+    "questionNumber": 31,
+    "question": "Berikut adalah perangkat jaringan dalam kategori intermediary device, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "hub",
+        "isCorrect": false,
+        "rationale": "Hub adalah perangkat perantara (intermediary device) yang menghubungkan beberapa segmen kabel jaringan."
+      },
+      {
+        "text": "komputer",
+        "isCorrect": true,
+        "rationale": "Komputer pengguna termasuk dalam kategori end device (perangkat akhir) yang menjadi sumber atau tujuan data, bukan intermediary device."
+      },
+      {
+        "text": "router",
+        "isCorrect": false,
+        "rationale": "Router adalah perangkat perantara jaringan yang meneruskan paket antarjaringan berbeda."
+      },
+      {
+        "text": "switch",
+        "isCorrect": false,
+        "rationale": "Switch adalah perangkat perantara jaringan yang menghubungkan perangkat dalam satu jaringan lokal (LAN)."
+      }
+    ]
+  },
+  {
+    "questionNumber": 32,
+    "question": "Istilah jaringan yang menghubungkan antar perangkat yang tidak memandang lokasi/geografis, tetapi lebih memandang kepada jenis alamat IP yang digunakan dinamakan ....",
+    "answerOptions": [
+      {
+        "text": "Internet",
+        "isCorrect": false,
+        "rationale": "Internet adalah jaringan global yang menghubungkan berbagai jaringan di seluruh dunia."
+      },
+      {
+        "text": "LAN",
+        "isCorrect": true,
+        "rationale": "Secara logis (seperti konsep VLAN/subnetting IP), Local Area Network (LAN) dapat mengelompokkan perangkat berdasarkan pengalamatan IP yang sama tanpa terbatas jarak fisik ruangan secara ketat, serta dibedakan dari WAN/MAN dalam klasifikasi jaringan dasar."
+      },
+      {
+        "text": "WAN",
+        "isCorrect": false,
+        "rationale": "WAN (Wide Area Network) adalah klasifikasi jaringan yang secara eksplisit ditentukan oleh cakupan wilayah geografis yang sangat luas."
+      },
+      {
+        "text": "MAN",
+        "isCorrect": false,
+        "rationale": "MAN (Metropolitan Area Network) dibatasi oleh cakupan geografis satu wilayah perkotaan."
+      }
+    ]
+  },
+  {
+    "questionNumber": 33,
+    "question": "Istilah jaringan yang hanya menghubungkan dua komputer secara langsung adalah ....",
+    "answerOptions": [
+      {
+        "text": "topologi bus",
+        "isCorrect": false,
+        "rationale": "Topologi bus menghubungkan banyak perangkat menggunakan satu kabel utama (backbone)."
+      },
+      {
+        "text": "topologi star",
+        "isCorrect": false,
+        "rationale": "Topologi star menghubungkan banyak perangkat ke satu perangkat pusat seperti switch atau hub."
+      },
+      {
+        "text": "topologi peer-to-peer",
+        "isCorrect": false,
+        "rationale": "Peer-to-peer lebih merujuk pada arsitektur peran setara antar-node dalam jaringan, bukan istilah topologi fisik khusus dua titik."
+      },
+      {
+        "text": "topologi point-to-point",
+        "isCorrect": true,
+        "rationale": "Topologi point-to-point adalah topologi jaringan paling sederhana yang menghubungkan dua perangkat atau node secara langsung melalui satu tautan khusus."
+      }
+    ]
+  },
+  {
+    "questionNumber": 34,
+    "question": "Apabila kita ingin membangun topologi full-mesh maka jumlah link yang dibutuhkan untuk membangun topologi full-mesh dengan 7 node adalah ....",
+    "answerOptions": [
+      {
+        "text": "21",
+        "isCorrect": true,
+        "rationale": "Rumus jumlah tautan (link) pada topologi full-mesh adalah n(n - 1) / 2. Untuk n = 7, maka 7 × (7 - 1) / 2 = (7 × 6) / 2 = 21 link."
+      },
+      {
+        "text": "16",
+        "isCorrect": false,
+        "rationale": "Angka 16 tidak sesuai dengan perhitungan rumus kombinatorial n(n - 1) / 2."
+      },
+      {
+        "text": "18",
+        "isCorrect": false,
+        "rationale": "Angka 18 bukan hasil perhitungan untuk 7 node pada topologi full-mesh."
+      },
+      {
+        "text": "20",
+        "isCorrect": false,
+        "rationale": "Angka 20 kurang 1 tautan dari total 21 tautan yang diperlukan untuk 7 node."
+      }
+    ]
+  },
+  {
+    "questionNumber": 35,
+    "question": "Jika diketahui suatu standar wireless dengan kode 802.3ae, jenis media yang digunakan ....",
+    "answerOptions": [
+      {
+        "text": "Coaxial",
+        "isCorrect": false,
+        "rationale": "Kabel coaxial digunakan pada standar Ethernet generasi awal seperti 10BASE2 dan 10BASE5."
+      },
+      {
+        "text": "Twisted pair",
+        "isCorrect": false,
+        "rationale": "Kabel twisted pair digunakan pada standar seperti 802.3ab (1000BASE-T) atau 802.3an."
+      },
+      {
+        "text": "Fiber optic",
+        "isCorrect": true,
+        "rationale": "Standar IEEE 802.3ae adalah standar 10 Gigabit Ethernet yang secara khusus beroperasi menggunakan media kabel serat optik (fiber optic)."
+      },
+      {
+        "text": "Wireless",
+        "isCorrect": false,
+        "rationale": "Standar IEEE untuk jaringan nirkabel (Wi-Fi) menggunakan kode 802.11, bukan 802.3."
+      }
+    ]
+  },
+  {
+    "questionNumber": 36,
+    "question": "Perbedaan kode standar untuk teknologi Wi-Fi dan WiMAX berturut-turut adalah ....",
+    "answerOptions": [
+      {
+        "text": "802.16 dan 802.11",
+        "isCorrect": false,
+        "rationale": "Urutannya terbalik; 802.16 adalah standar WiMAX sedangkan 802.11 adalah standar Wi-Fi."
+      },
+      {
+        "text": "802.14 dan 802.11",
+        "isCorrect": false,
+        "rationale": "802.14 adalah kelompok kerja untuk jaringan televisi kabel (cable modem), bukan Wi-Fi."
+      },
+      {
+        "text": "802.11 dan 802.14",
+        "isCorrect": false,
+        "rationale": "802.14 bukan kode standar untuk teknologi WiMAX."
+      },
+      {
+        "text": "802.11 dan 802.16",
+        "isCorrect": true,
+        "rationale": "IEEE 802.11 merupakan standar untuk jaringan nirkabel lokal (Wi-Fi), sedangkan IEEE 802.16 merupakan standar untuk jaringan nirkabel metropolitan (WiMAX)."
+      }
+    ]
+  },
+  {
+    "questionNumber": 37,
+    "question": "Perangkat jaringan yang sekaligus dapat mengatasi permasalahan collision maupun pengaruh adanya data yang pola pengirimannya secara broadcast adalah ....",
+    "answerOptions": [
+      {
+        "text": "hub",
+        "isCorrect": false,
+        "rationale": "Hub meneruskan seluruh lalu lintas ke semua port sehingga tidak memisahkan collision domain maupun broadcast domain."
+      },
+      {
+        "text": "modem",
+        "isCorrect": false,
+        "rationale": "Modem berfungsi memodulasi dan mendemodulasi sinyal digital ke analog atau sebaliknya."
+      },
+      {
+        "text": "router",
+        "isCorrect": true,
+        "rationale": "Router bekerja pada lapisan jaringan (Layer 3) sehingga mampu memisahkan sekaligus mengatasi masalah collision domain dan broadcast domain."
+      },
+      {
+        "text": "switch",
+        "isCorrect": false,
+        "rationale": "Switch memisahkan collision domain pada setiap port-nya, tetapi tetap meneruskan lalu lintas broadcast ke seluruh port dalam satu VLAN."
+      }
+    ]
+  },
+  {
+    "questionNumber": 38,
+    "question": "Perbedaan jumlah bit antara alamat IPv6 dan IPv4 berturut-turut adalah ....",
+    "answerOptions": [
+      {
+        "text": "32 dan 128",
+        "isCorrect": false,
+        "rationale": "Urutannya terbalik; 32 bit adalah panjang alamat IPv4 sedangkan 128 bit adalah panjang alamat IPv6."
+      },
+      {
+        "text": "128 dan 32",
+        "isCorrect": true,
+        "rationale": "Alamat IPv6 menggunakan panjang 128 bit (ditulis dalam notasi heksadesimal), sedangkan alamat IPv4 menggunakan panjang 32 bit (ditulis dalam notasi desimal bertitik)."
+      },
+      {
+        "text": "64 dan 32",
+        "isCorrect": false,
+        "rationale": "IPv6 memiliki total 128 bit, bukan 64 bit."
+      },
+      {
+        "text": "32 dan 64",
+        "isCorrect": false,
+        "rationale": "Kedua angka tersebut tidak sesuai dengan urutan maupun ukuran bit IPv6 dan IPv4."
+      }
+    ]
+  },
+  {
+    "questionNumber": 39,
+    "question": "Jika diketahui alamat IPv4 133.23.43.11 maka kelas alamat IPv4 yang digunakan adalah kelas ....",
+    "answerOptions": [
+      {
+        "text": "A",
+        "isCorrect": false,
+        "rationale": "Alamat IPv4 Kelas A memiliki rentang oktet pertama dari 1 hingga 126."
+      },
+      {
+        "text": "B",
+        "isCorrect": true,
+        "rationale": "Alamat IPv4 Kelas B memiliki rentang oktet pertama dari 128 hingga 191. Karena oktet pertamanya adalah 133, maka alamat tersebut termasuk Kelas B."
+      },
+      {
+        "text": "C",
+        "isCorrect": false,
+        "rationale": "Alamat IPv4 Kelas C memiliki rentang oktet pertama dari 192 hingga 223."
+      },
+      {
+        "text": "D",
+        "isCorrect": false,
+        "rationale": "Alamat IPv4 Kelas D (multicast) memiliki rentang oktet pertama dari 224 hingga 239."
+      }
+    ]
+  },
+  {
+    "questionNumber": 40,
+    "question": "Jika diketahui alamat IPv6 berikut.\n2031:0000:130F:0000:0000:09C0:876A:130B\nSetelah diringkas yang paling ringkas maka alamat awal dari IPv6 tersebut menjadi ....",
+    "answerOptions": [
+      {
+        "text": "2031::130F::9C0:876A:130B",
+        "isCorrect": false,
+        "rationale": "Dalam aturan penulisan IPv6, tanda titik dua ganda (::) hanya boleh digunakan satu kali dalam satu alamat untuk menghindari ambiguitas jumlah blok nol yang dipadatkan."
+      },
+      {
+        "text": "2031:0:130F::9C0:876A:130B",
+        "isCorrect": true,
+        "rationale": "Aturan penyederhanaan IPv6: (1) menghilangkan angka nol di depan setiap blok (0000 menjadi 0, 09C0 menjadi 9C0), dan (2) mengganti deretan blok nol terpanjang yang berurutan (0000:0000) dengan tanda '::' satu kali, menghasilkan 2031:0:130F::9C0:876A:130B."
+      },
+      {
+        "text": "2031:0:130F:1:9C0:876A:130B",
+        "isCorrect": false,
+        "rationale": "Terdapat angka '1' yang tidak berasal dari alamat awal dan jumlah blok tidak valid."
+      },
+      {
+        "text": "2031::130F::9C0:876A:120B",
+        "isCorrect": false,
+        "rationale": "Selain menggunakan '::' lebih dari satu kali, blok terakhir berubah keliru dari 130B menjadi 120B."
+      }
+    ]
+  },
+  {
+    "questionNumber": 41,
+    "question": "Metodologi yang dimulai dari lapisan atas model referensi OSI sebelum pindah ke lapisan bawah adalah ....",
+    "answerOptions": [
+      {
+        "text": "bottom-up",
+        "isCorrect": false,
+        "rationale": "Pendekatan bottom-up dimulai dari lapisan bawah (Physical layer) menuju lapisan atas (Application layer)."
+      },
+      {
+        "text": "top-down",
+        "isCorrect": true,
+        "rationale": "Metodologi perancangan jaringan top-down dimulai dari analisis kebutuhan bisnis dan aplikasi di lapisan atas model OSI sebelum menentukan infrastruktur di lapisan bawah."
+      },
+      {
+        "text": "top-bottom",
+        "isCorrect": false,
+        "rationale": "Istilah standar yang digunakan dalam metodologi perancangan jaringan adalah top-down, bukan top-bottom."
+      },
+      {
+        "text": "B dan C benar",
+        "isCorrect": false,
+        "rationale": "Hanya istilah top-down yang merupakan terminologi resmi dalam rekayasa jaringan."
+      }
+    ]
+  },
+  {
+    "questionNumber": 42,
+    "question": "Perangkat router pada model hierarki Cisco digunakan pada lapisan ....",
+    "answerOptions": [
+      {
+        "text": "access",
+        "isCorrect": false,
+        "rationale": "Lapisan access umumnya menggunakan switch Layer 2 untuk menghubungkan perangkat akhir (end devices) ke jaringan."
+      },
+      {
+        "text": "application",
+        "isCorrect": false,
+        "rationale": "Application adalah nama lapisan pada model OSI/TCP-IP, bukan lapisan dalam model hierarki jaringan tiga lapis Cisco."
+      },
+      {
+        "text": "data link",
+        "isCorrect": false,
+        "rationale": "Data link adalah lapisan ke-2 pada model OSI, bukan nama lapisan pada desain hierarki jaringan Cisco."
+      },
+      {
+        "text": "distribution",
+        "isCorrect": true,
+        "rationale": "Pada model hierarki jaringan Cisco (Access, Distribution, Core), perangkat router (atau switch Layer 3) ditempatkan pada lapisan distribution untuk melakukan routing antar-VLAN, kebijakan keamanan, dan agregasi dari lapisan access."
+      }
+    ]
+  },
+  {
+    "questionNumber": 43,
+    "question": "Lapisan yang bukan bertindak sebagai aggregator perangkat jaringan adalah ....",
+    "answerOptions": [
+      {
+        "text": "access",
+        "isCorrect": true,
+        "rationale": "Lapisan access berfungsi sebagai titik masuk langsung bagi perangkat akhir (end-user devices), sedangkan fungsi agregasi lalu lintas dari berbagai perangkat/switch dilakukan oleh lapisan distribution dan core."
+      },
+      {
+        "text": "bridge",
+        "isCorrect": false,
+        "rationale": "Bridge adalah jenis perangkat penghubung segmen jaringan, bukan nama lapisan pada model hierarki jaringan."
+      },
+      {
+        "text": "core",
+        "isCorrect": false,
+        "rationale": "Lapisan core bertindak sebagai tulang punggung (backbone) berkecepatan tinggi yang mengagregasi lalu lintas dari seluruh lapisan distribution."
+      },
+      {
+        "text": "distribution",
+        "isCorrect": false,
+        "rationale": "Lapisan distribution secara khusus berfungsi sebagai titik agregasi bagi berbagai switch di lapisan access."
+      }
+    ]
+  },
+  {
+    "questionNumber": 44,
+    "question": "Berikut ini yang merupakan prinsip-prinsip rekayasa terstruktur terhadap perencanaan jaringan, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "hierarki",
+        "isCorrect": false,
+        "rationale": "Hierarki adalah prinsip utama rekayasa jaringan terstruktur untuk membagi peran tiap lapisan jaringan secara jelas."
+      },
+      {
+        "text": "fleksibel",
+        "isCorrect": false,
+        "rationale": "Fleksibilitas (dan skalabilitas) adalah prinsip penting agar jaringan mudah dikembangkan saat kebutuhan bertambah."
+      },
+      {
+        "text": "modularitas",
+        "isCorrect": false,
+        "rationale": "Modularitas adalah prinsip memecah desain jaringan menjadi modul-modul fungsional yang independen dan mudah dikelola."
+      },
+      {
+        "text": "quality of service",
+        "isCorrect": true,
+        "rationale": "Quality of Service (QoS) merupakan mekanisme pengelolaan prioritas lalu lintas jaringan, bukan termasuk dalam daftar prinsip dasar desain rekayasa terstruktur (Hierarki, Modularitas, Resiliensi/Ketahanan, dan Fleksibilitas)."
+      }
+    ]
+  },
+  {
+    "questionNumber": 45,
+    "question": "Kegiatan instalasi dan konfigurasi perangkat keras maupun perangkat lunak serta pengujian merupakan bagian aktivitas pada salah satu tahapan yang dilakukan dalam metode NDLC, yaitu tahapan ....",
+    "answerOptions": [
+      {
+        "text": "analisis",
+        "isCorrect": false,
+        "rationale": "Tahap analisis berfokus pada pengumpulan kebutuhan, identifikasi masalah, dan analisis topologi awal."
+      },
+      {
+        "text": "monitoring",
+        "isCorrect": false,
+        "rationale": "Tahap monitoring dilakukan setelah sistem beroperasi untuk mengawasi kinerja jaringan secara berkelanjutan."
+      },
+      {
+        "text": "implementasi",
+        "isCorrect": true,
+        "rationale": "Dalam Network Development Life Cycle (NDLC), tahap Implementasi merupakan tahap penerapan rancangan fisik meliputi instalasi perangkat keras, konfigurasi perangkat lunak, serta pengujian jaringan."
+      },
+      {
+        "text": "design",
+        "isCorrect": false,
+        "rationale": "Tahap design berfokus pada pembuatan gambar topologi logis dan fisik sebelum perangkat dipasang."
+      }
+    ]
+  },
+  {
+    "questionNumber": 46,
+    "question": "Tahapan-tahapan yang dilakukan pada model PPDIOO adalah ....",
+    "answerOptions": [
+      {
+        "text": "prepare, plan, design, implement, optimize, dan operate",
+        "isCorrect": false,
+        "rationale": "Urutan dua tahap terakhir terbalik; jaringan harus dioperasikan (operate) terlebih dahulu sebelum dioptimalkan (optimize)."
+      },
+      {
+        "text": "prepare, plan, design, implement, operate, dan optimize",
+        "isCorrect": true,
+        "rationale": "Singkatan PPDIOO dari siklus hidup jaringan Cisco secara berurutan adalah Prepare, Plan, Design, Implement, Operate, dan Optimize."
+      },
+      {
+        "text": "plan, prepare, design, implement, operate, dan optimize",
+        "isCorrect": false,
+        "rationale": "Urutan dua tahap awal terbalik; Prepare dilakukan sebelum Plan."
+      },
+      {
+        "text": "prepare, design, implement, operate, dan optimize",
+        "isCorrect": false,
+        "rationale": "Opsi ini melewatkan tahapan Plan."
+      }
+    ]
+  },
+  {
+    "questionNumber": 47,
+    "question": "Prinsip resistan pada prinsip-prinsip rekayasa terstruktur adalah ....",
+    "answerOptions": [
+      {
+        "text": "jaringan harus dapat dijamin ketersediaannya agar tetap dapat digunakan baik dalam kondisi normal",
+        "isCorrect": false,
+        "rationale": "Ketersediaan hanya pada kondisi normal belum memenuhi prinsip resiliensi/ketahanan jaringan terhadap gangguan."
+      },
+      {
+        "text": "jaringan harus dapat scalable",
+        "isCorrect": false,
+        "rationale": "Skalabilitas adalah kemampuan jaringan untuk tumbuh dan beradaptasi dengan penambahan beban/pengguna, bukan prinsip resistan."
+      },
+      {
+        "text": "ukuran jaringan harus besar",
+        "isCorrect": false,
+        "rationale": "Ukuran jaringan yang besar bukan merupakan definisi dari prinsip resistan."
+      },
+      {
+        "text": "jaringan harus dapat dijamin ketersediaannya agar tetap dapat digunakan baik dalam kondisi normal maupun kondisi abnormal",
+        "isCorrect": true,
+        "rationale": "Prinsip resistan/resiliensi (ketahanan) menuntut jaringan memiliki redundansi dan toleransi kesalahan sehingga layanan tetap tersedia baik saat kondisi normal maupun saat terjadi gangguan (kondisi abnormal)."
+      }
+    ]
+  },
+  {
+    "questionNumber": 48,
+    "question": "Pada siklus NDLC, setelah melalui tahapan melakukan simulasi dan membuat contoh prototype berdasarkan hasil desain yang telah dirancang, tahapan yang harus dilakukan berikutnya adalah ....",
+    "answerOptions": [
+      {
+        "text": "monitoring",
+        "isCorrect": false,
+        "rationale": "Tahap monitoring dilakukan setelah tahap implementasi selesai dijalankan."
+      },
+      {
+        "text": "implemetasi",
+        "isCorrect": true,
+        "rationale": "Urutan siklus NDLC adalah Analysis → Design → Simulation Prototyping → Implementation → Monitoring → Management. Setelah Simulation Prototyping, tahap berikutnya adalah Implementasi."
+      },
+      {
+        "text": "simulation prototype",
+        "isCorrect": false,
+        "rationale": "Simulation prototype adalah tahap yang sedang dijelaskan pada soal."
+      },
+      {
+        "text": "design",
+        "isCorrect": false,
+        "rationale": "Tahap design dilakukan sebelum tahap simulation prototyping."
+      }
+    ]
+  },
+  {
+    "questionNumber": 49,
+    "question": "Berikut ini adalah aktivitas sebelum tahapan monitoring dilakukan, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "instalasi dan konfigurasi perangkat keras/lunak",
+        "isCorrect": false,
+        "rationale": "Instalasi dan konfigurasi dilakukan pada tahap implementasi sebelum monitoring."
+      },
+      {
+        "text": "penyediaan perangkat keras dan perangkat lunak",
+        "isCorrect": false,
+        "rationale": "Pengadaan perangkat keras dan lunak dilakukan sebelum implementasi dan monitoring."
+      },
+      {
+        "text": "pembuatan kebijakan terhadap penggunaan jaringan",
+        "isCorrect": true,
+        "rationale": "Pembuatan kebijakan pengelolaan dan tata kelola penggunaan jaringan dilakukan pada tahap manajemen (management) setelah tahapan monitoring berjalan."
+      },
+      {
+        "text": "penempatan peralatan dan menginterkoneksikannya",
+        "isCorrect": false,
+        "rationale": "Penempatan fisik dan interkoneksi kabel/perangkat dilakukan pada tahap implementasi sebelum monitoring."
+      }
+    ]
+  },
+  {
+    "questionNumber": 50,
+    "question": "Fase pada metode PPDIOO dimana jaringan secara proaktif dipantau dan diubah untuk meningkatkan kinerja atau menyelesaikan masalah disebut ....",
+    "answerOptions": [
+      {
+        "text": "monitoring",
+        "isCorrect": false,
+        "rationale": "Monitoring adalah istilah tahapan pada metode NDLC, bukan nama fase pada metode PPDIOO."
+      },
+      {
+        "text": "optimize",
+        "isCorrect": true,
+        "rationale": "Fase Optimize dalam PPDIOO melibatkan manajemen proaktif untuk mengidentifikasi serta menyelesaikan masalah sebelum memengaruhi jaringan, sekaligus melakukan penyesuaian guna meningkatkan kinerja."
+      },
+      {
+        "text": "operate",
+        "isCorrect": false,
+        "rationale": "Fase Operate berfokus pada pemeliharaan operasional jaringan sehari-hari agar tetap berjalan stabil."
+      },
+      {
+        "text": "manajemen",
+        "isCorrect": false,
+        "rationale": "Manajemen adalah tahapan akhir pada metode NDLC, bukan fase dalam PPDIOO."
+      }
+    ]
+  },
+{
+    "questionNumber": 51,
+    "question": "Tool yang digunakan untuk memeriksa konektivitas antar host adalah ....",
+    "answerOptions": [
+      {
+        "text": "ping",
+        "isCorrect": true,
+        "rationale": "Ping (Packet Internet Groper) adalah utilitas jaringan yang menggunakan protokol ICMP untuk menguji keterjangkauan dan konektivitas antara dua host dalam jaringan."
+      },
+      {
+        "text": "show run",
+        "isCorrect": false,
+        "rationale": "Perintah 'show run' digunakan pada perangkat Cisco untuk menampilkan konfigurasi aktif yang tersimpan di RAM."
+      },
+      {
+        "text": "ip address",
+        "isCorrect": false,
+        "rationale": "Perintah 'ip address' digunakan untuk mengonfigurasi alamat IP pada suatu antarmuka (interface) jaringan."
+      },
+      {
+        "text": "jawaban A, B, dan C salah",
+        "isCorrect": false,
+        "rationale": "Opsi A (ping) merupakan jawaban yang benar sesuai rangkuman modul."
+      }
+    ]
+  },
+  {
+    "questionNumber": 52,
+    "question": "Fungsi dari keyword show run pada router cisco adalah ....",
+    "answerOptions": [
+      {
+        "text": "menampilkan isi konfigurasi di NVRAM",
+        "isCorrect": false,
+        "rationale": "Konfigurasi yang tersimpan secara permanen di NVRAM ditampilkan menggunakan perintah 'show startup-config' (show start)."
+      },
+      {
+        "text": "menampilkan isi tabel routing",
+        "isCorrect": false,
+        "rationale": "Tabel routing pada router Cisco ditampilkan menggunakan perintah 'show ip route'."
+      },
+      {
+        "text": "menampilkan isi konfigurasi di RAM",
+        "isCorrect": true,
+        "rationale": "Perintah 'show running-config' (disingkat 'show run') digunakan untuk melihat dan memverifikasi konfigurasi yang sedang berjalan dan tersimpan sementara di RAM."
+      },
+      {
+        "text": "menguji konektivitas diantara 2 host",
+        "isCorrect": false,
+        "rationale": "Pengujian konektivitas antar host dilakukan menggunakan utilitas 'ping'."
+      }
+    ]
+  },
+  {
+    "questionNumber": 53,
+    "question": "Fungsi default gateway adalah ....",
+    "answerOptions": [
+      {
+        "text": "mengarahkan trafik ke arah luar jaringan",
+        "isCorrect": true,
+        "rationale": "Default gateway berfungsi sebagai pintu keluar (antarmuka router) yang meneruskan lalu lintas data dari perangkat di jaringan lokal menuju jaringan luar atau segmen jaringan yang berbeda."
+      },
+      {
+        "text": "memberi identitas pada perangkat",
+        "isCorrect": false,
+        "rationale": "Pemberian identitas unik pada perangkat jaringan merupakan fungsi dari alamat IP (IP address) dan alamat MAC."
+      },
+      {
+        "text": "mengatur pembagian alamat network dan host",
+        "isCorrect": false,
+        "rationale": "Pembagian porsi alamat network dan host pada alamat IP diatur oleh subnet mask."
+      },
+      {
+        "text": "jawaban A, B, dan C salah",
+        "isCorrect": false,
+        "rationale": "Opsi A merupakan fungsi yang tepat dari default gateway."
+      }
+    ]
+  },
+  {
+    "questionNumber": 54,
+    "question": "Perangkat yang berfungsi untuk menghubungkan 2 jaringan yang berbeda network address adalah ....",
+    "answerOptions": [
+      {
+        "text": "Router",
+        "isCorrect": true,
+        "rationale": "Router beroperasi pada lapisan jaringan (Layer 3) dan berfungsi menghubungkan serta merutekan paket data antar dua atau lebih jaringan yang memiliki network address berbeda."
+      },
+      {
+        "text": "Switch L2",
+        "isCorrect": false,
+        "rationale": "Switch Layer 2 hanya menghubungkan perangkat-perangkat yang berada dalam satu segmen jaringan lokal (network address yang sama) berdasarkan alamat MAC."
+      },
+      {
+        "text": "Bridge",
+        "isCorrect": false,
+        "rationale": "Bridge bekerja pada Layer 2 untuk menghubungkan dua segmen LAN dalam satu jaringan logis yang sama."
+      },
+      {
+        "text": "Hub",
+        "isCorrect": false,
+        "rationale": "Hub adalah perangkat Layer 1 yang sekadar meneruskan sinyal elektrik ke seluruh port dalam satu jaringan lokal."
+      }
+    ]
+  },
+  {
+    "questionNumber": 55,
+    "question": "Fungsi tool Tracert adalah ....",
+    "answerOptions": [
+      {
+        "text": "memasangkan alamat IP",
+        "isCorrect": false,
+        "rationale": "Pemasangan alamat IP secara otomatis dilakukan oleh layanan DHCP atau secara manual melalui konfigurasi antarmuka."
+      },
+      {
+        "text": "mengecek konektivitas diantara dua host",
+        "isCorrect": false,
+        "rationale": "Pengecekan konektivitas dasar antar dua host adalah fungsi utama dari utilitas 'ping'."
+      },
+      {
+        "text": "menelusuri jalur yang dilewati",
+        "isCorrect": true,
+        "rationale": "Tracert (Traceroute) digunakan untuk melacak dan menampilkan daftar router (hop) atau jalur yang dilalui paket data dari pengirim menuju host tujuan."
+      },
+      {
+        "text": "menyimpan konfigurasi",
+        "isCorrect": false,
+        "rationale": "Penyimpanan konfigurasi pada Cisco dilakukan menggunakan perintah 'copy running-config startup-config' atau 'write memory'."
+      }
+    ]
+  },
+  {
+    "questionNumber": 56,
+    "question": "Perhatikan parameter berikut.\nR 192.168.3.0/24 [120/4] via 192.168.2.1, 00:00:14, GigabitEthernet0/0\nBerapa jarak yang harus ditempuh untuk menuju ke alamat 192.168.3.0 ?",
+    "answerOptions": [
+      {
+        "text": "24 hop",
+        "isCorrect": false,
+        "rationale": "Angka '/24' menunjukkan panjang prefiks subnet mask (255.255.255.0), bukan jumlah hop."
+      },
+      {
+        "text": "120 hop",
+        "isCorrect": false,
+        "rationale": "Angka '120' di dalam kurung siku [120/4] adalah nilai Administrative Distance (AD) standar untuk protokol routing RIP."
+      },
+      {
+        "text": "14 detik",
+        "isCorrect": false,
+        "rationale": "Nilai '00:00:14' menunjukkan waktu (timer) sejak pembaruan rute terakhir diterima."
+      },
+      {
+        "text": "4 hop",
+        "isCorrect": true,
+        "rationale": "Pada notasi [120/4], angka kedua setelah garis miring (4) menyatakan metrik protokol RIP berupa jumlah hop (hop count) yang harus dilalui untuk mencapai jaringan 192.168.3.0/24."
+      }
+    ]
+  },
+  {
+    "questionNumber": 57,
+    "question": "Perangkat yang dapat menghubungkan antara 2 VLan yang berbeda adalah ....",
+    "answerOptions": [
+      {
+        "text": "Router",
+        "isCorrect": false,
+        "rationale": "Router memang dapat melakukan inter-VLAN routing, tetapi karena Switch L3 dan Multi Layer Switching juga benar, maka opsi D lebih tepat."
+      },
+      {
+        "text": "Switch L3",
+        "isCorrect": false,
+        "rationale": "Switch Layer 3 memiliki kapabilitas routing untuk menghubungkan antar-VLAN, namun bukan satu-satunya opsi yang benar."
+      },
+      {
+        "text": "Multi Layer Switching",
+        "isCorrect": false,
+        "rationale": "Multilayer Switch mampu menggabungkan fungsi switching Layer 2 dan routing Layer 3 untuk komunikasi antar-VLAN, sama seperti opsi A dan B."
+      },
+      {
+        "text": "jawaban A, B, dan C benar",
+        "isCorrect": true,
+        "rationale": "Komunikasi antar-VLAN yang berbeda (inter-VLAN routing) memerlukan perangkat yang bekerja pada Layer 3, yaitu Router, Switch Layer 3, maupun Multilayer Switch."
+      }
+    ]
+  },
+  {
+    "questionNumber": 58,
+    "question": "Pemasangan kabel UTP jenis apa yang harus digunakan untuk menghubungkan dua router?",
+    "answerOptions": [
+      {
+        "text": "Straight through",
+        "isCorrect": false,
+        "rationale": "Kabel straight-through digunakan untuk menghubungkan dua perangkat yang berbeda lapisan kerjanya, seperti router ke switch atau PC ke switch."
+      },
+      {
+        "text": "Cross over",
+        "isCorrect": true,
+        "rationale": "Kabel cross-over digunakan untuk menghubungkan dua perangkat sejenis secara langsung (seperti router ke router, switch ke switch, atau PC ke PC)."
+      },
+      {
+        "text": "Roll over",
+        "isCorrect": false,
+        "rationale": "Kabel rollover (console cable) digunakan untuk menghubungkan port serial/USB komputer ke port console perangkat jaringan untuk konfigurasi awal."
+      },
+      {
+        "text": "lurus",
+        "isCorrect": false,
+        "rationale": "Kabel lurus adalah terjemahan dari straight-through yang diperuntukkan bagi perangkat berbeda jenis."
+      }
+    ]
+  },
+  {
+    "questionNumber": 59,
+    "question": "Switch layer 3 memiliki kemampuan routing dan secara default fitur tersebut masih non aktif. Perintah yang digunakan untuk mengaktifkan kemampuan tersebut adalah ....",
+    "answerOptions": [
+      {
+        "text": "ip route",
+        "isCorrect": false,
+        "rationale": "Perintah 'ip route' digunakan untuk menambahkan entri rute statis secara manual ke dalam tabel routing."
+      },
+      {
+        "text": "ip routing",
+        "isCorrect": true,
+        "rationale": "Perintah global configuration 'ip routing' digunakan pada switch Layer 3 untuk mengaktifkan proses perutean IP (IP routing) yang secara bawaan dalam kondisi nonaktif."
+      },
+      {
+        "text": "ping",
+        "isCorrect": false,
+        "rationale": "Perintah 'ping' berfungsi menguji konektivitas jaringan antar perangkat."
+      },
+      {
+        "text": "no switchport",
+        "isCorrect": false,
+        "rationale": "Perintah 'no switchport' digunakan untuk mengubah mode antarmuka fisik switch Layer 3 menjadi routed port (port Layer 3)."
+      }
+    ]
+  },
+  {
+    "questionNumber": 60,
+    "question": "Berikut ini merupakan penyebab VTP server tidak dapat melakukan sinkronisasi dengan VTP client, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "nama VTP domain yang ditetapkan diantara kedua switch tidak sama",
+        "isCorrect": false,
+        "rationale": "Perbedaan nama domain VTP menyebabkan switch mengabaikan pembaruan VTP sehingga sinkronisasi gagal."
+      },
+      {
+        "text": "kedua switch berstatus sebagai VTP client.",
+        "isCorrect": false,
+        "rationale": "Jika kedua switch berstatus VTP client, tidak ada VTP server yang mengirimkan pembaruan database VLAN."
+      },
+      {
+        "text": "Interface trunking port dalam status disable.",
+        "isCorrect": false,
+        "rationale": "Informasi VTP hanya dikirimkan melalui tautan trunk; jika port trunk mati (disable), sinkronisasi tidak dapat berjalan."
+      },
+      {
+        "text": "nama VTP domain yang ditetapkan diantara kedua switch sama.",
+        "isCorrect": true,
+        "rationale": "Nama VTP domain yang sama justru merupakan syarat wajib agar VTP server dan VTP client dapat melakukan sinkronisasi database VLAN dengan sukses."
+      }
+    ]
+  },
+  {
+    "questionNumber": 61,
+    "question": "Berikut adalah contoh perangkat lunak dalam kategori software sistem, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "sistem operasi",
+        "isCorrect": false,
+        "rationale": "Sistem operasi (seperti Windows, Linux, macOS) merupakan komponen utama dalam kategori perangkat lunak sistem."
+      },
+      {
+        "text": "program aplikasi",
+        "isCorrect": true,
+        "rationale": "Program aplikasi (application software) adalah kategori tersendiri yang dirancang untuk membantu pengguna menyelesaikan tugas spesifik, bukan bagian dari software sistem."
+      },
+      {
+        "text": "compiler",
+        "isCorrect": false,
+        "rationale": "Compiler (penerjemah bahasa pemrograman) dikelompokkan ke dalam perangkat lunak sistem."
+      },
+      {
+        "text": "device driver",
+        "isCorrect": false,
+        "rationale": "Device driver adalah bagian dari perangkat lunak sistem yang mengendalikan perangkat keras."
+      }
+    ]
+  },
+  {
+    "questionNumber": 62,
+    "question": "Berikut ini yang termasuk ke dalam kategori sistem operasi server, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "Ubuntu Server",
+        "isCorrect": false,
+        "rationale": "Ubuntu Server adalah distribusi Linux yang dirancang khusus untuk kebutuhan server."
+      },
+      {
+        "text": "FreeBSD",
+        "isCorrect": false,
+        "rationale": "FreeBSD adalah sistem operasi turunan Unix yang sangat luas digunakan sebagai sistem operasi server."
+      },
+      {
+        "text": "Windows 2010",
+        "isCorrect": true,
+        "rationale": "Windows 2010 (Windows 10) adalah sistem operasi desktop untuk pengguna akhir (client), bukan edisi sistem operasi server."
+      },
+      {
+        "text": "Windows 2012",
+        "isCorrect": false,
+        "rationale": "Windows Server 2012 merupakan edisi sistem operasi dari Microsoft yang dirancang khusus untuk komputer server."
+      }
+    ]
+  },
+  {
+    "questionNumber": 63,
+    "question": "Berikut ini yang merupakan bahasa pemrograman untuk membangun aplikasi berbasis web adalah ....",
+    "answerOptions": [
+      {
+        "text": "Pascal",
+        "isCorrect": false,
+        "rationale": "Pascal adalah bahasa pemrograman prosedural klasik yang umumnya digunakan untuk pembelajaran algoritma dan aplikasi desktop awal."
+      },
+      {
+        "text": "Cobol",
+        "isCorrect": false,
+        "rationale": "COBOL adalah bahasa pemrograman lama yang berorientasi bisnis untuk sistem mainframe."
+      },
+      {
+        "text": "Delphi",
+        "isCorrect": false,
+        "rationale": "Delphi terutama digunakan untuk pengembangan aplikasi desktop berbasis Windows."
+      },
+      {
+        "text": "PHP",
+        "isCorrect": true,
+        "rationale": "PHP (Hypertext Preprocessor) adalah bahasa pemrograman skrip sisi server (server-side) yang dirancang khusus untuk membangun situs dan aplikasi berbasis web dinamis."
+      }
+    ]
+  },
+  {
+    "questionNumber": 64,
+    "question": "Berikut adalah fungsi dari sistem operasi, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "sistem operasi sebagai perangkat lunak yang langsung berhubungan dengan user (pengguna)",
+        "isCorrect": false,
+        "rationale": "Sistem operasi menyediakan antarmuka pengguna (CLI/GUI) agar pengguna dapat berinteraksi dengan sistem komputer."
+      },
+      {
+        "text": "sistem operasi sebagai pengatur aliran data",
+        "isCorrect": false,
+        "rationale": "Sistem operasi mengatur lalu lintas dan aliran data antara prosesor, memori, serta perangkat input/output."
+      },
+      {
+        "text": "sistem operasi sebagai pengatur sumber daya",
+        "isCorrect": false,
+        "rationale": "Sistem operasi bertindak sebagai resource manager yang mengalokasikan CPU, memori, dan penyimpanan secara efisien."
+      },
+      {
+        "text": "tidak ada jawaban yang benar",
+        "isCorrect": true,
+        "rationale": "Pernyataan A, B, dan C semuanya merupakan fungsi utama sistem operasi, sehingga tidak ada opsi yang merupakan pengecualian."
+      }
+    ]
+  },
+  {
+    "questionNumber": 65,
+    "question": "Konsep yang digunakan dalam menterjemahkan source code program baris-demi-baris dari syntax atau instruksi program yang diberikan adalah ....",
+    "answerOptions": [
+      {
+        "text": "Interpreter",
+        "isCorrect": true,
+        "rationale": "Interpreter menerjemahkan dan mengeksekusi kode sumber (source code) program secara langsung baris demi baris tanpa menghasilkan file executable terpisah terlebih dahulu."
+      },
+      {
+        "text": "Assembler",
+        "isCorrect": false,
+        "rationale": "Assembler menerjemahkan kode bahasa rakitan (assembly language) tingkat rendah menjadi bahasa mesin."
+      },
+      {
+        "text": "Compiler",
+        "isCorrect": false,
+        "rationale": "Compiler menerjemahkan seluruh kode sumber program sekaligus menjadi kode objek atau file biner sebelum dijalankan."
+      },
+      {
+        "text": "Kernel",
+        "isCorrect": false,
+        "rationale": "Kernel adalah inti dari sistem operasi yang menjembatani perangkat lunak aplikasi dengan perangkat keras."
+      }
+    ]
+  },
+  {
+    "questionNumber": 66,
+    "question": "Bahasa pemrograman yang mengenalkan konsep kecerdasan buatan adalah ....",
+    "answerOptions": [
+      {
+        "text": "PROLOG",
+        "isCorrect": true,
+        "rationale": "PROLOG (Programming in Logic) adalah bahasa pemrograman deklaratif berbasis logika yang dirancang khusus untuk pengembangan sistem pakar dan kecerdasan buatan (AI)."
+      },
+      {
+        "text": "DELPHI",
+        "isCorrect": false,
+        "rationale": "Delphi adalah lingkungan pengembangan aplikasi desktop berbasis bahasa Object Pascal."
+      },
+      {
+        "text": "Power Builder",
+        "isCorrect": false,
+        "rationale": "PowerBuilder adalah alat pengembangan aplikasi bisnis berbasis basis data klien/server."
+      },
+      {
+        "text": "Assembler",
+        "isCorrect": false,
+        "rationale": "Assembler adalah penerjemah bahasa rakitan tingkat rendah yang dekat dengan arsitektur mesin."
+      }
+    ]
+  },
+  {
+    "questionNumber": 67,
+    "question": "Fungsi dari device driver adalah sebagai program yang ....",
+    "answerOptions": [
+      {
+        "text": "menghubungkan antara sistem operasi dengan perangkat keras komputer",
+        "isCorrect": true,
+        "rationale": "Device driver bertindak sebagai penerjemah komunikasi sehingga sistem operasi dan aplikasi dapat mengenali serta mengoperasikan perangkat keras tertentu."
+      },
+      {
+        "text": "menampilkan tampilan GUI untuk pengguna komputer",
+        "isCorrect": false,
+        "rationale": "Tampilan antarmuka grafis (GUI) disediakan oleh subsistem desktop environment atau shell sistem operasi."
+      },
+      {
+        "text": "bersifat executable",
+        "isCorrect": false,
+        "rationale": "Sifat executable dimiliki oleh berbagai program aplikasi dan utilitas umum, bukan definisi fungsi device driver."
+      },
+      {
+        "text": "membantu kerja processor (CPU)",
+        "isCorrect": false,
+        "rationale": "Membantu koordinasi kerja CPU dan perangkat keras adalah peran kernel sistem operasi secara umum."
+      }
+    ]
+  },
+  {
+    "questionNumber": 68,
+    "question": "Berikut adalah piranti atau perangkat lunak dalam kategori utility software, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "System restore",
+        "isCorrect": false,
+        "rationale": "System restore adalah perangkat lunak utilitas untuk memulihkan konfigurasi sistem operasi ke titik waktu sebelumnya."
+      },
+      {
+        "text": "Disk defragmenter",
+        "isCorrect": false,
+        "rationale": "Disk defragmenter adalah perangkat lunak utilitas untuk menata ulang blok data yang terfragmentasi pada media penyimpanan."
+      },
+      {
+        "text": "Photoshop",
+        "isCorrect": true,
+        "rationale": "Adobe Photoshop adalah perangkat lunak aplikasi (application software) untuk pengolah grafis/foto, bukan perangkat lunak utilitas pemeliharaan sistem."
+      },
+      {
+        "text": "Antivirus",
+        "isCorrect": false,
+        "rationale": "Antivirus adalah perangkat lunak utilitas untuk mendeteksi, mencegah, dan menghapus perangkat lunak berbahaya (malware)."
+      }
+    ]
+  },
+  {
+    "questionNumber": 69,
+    "question": "Bahasa pemrograman web yang pengolahan datanya dilakukan oleh komputer server adalah ....",
+    "answerOptions": [
+      {
+        "text": "Server-side",
+        "isCorrect": true,
+        "rationale": "Pemrograman server-side (seperti PHP, Python, atau Node.js) mengeksekusi kode dan mengolah data di komputer server sebelum mengirimkan hasilnya ke browser klien."
+      },
+      {
+        "text": "Client-side",
+        "isCorrect": false,
+        "rationale": "Pemrograman client-side dijalankan langsung di peramban (browser) pada komputer pengguna (klien)."
+      },
+      {
+        "text": "Javascript",
+        "isCorrect": false,
+        "rationale": "JavaScript secara tradisional merupakan bahasa skrip yang berjalan di sisi klien (client-side) pada browser."
+      },
+      {
+        "text": "Hypertext markup language",
+        "isCorrect": false,
+        "rationale": "HTML adalah bahasa markah untuk menyusun kerangka halaman web yang dirender di sisi klien, bukan bahasa pemrograman server."
+      }
+    ]
+  },
+  {
+    "questionNumber": 70,
+    "question": "Perangkat lunak yang digunakan untuk pengolah kata dan bersifat open source adalah ....",
+    "answerOptions": [
+      {
+        "text": "Microsoft Word",
+        "isCorrect": false,
+        "rationale": "Microsoft Word adalah perangkat lunak pengolah kata komersial dan berlisensi tertutup (proprietary) milik Microsoft."
+      },
+      {
+        "text": "Open office",
+        "isCorrect": true,
+        "rationale": "Apache OpenOffice (khususnya komponen Writer) adalah paket aplikasi perkantoran dan pengolah kata yang bersifat gratis dan sumber terbuka (open source)."
+      },
+      {
+        "text": "Apple page",
+        "isCorrect": false,
+        "rationale": "Apple Pages adalah aplikasi pengolah kata milik Apple Inc. yang bersifat proprietary untuk ekosistem macOS/iOS."
+      },
+      {
+        "text": "Applix Word",
+        "isCorrect": false,
+        "rationale": "Applix Word adalah bagian dari paket perangkat lunak perkantoran komersial Applixware."
+      }
+    ]
+  },
+  {
+    "questionNumber": 71,
+    "question": "Salah satu proses dalam manajemen layanan teknologi informasi adalah merencanakan dan merancang layanan teknologi informasi yang diberikan perusahaan untuk memenuhi tuntutan bisnis dan pasar, disebut ....",
+    "answerOptions": [
+      {
+        "text": "transisi layanan",
+        "isCorrect": false,
+        "rationale": "Transisi layanan (Service Transition) berfokus pada pembangunan, pengujian, dan penerapan layanan baru atau yang diubah ke lingkungan operasional."
+      },
+      {
+        "text": "operasi layanan",
+        "isCorrect": false,
+        "rationale": "Operasi layanan (Service Operation) berfokus pada pengelolaan dan penyampaian layanan sehari-hari kepada pengguna sesuai tingkat layanan yang disepakati."
+      },
+      {
+        "text": "desain layanan",
+        "isCorrect": true,
+        "rationale": "Desain layanan (Service Design) adalah tahap siklus hidup ITIL yang merencanakan dan merancang layanan TI beserta proses pendukungnya agar memenuhi kebutuhan bisnis saat ini dan masa depan."
+      },
+      {
+        "text": "jawaban A, B, dan C salah",
+        "isCorrect": false,
+        "rationale": "Opsi C (desain layanan) adalah definisi yang tepat sesuai kerangka kerja ITIL."
+      }
+    ]
+  },
+  {
+    "questionNumber": 72,
+    "question": "Berikut merupakan jenis layanan berdasarkan manfaat layanan, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "Core service",
+        "isCorrect": false,
+        "rationale": "Core service (layanan inti) adalah layanan yang memberikan nilai utama yang diinginkan pelanggan."
+      },
+      {
+        "text": "Customer-facing service",
+        "isCorrect": true,
+        "rationale": "Customer-facing service merupakan klasifikasi layanan berdasarkan interaksi dengan pelanggan (bersama supporting services), bukan berdasarkan manfaat layanan."
+      },
+      {
+        "text": "Enhancing services",
+        "isCorrect": false,
+        "rationale": "Enhancing services (layanan penambah) adalah layanan tambahan yang meningkatkan daya tarik core service."
+      },
+      {
+        "text": "Enabling service",
+        "isCorrect": false,
+        "rationale": "Enabling service (layanan pemungkin) adalah layanan dasar yang diperlukan agar core service dapat dikirimkan kepada pelanggan."
+      }
+    ]
+  },
+  {
+    "questionNumber": 73,
+    "question": "Pembentuk layanan teknologi informasi adalah ....",
+    "answerOptions": [
+      {
+        "text": "teknologi informasi, manusia dan bisnis",
+        "isCorrect": false,
+        "rationale": "Bisnis adalah penerima manfaat atau konteks kebutuhan, bukan komponen pembentuk operasional layanan TI."
+      },
+      {
+        "text": "proses, perangkat keras dan perangkat lunak",
+        "isCorrect": false,
+        "rationale": "Opsi ini menghilangkan elemen manusia (people) yang merupakan komponen krusial penyedia layanan."
+      },
+      {
+        "text": "teknologi informasi, manusia dan proses",
+        "isCorrect": true,
+        "rationale": "Layanan teknologi informasi dibentuk oleh kombinasi terpadu dari tiga pilar utama: manusia (people), proses (process), dan teknologi informasi (technology)."
+      },
+      {
+        "text": "manusia, proses dan prosedur",
+        "isCorrect": false,
+        "rationale": "Opsi ini tidak mencantumkan komponen teknologi informasi."
+      }
+    ]
+  },
+  {
+    "questionNumber": 74,
+    "question": "Berikut merupakan bagian dari siklus layanan teknologi informasi, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "peningkatan layanan",
+        "isCorrect": false,
+        "rationale": "Peningkatan layanan berkelanjutan (Continual Service Improvement) merupakan salah satu tahap dalam siklus layanan ITIL."
+      },
+      {
+        "text": "desain layanan",
+        "isCorrect": false,
+        "rationale": "Desain layanan (Service Design) adalah tahap kedua dalam siklus layanan ITIL."
+      },
+      {
+        "text": "operasi layanan",
+        "isCorrect": false,
+        "rationale": "Operasi layanan (Service Operation) adalah tahap keempat dalam siklus layanan ITIL."
+      },
+      {
+        "text": "penghapusan layanan",
+        "isCorrect": true,
+        "rationale": "Lima tahap inti dalam siklus hidup layanan ITIL adalah Strategi Layanan, Desain Layanan, Transisi Layanan, Operasi Layanan, dan Peningkatan Layanan Berkelanjutan; penghapusan layanan bukan nama tahap utama siklus tersebut."
+      }
+    ]
+  },
+  {
+    "questionNumber": 75,
+    "question": "Sesuatu yang diperoleh pengguna dari layanan adalah ....",
+    "answerOptions": [
+      {
+        "text": "Utility",
+        "isCorrect": false,
+        "rationale": "Utility (kegunaan/fit for purpose) hanyalah salah satu dari dua komponen pembentuk nilai layanan."
+      },
+      {
+        "text": "Warranty",
+        "isCorrect": false,
+        "rationale": "Warranty (jaminan/fit for use) adalah komponen kedua pembentuk nilai layanan."
+      },
+      {
+        "text": "Jaminan",
+        "isCorrect": false,
+        "rationale": "Jaminan adalah terjemahan dari warranty yang melengkapi utility dalam membentuk nilai."
+      },
+      {
+        "text": "semua jawaban benar",
+        "isCorrect": true,
+        "rationale": "Nilai (value) yang diperoleh pelanggan dari suatu layanan TI merupakan gabungan dari Utility (kegunaan) dan Warranty (jaminan)."
+      }
+    ]
+  },
+  {
+    "questionNumber": 76,
+    "question": "Manfaat dari utility dapat berupa ....",
+    "answerOptions": [
+      {
+        "text": "mengurangi keterbatasan",
+        "isCorrect": true,
+        "rationale": "Dalam konsep ITIL, utility (fit for purpose) menciptakan nilai dengan cara meningkatkan kinerja (performance supported) atau menghilangkan/mengurangi keterbatasan (constraints removed) bagi pengguna."
+      },
+      {
+        "text": "penurunan warranty",
+        "isCorrect": false,
+        "rationale": "Penurunan jaminan (warranty) justru mengurangi nilai layanan bagi pelanggan."
+      },
+      {
+        "text": "peningkatan constraint",
+        "isCorrect": false,
+        "rationale": "Utility bertujuan menghilangkan hambatan/keterbatasan (removing constraints), bukan meningkatkannya."
+      },
+      {
+        "text": "jawaban A, B, dan C salah",
+        "isCorrect": false,
+        "rationale": "Opsi A (mengurangi keterbatasan) merupakan manfaat langsung dari utility."
+      }
+    ]
+  },
+  {
+    "questionNumber": 77,
+    "question": "Memastikan tersedianya alternatif sistem lain yang dapat digunakan ketika sistem utama bermasalah sehingga pengguna tetap dapat memanfaatkan layanan merupakan aspek ....",
+    "answerOptions": [
+      {
+        "text": "Availability",
+        "isCorrect": false,
+        "rationale": "Availability (ketersediaan) memastikan layanan dapat diakses dan digunakan pada waktu yang disepakati dalam kondisi operasional normal."
+      },
+      {
+        "text": "Continuity",
+        "isCorrect": true,
+        "rationale": "Continuity (kontinuitas/kesinambungan) memastikan penyedia layanan memiliki sistem cadangan/alternatif untuk memulihkan dan melanjutkan layanan saat terjadi gangguan besar atau bencana."
+      },
+      {
+        "text": "Capacity",
+        "isCorrect": false,
+        "rationale": "Capacity (kapasitas) memastikan sumber daya layanan mencukupi untuk memenuhi beban kerja pengguna secara tepat waktu."
+      },
+      {
+        "text": "Security",
+        "isCorrect": false,
+        "rationale": "Security (keamanan) memastikan kerahasiaan, integritas, dan ketersediaan data layanan terlindungi dari ancaman."
+      }
+    ]
+  },
+  {
+    "questionNumber": 78,
+    "question": "Layanan berikut yang tidak termasuk layanan cloud adalah ....",
+    "answerOptions": [
+      {
+        "text": "Infrastructure as a service",
+        "isCorrect": false,
+        "rationale": "Infrastructure as a Service (IaaS) adalah model layanan dasar komputasi awan."
+      },
+      {
+        "text": "Platform as a service",
+        "isCorrect": false,
+        "rationale": "Platform as a Service (PaaS) adalah model layanan cloud untuk pengembangan dan penyebaran aplikasi."
+      },
+      {
+        "text": "Software as a service",
+        "isCorrect": false,
+        "rationale": "Software as a Service (SaaS) adalah model layanan aplikasi siap pakai berbasis cloud."
+      },
+      {
+        "text": "Managed service",
+        "isCorrect": true,
+        "rationale": "Managed service adalah model alih daya pengelolaan operasional TI secara umum, bukan termasuk dalam tiga model layanan utama cloud computing (IaaS, PaaS, SaaS)."
+      }
+    ]
+  },
+  {
+    "questionNumber": 79,
+    "question": "Yang harus dimiliki penyedia layanan agar dapat menciptakan nilai adalah ....",
+    "answerOptions": [
+      {
+        "text": "Resource",
+        "isCorrect": false,
+        "rationale": "Resource (sumber daya) hanyalah salah satu dari dua jenis aset layanan (service assets) yang dibutuhkan."
+      },
+      {
+        "text": "Service asset",
+        "isCorrect": true,
+        "rationale": "Penyedia layanan harus memiliki dan mengelola Service Assets (yang terdiri atas Resources dan Capabilities) untuk menciptakan nilai bagi pelanggan melalui layanan."
+      },
+      {
+        "text": "Capability",
+        "isCorrect": false,
+        "rationale": "Capability (kapabilitas) adalah salah satu komponen dari service asset yang bekerja bersama resource."
+      },
+      {
+        "text": "jawaban A, B, dan C salah",
+        "isCorrect": false,
+        "rationale": "Opsi B (Service asset) mencakup baik resource maupun capability."
+      }
+    ]
+  },
+  {
+    "questionNumber": 80,
+    "question": "Empat aspek dari warranty adalah ....",
+    "answerOptions": [
+      {
+        "text": "ketersediaan, kuantitas, keamanan dan kontinuitas",
+        "isCorrect": false,
+        "rationale": "Aspek yang tepat adalah kapasitas (capacity), bukan kuantitas."
+      },
+      {
+        "text": "keamanan, kapasitas, kuantitas dan ketersediaan.",
+        "isCorrect": false,
+        "rationale": "Opsi ini mencantumkan kuantitas dan menghilangkan aspek kontinuitas (continuity)."
+      },
+      {
+        "text": "kontinuitas, kapasitas, kualitas, ketersediaan.",
+        "isCorrect": false,
+        "rationale": "Opsi ini mencantumkan kualitas dan menghilangkan aspek keamanan (security)."
+      },
+      {
+        "text": "ketersediaan, kapasitas, keamanan dan kontinuitas",
+        "isCorrect": true,
+        "rationale": "Dalam ITIL, warranty (jaminan bahwa layanan fit for use) ditentukan oleh empat aspek utama: Availability (ketersediaan), Capacity (kapasitas), Continuity (kontinuitas), dan Security (keamanan)."
+      }
+    ]
+  },
+  {
+    "questionNumber": 81,
+    "question": "Berikut merupakan perangkat lunak untuk membuat virtual machine, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "V-Sphere",
+        "isCorrect": false,
+        "rationale": "VMware vSphere adalah platform virtualisasi kelas enterprise untuk membuat dan mengelola mesin virtual."
+      },
+      {
+        "text": "Hyper-V",
+        "isCorrect": false,
+        "rationale": "Microsoft Hyper-V adalah perangkat lunak hypervisor untuk membuat dan menjalankan virtual machine."
+      },
+      {
+        "text": "Hypertext -V",
+        "isCorrect": true,
+        "rationale": "Hypertext-V bukan perangkat lunak virtualisasi; istilah yang benar untuk produk virtualisasi Microsoft adalah Hyper-V."
+      },
+      {
+        "text": "Proxmox",
+        "isCorrect": false,
+        "rationale": "Proxmox Virtual Environment (VE) adalah platform manajemen virtualisasi server berbasis open source."
+      }
+    ]
+  },
+  {
+    "questionNumber": 82,
+    "question": "Jenis koneksi yang didukung pada VMWare adalah ....",
+    "answerOptions": [
+      {
+        "text": "Port AddressTranslation",
+        "isCorrect": false,
+        "rationale": "Port Address Translation (PAT) adalah teknik translasi port pada router jaringan, bukan nama mode koneksi adaptor virtual pada VMware."
+      },
+      {
+        "text": "Network Adapter Translation",
+        "isCorrect": false,
+        "rationale": "Kepanjangan yang benar dari NAT adalah Network Address Translation, bukan Network Adapter Translation."
+      },
+      {
+        "text": "Network Address Translation",
+        "isCorrect": true,
+        "rationale": "VMware menyediakan tiga mode koneksi adaptor jaringan virtual: Bridged, Host-Only, dan Network Address Translation (NAT)."
+      },
+      {
+        "text": "A, B, dan C salah",
+        "isCorrect": false,
+        "rationale": "Opsi C (Network Address Translation) merupakan salah satu jenis koneksi resmi pada VMware."
+      }
+    ]
+  },
+  {
+    "questionNumber": 83,
+    "question": "Jenis koneksi jaringan ini digunakan jika hanya mengijinkan guest hanya dapat terhubung dengan guest lainnya dan dengan komputer host saja adalah ....",
+    "answerOptions": [
+      {
+        "text": "bridge",
+        "isCorrect": false,
+        "rationale": "Koneksi Bridged menghubungkan mesin virtual langsung ke jaringan fisik sehingga dapat berkomunikasi dengan perangkat lain di luar host."
+      },
+      {
+        "text": "host only",
+        "isCorrect": true,
+        "rationale": "Host-Only network connection menciptakan jaringan privat yang terisolasi sehingga mesin virtual (guest) hanya dapat berkomunikasi dengan sesama guest dan komputer host."
+      },
+      {
+        "text": "NAT",
+        "isCorrect": false,
+        "rationale": "Koneksi NAT mengizinkan guest mengakses jaringan luar/internet menggunakan alamat IP milik komputer host."
+      },
+      {
+        "text": "A, B, dan C tidak ada yang benar",
+        "isCorrect": false,
+        "rationale": "Opsi B (host only) adalah jawaban yang tepat sesuai penjelasan modul."
+      }
+    ]
+  },
+  {
+    "questionNumber": 84,
+    "question": "Jenis koneksi yang mengharuskan alamat guest berbeda network address-nya dengan Host adalah ....",
+    "answerOptions": [
+      {
+        "text": "bridge",
+        "isCorrect": false,
+        "rationale": "Pada mode Bridged, mesin guest berada pada segmen jaringan fisik yang sama dengan host sehingga memiliki network address yang sama."
+      },
+      {
+        "text": "host only",
+        "isCorrect": false,
+        "rationale": "Mode Host-Only menggunakan adaptor jaringan virtual terpisah dengan subnet privat sendiri, namun dalam opsi ini NAT secara khusus menerjemahkan subnet virtual guest ke IP fisik host."
+      },
+      {
+        "text": "NAT",
+        "isCorrect": true,
+        "rationale": "Pada koneksi Network Address Translation (NAT), VMware membuat jaringan virtual tersendiri dengan network address yang berbeda dari jaringan fisik host, lalu menerjemahkan IP guest ke IP host saat keluar jaringan."
+      },
+      {
+        "text": "A, B, dan C benar",
+        "isCorrect": false,
+        "rationale": "Mode Bridged menggunakan network address yang sama dengan komputer host, sehingga tidak semuanya benar."
+      }
+    ]
+  },
+  {
+    "questionNumber": 85,
+    "question": "Jenis koneksi yang mengharuskan alamat guest sama network address nya dengan Host adalah ....",
+    "answerOptions": [
+      {
+        "text": "bridge",
+        "isCorrect": true,
+        "rationale": "Pada mode Bridged, mesin virtual (guest) terhubung langsung ke kartu jaringan fisik host sehingga dianggap setara dengan komputer fisik di jaringan lokal dan menggunakan network address yang sama dengan host."
+      },
+      {
+        "text": "host only",
+        "isCorrect": false,
+        "rationale": "Mode Host-Only menggunakan subnet jaringan virtual privat yang terpisah dari jaringan utama host."
+      },
+      {
+        "text": "NAT",
+        "isCorrect": false,
+        "rationale": "Mode NAT menggunakan subnet internal virtual yang berbeda dari network address fisik komputer host."
+      },
+      {
+        "text": "A dan B",
+        "isCorrect": false,
+        "rationale": "Hanya koneksi Bridged yang menyamakan network address mesin guest dengan jaringan fisik host."
+      }
+    ]
+  },
+  {
+    "questionNumber": 86,
+    "question": "Virtualisasi server memiliki keuntungan berikut, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "meminimalisasi kebutuhan ruangan untuk menyimpan server",
+        "isCorrect": false,
+        "rationale": "Konsolidasi banyak server virtual ke dalam satu server fisik secara signifikan menghemat ruang fisik pusat data."
+      },
+      {
+        "text": "mengurangi kebutuhan spesifikasi perangkat keras",
+        "isCorrect": true,
+        "rationale": "Sebaliknya, server fisik induk (host) yang menjalankan banyak mesin virtual justru membutuhkan spesifikasi perangkat keras (CPU, RAM, dan penyimpanan) yang lebih tinggi."
+      },
+      {
+        "text": "mengurangi kuantitas server secara fisik",
+        "isCorrect": false,
+        "rationale": "Pengurangan jumlah perangkat keras server fisik adalah manfaat utama dari virtualisasi server."
+      },
+      {
+        "text": "tidak ada jawaban yang benar",
+        "isCorrect": false,
+        "rationale": "Opsi B merupakan pernyataan yang salah mengenai keuntungan virtualisasi server."
+      }
+    ]
+  },
+  {
+    "questionNumber": 87,
+    "question": "Kekurangan virtualisasi server adalah ....",
+    "answerOptions": [
+      {
+        "text": "memerlukan ruangan yang lebih besar untuk menyimpan server",
+        "isCorrect": false,
+        "rationale": "Virtualisasi justru mengurangi jumlah server fisik sehingga menghemat ruangan."
+      },
+      {
+        "text": "memerlukan kebutuhan spesifikasi perangkat keras yang lebih tinggi",
+        "isCorrect": true,
+        "rationale": "Karena satu komputer induk (host) harus menopang beban kerja beberapa sistem operasi dan aplikasi virtual sekaligus, dibutuhkan spesifikasi perangkat keras yang tinggi dan mahal."
+      },
+      {
+        "text": "mengurangi kuantitas server secara fisik",
+        "isCorrect": false,
+        "rationale": "Pengurangan jumlah server fisik merupakan keuntungan, bukan kekurangan virtualisasi."
+      },
+      {
+        "text": "tidak ada jawaban yang benar",
+        "isCorrect": false,
+        "rationale": "Opsi B adalah kekurangan utama dalam penerapan virtualisasi server."
+      }
+    ]
+  },
+  {
+    "questionNumber": 88,
+    "question": "Berikut merupakan perangkat lunak virtualisasi personal desktop, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "VMware workstation Pro",
+        "isCorrect": false,
+        "rationale": "VMware Workstation Pro adalah perangkat lunak hypervisor tipe 2 untuk pengguna desktop/PC."
+      },
+      {
+        "text": "VMware workstation Player",
+        "isCorrect": false,
+        "rationale": "VMware Workstation Player adalah aplikasi virtualisasi untuk menjalankan mesin virtual di komputer desktop."
+      },
+      {
+        "text": "VSphere",
+        "isCorrect": true,
+        "rationale": "VMware vSphere adalah platform virtualisasi kelas enterprise yang dirancang untuk mengelola server dan infrastruktur data center, bukan untuk personal desktop."
+      },
+      {
+        "text": "virtual box",
+        "isCorrect": false,
+        "rationale": "Oracle VM VirtualBox adalah perangkat lunak virtualisasi open source untuk komputer desktop."
+      }
+    ]
+  },
+  {
+    "questionNumber": 89,
+    "question": "Berikut merupakan perangkat lunak virtualisasi server data center adalah ....",
+    "answerOptions": [
+      {
+        "text": "vCloud",
+        "isCorrect": false,
+        "rationale": "VMware vCloud adalah solusi virtualisasi dan komputasi awan untuk data center, namun karena opsi B dan C juga benar, maka pilihan paling tepat adalah D."
+      },
+      {
+        "text": "Hyper-V",
+        "isCorrect": false,
+        "rationale": "Microsoft Hyper-V digunakan secara luas untuk virtualisasi server di lingkungan data center."
+      },
+      {
+        "text": "Proxmox",
+        "isCorrect": false,
+        "rationale": "Proxmox VE adalah platform virtualisasi server berbasis hypervisor bare-metal untuk data center."
+      },
+      {
+        "text": "A, B, dan C benar",
+        "isCorrect": true,
+        "rationale": "Ketiga platform tersebut (VMware vCloud/vSphere, Microsoft Hyper-V, dan Proxmox) merupakan perangkat lunak virtualisasi untuk server dan data center."
+      }
+    ]
+  },
+  {
+    "questionNumber": 90,
+    "question": "Berikut merupakan fungsi dari hypervisor, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "mengelola sumber daya virtual machine",
+        "isCorrect": false,
+        "rationale": "Hypervisor bertugas mengalokasikan dan mengelola CPU, memori, dan penyimpanan bagi setiap mesin virtual."
+      },
+      {
+        "text": "mengatur beberapa sistem operasi untuk berjalan bersamaan pada suatu host",
+        "isCorrect": false,
+        "rationale": "Hypervisor memungkinkan beberapa sistem operasi tamu (guest OS) berjalan secara paralel dan terisolasi di atas satu mesin fisik."
+      },
+      {
+        "text": "menjalankan dan mengatur virtual machine",
+        "isCorrect": false,
+        "rationale": "Membuat, menjalankan, menjeda, dan mengatur siklus hidup virtual machine adalah fungsi utama hypervisor."
+      },
+      {
+        "text": "tidak ada jawaban yang benar",
+        "isCorrect": true,
+        "rationale": "Pernyataan A, B, dan C semuanya merupakan fungsi utama dari hypervisor, sehingga tidak ada pernyataan yang salah."
+      }
+    ]
+  },
+  {
+    "questionNumber": 91,
+    "question": "Berikut ini, yang perlu diperhatikan pada tahap perencanaan dan persiapan instalasi sistem operasi adalah ....",
+    "answerOptions": [
+      {
+        "text": "spesifikasi dan kompatibilitas perangkat keras",
+        "isCorrect": false,
+        "rationale": "Memastikan perangkat keras memenuhi syarat minimum sistem operasi adalah hal penting, namun opsi B dan D juga termasuk persiapan instalasi."
+      },
+      {
+        "text": "ketersediaan source file sistem operasi",
+        "isCorrect": false,
+        "rationale": "Menyiapkan berkas instalasi (ISO/DVD/USB bootable) adalah langkah wajib, sama pentingnya dengan opsi A dan D."
+      },
+      {
+        "text": "semua benar",
+        "isCorrect": true,
+        "rationale": "Tahap perencanaan dan persiapan instalasi sistem operasi mencakup pengecekan spesifikasi perangkat keras, ketersediaan file instalasi (source file), serta penentuan metode instalasi yang akan digunakan."
+      },
+      {
+        "text": "metode instalasi sistem operasi",
+        "isCorrect": false,
+        "rationale": "Pemilihan metode instalasi (clean install, upgrade, multiboot, atau virtual) juga merupakan bagian dari tahap persiapan."
+      }
+    ]
+  },
+  {
+    "questionNumber": 92,
+    "question": "Yang tidak termasuk perangkat lunak sistem operasi adalah ....",
+    "answerOptions": [
+      {
+        "text": "Free BSD",
+        "isCorrect": false,
+        "rationale": "FreeBSD adalah sistem operasi bebas dan sumber terbuka turunan Unix."
+      },
+      {
+        "text": "UNIX",
+        "isCorrect": false,
+        "rationale": "UNIX adalah sistem operasi multitasking dan multiuser yang menjadi fondasi banyak sistem operasi modern."
+      },
+      {
+        "text": "DOS",
+        "isCorrect": false,
+        "rationale": "DOS (Disk Operating System) adalah sistem operasi berbasis antarmuka baris perintah."
+      },
+      {
+        "text": "Bind",
+        "isCorrect": true,
+        "rationale": "BIND (Berkeley Internet Name Domain) adalah perangkat lunak aplikasi layanan server DNS (Domain Name System), bukan sistem operasi."
+      }
+    ]
+  },
+  {
+    "questionNumber": 93,
+    "question": "Sistem yang berfungsi untuk memasangkan alamat IP secara otomatis adalah ....",
+    "answerOptions": [
+      {
+        "text": "DNS",
+        "isCorrect": false,
+        "rationale": "DNS (Domain Name System) berfungsi menerjemahkan nama domain menjadi alamat IP atau sebaliknya."
+      },
+      {
+        "text": "HTTP",
+        "isCorrect": false,
+        "rationale": "HTTP (Hypertext Transfer Protocol) adalah protokol komunikasi untuk mentransfer dokumen hiperteks pada World Wide Web."
+      },
+      {
+        "text": "DHCP",
+        "isCorrect": true,
+        "rationale": "DHCP (Dynamic Host Configuration Protocol) adalah layanan jaringan yang secara otomatis mendistribusikan dan memasangkan alamat IP beserta parameter jaringan lainnya kepada perangkat klien."
+      },
+      {
+        "text": "FTP",
+        "isCorrect": false,
+        "rationale": "FTP (File Transfer Protocol) adalah protokol untuk mentransfer berkas antar komputer melalui jaringan."
+      }
+    ]
+  },
+  {
+    "questionNumber": 94,
+    "question": "Peran dari perintah nano pada sistem operasi Ubuntu adalah ....",
+    "answerOptions": [
+      {
+        "text": "text editor",
+        "isCorrect": true,
+        "rationale": "GNU nano adalah aplikasi penyunting teks (text editor) berbasis baris perintah (CLI) yang digunakan untuk membuat atau mengubah isi file konfigurasi di Linux/Ubuntu."
+      },
+      {
+        "text": "menyimpan konfigurasi",
+        "isCorrect": false,
+        "rationale": "Penyimpanan file adalah salah satu fitur di dalam editor, bukan peran utama dari program nano itu sendiri."
+      },
+      {
+        "text": "mengatur cara kerja Ubuntu",
+        "isCorrect": false,
+        "rationale": "Cara kerja sistem operasi diatur oleh kernel dan manajer layanan (systemd/init), bukan perintah nano."
+      },
+      {
+        "text": "menerjemahkan nama domain ke alamat IP",
+        "isCorrect": false,
+        "rationale": "Penerjemahan nama domain ke alamat IP adalah fungsi dari server DNS (seperti BIND9)."
+      }
+    ]
+  },
+  {
+    "questionNumber": 95,
+    "question": "Untuk memverifikasi alamat IP yang terpasang pada suatu interface di sistem operasi Ubuntu adalah ....",
+    "answerOptions": [
+      {
+        "text": "ipconfig",
+        "isCorrect": false,
+        "rationale": "Perintah 'ipconfig' digunakan pada sistem operasi Windows untuk melihat konfigurasi jaringan."
+      },
+      {
+        "text": "ifconfig",
+        "isCorrect": true,
+        "rationale": "Perintah 'ifconfig' (interface configuration) digunakan pada sistem operasi berbasis Unix/Linux (seperti Ubuntu) untuk menampilkan dan memverifikasi konfigurasi alamat IP pada setiap antarmuka jaringan."
+      },
+      {
+        "text": "nano",
+        "isCorrect": false,
+        "rationale": "Perintah 'nano' adalah text editor untuk menyunting berkas teks."
+      },
+      {
+        "text": "get-app",
+        "isCorrect": false,
+        "rationale": "Tidak ada perintah 'get-app' untuk memeriksa alamat IP di Ubuntu (manajemen paket menggunakan 'apt-get')."
+      }
+    ]
+  },
+  {
+    "questionNumber": 96,
+    "question": "Fungsi Domain Name System adalah ....",
+    "answerOptions": [
+      {
+        "text": "menyediakan konten website",
+        "isCorrect": false,
+        "rationale": "Penyediaan konten situs web dilakukan oleh perangkat lunak Web Server (seperti Apache atau Nginx)."
+      },
+      {
+        "text": "menyediakan mekanisme pemasangan alamat IP secara otomatis",
+        "isCorrect": false,
+        "rationale": "Pemasangan alamat IP secara otomatis merupakan fungsi dari DHCP Server."
+      },
+      {
+        "text": "menerjemahkan nama domain ke alamat IP",
+        "isCorrect": true,
+        "rationale": "DNS (Domain Name System) berfungsi menerjemahkan nama domain yang mudah diingat manusia (seperti ut.ac.id) menjadi alamat IP numerik yang dipahami komputer."
+      },
+      {
+        "text": "menyediakan mekanisme upload dan download file",
+        "isCorrect": false,
+        "rationale": "Mekanisme unggah dan unduh berkas disediakan oleh layanan FTP Server."
+      }
+    ]
+  },
+  {
+    "questionNumber": 97,
+    "question": "Perintah yang digunakan untuk menonaktifkan service DHCP pada sistem operasi Ubuntu adalah ....",
+    "answerOptions": [
+      {
+        "text": "/etc/init.d/isc-dhcp-server start",
+        "isCorrect": false,
+        "rationale": "Parameter 'start' digunakan untuk menjalankan atau mengaktifkan layanan DHCP."
+      },
+      {
+        "text": "/etc/dhcp/isc-dhcp-server stop",
+        "isCorrect": false,
+        "rationale": "Direktori '/etc/dhcp/' berisi berkas konfigurasi DHCP, bukan skrip kontrol daemon layanan."
+      },
+      {
+        "text": "/etc/init.d/isc-dhcp-server stop",
+        "isCorrect": true,
+        "rationale": "Skrip inisialisasi layanan di Ubuntu terletak pada direktori '/etc/init.d/', dan argumen 'stop' digunakan untuk menghentikan atau menonaktifkan layanan isc-dhcp-server."
+      },
+      {
+        "text": "tidak ada jawaban yang benar",
+        "isCorrect": false,
+        "rationale": "Opsi C adalah sintaks perintah yang benar untuk menghentikan layanan DHCP pada skrip init Ubuntu."
+      }
+    ]
+  },
+  {
+    "questionNumber": 98,
+    "question": "Berikut merupakan tujuan dan fungsi perintah nano /etc/bind/named.conf.default-zones, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "mendefinisikan zone",
+        "isCorrect": false,
+        "rationale": "Berkas 'named.conf.default-zones' digunakan untuk mendefinisikan zona forward dan reverse pada konfigurasi BIND9."
+      },
+      {
+        "text": "mengedit file named.conf.default-zones",
+        "isCorrect": false,
+        "rationale": "Perintah 'nano' membuka berkas 'named.conf.default-zones' agar dapat disunting."
+      },
+      {
+        "text": "mendefinisikan nama file forward dan reverse lookup zone",
+        "isCorrect": false,
+        "rationale": "Di dalam berkas tersebut ditentukan nama dan lokasi file database untuk forward zone maupun reverse lookup zone."
+      },
+      {
+        "text": "mengaktifkan layanan DNS",
+        "isCorrect": true,
+        "rationale": "Perintah 'nano' hanya menyunting berkas konfigurasi; pengaktifan atau restart layanan DNS dilakukan menggunakan perintah '/etc/init.d/bind9 restart' atau 'systemctl restart bind9'."
+      }
+    ]
+  },
+  {
+    "questionNumber": 99,
+    "question": "Salah satu nama file default yang diakses oleh HTTP Request adalah ....",
+    "answerOptions": [
+      {
+        "text": "UT.ac.id",
+        "isCorrect": false,
+        "rationale": "UT.ac.id adalah nama domain situs web, bukan nama berkas halaman web default."
+      },
+      {
+        "text": "Index.html",
+        "isCorrect": true,
+        "rationale": "Index.html (atau index.html / index.php) adalah nama berkas halaman utama standar (default document) yang pertama kali dicari dan disajikan oleh web server saat menerima permintaan HTTP ke direktori root."
+      },
+      {
+        "text": "www",
+        "isCorrect": false,
+        "rationale": "www adalah subdomain umum atau nama direktori induk (/var/www/html), bukan nama file HTML default."
+      },
+      {
+        "text": "test.html",
+        "isCorrect": false,
+        "rationale": "test.html hanyalah contoh penamaan file biasa yang tidak diatur sebagai halaman indeks bawaan server."
+      }
+    ]
+  },
+  {
+    "questionNumber": 100,
+    "question": "Berikut merupakan perangkat lunak server web, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "Microsoft IIS",
+        "isCorrect": false,
+        "rationale": "Microsoft IIS (Internet Information Services) adalah perangkat lunak web server resmi untuk sistem operasi Windows Server."
+      },
+      {
+        "text": "Apache",
+        "isCorrect": false,
+        "rationale": "Apache HTTP Server adalah salah satu perangkat lunak web server open source paling populer di dunia."
+      },
+      {
+        "text": "XAMPP",
+        "isCorrect": false,
+        "rationale": "XAMPP merupakan paket distribusi bundel yang di dalamnya memuat perangkat lunak server web Apache."
+      },
+      {
+        "text": "PosGre",
+        "isCorrect": true,
+        "rationale": "PosGre (PostgreSQL) adalah sistem manajemen basis data relasional (RDBMS), bukan perangkat lunak server web."
+      }
+    ]
+  },
+  {
+    "questionNumber": 101,
+    "question": "Manfaat dari penerapan tata kelola teknologi informasi, adalah ....",
+    "answerOptions": [
+      {
+        "text": "mengatur penggunaan teknologi informasi yang selaras dengan organisasi",
+        "isCorrect": true,
+        "rationale": "Tata kelola TI (IT Governance) bertujuan memastikan penggunaan teknologi informasi selaras dengan tujuan, strategi, dan nilai bisnis organisasi."
+      },
+      {
+        "text": "mengatur penggunaan teknologi informasi dan tidak perlu selaras dengan organisasi",
+        "isCorrect": false,
+        "rationale": "Penerapan TI yang tidak selaras dengan tujuan organisasi justru merupakan kegagalan tata kelola."
+      },
+      {
+        "text": "mengatur penggunaan teknologi informasi terpisah dengan organisasi",
+        "isCorrect": false,
+        "rationale": "Tata kelola TI mengintegrasikan keputusan TI dengan tata kelola perusahaan secara menyeluruh, bukan memisahkannya."
+      },
+      {
+        "text": "jawaban A, B dan C salah",
+        "isCorrect": false,
+        "rationale": "Opsi A merupakan manfaat utama penerapan tata kelola teknologi informasi."
+      }
+    ]
+  },
+  {
+    "questionNumber": 102,
+    "question": "Berikut merupakan dampak yang dapat ditimbulkan terhadap organisasi jika tata kelola tidak berjalan secara efektif, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "tidak berpengaruh terhadap organisasi",
+        "isCorrect": true,
+        "rationale": "Tata kelola TI yang buruk pasti berdampak negatif terhadap kinerja organisasi, sehingga pernyataan bahwa hal tersebut tidak berpengaruh adalah salah."
+      },
+      {
+        "text": "menimbulkan kerugian bisnis",
+        "isCorrect": false,
+        "rationale": "Kegagalan tata kelola TI dapat menyebabkan kegagalan proyek dan kerugian finansial maupun reputasi bisnis."
+      },
+      {
+        "text": "biaya menjadi tidak efisien",
+        "isCorrect": false,
+        "rationale": "Tanpa tata kelola yang efektif, investasi dan pengeluaran TI menjadi boros serta tidak terkendali."
+      },
+      {
+        "text": "proses akan terganggu akibat kualitas manfaat TI yang rendah",
+        "isCorrect": false,
+        "rationale": "Kualitas layanan TI yang rendah akibat buruknya tata kelola akan menghambat kelancaran proses bisnis."
+      }
+    ]
+  },
+  {
+    "questionNumber": 103,
+    "question": "Berikut ini merupakan sumber daya teknologi informasi, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "aplikasi",
+        "isCorrect": false,
+        "rationale": "Aplikasi (sistem perangkat lunak) adalah salah satu sumber daya utama TI dalam kerangka kerja COBIT."
+      },
+      {
+        "text": "infrastruktur",
+        "isCorrect": false,
+        "rationale": "Infrastruktur (perangkat keras, sistem operasi, jaringan, dan fasilitas) adalah sumber daya inti TI."
+      },
+      {
+        "text": "manusia",
+        "isCorrect": false,
+        "rationale": "Manusia (personil dengan keahlian dan kompetensi TI) merupakan sumber daya penting dalam tata kelola TI."
+      },
+      {
+        "text": "risiko",
+        "isCorrect": true,
+        "rationale": "Risiko adalah faktor ketidakpastian yang harus dikelola melalui tata kelola TI, bukan termasuk kategori sumber daya TI (yang terdiri atas Aplikasi, Informasi, Infrastruktur, dan Manusia)."
+      }
+    ]
+  },
+  {
+    "questionNumber": 104,
+    "question": "Keuntungan yang diperoleh dengan menggunakan standar model tata kelola teknologi informasi adalah ....",
+    "answerOptions": [
+      {
+        "text": "stakeholder mempunyai dasar yang sama dalam melakukan pengelolaan teknologi informasi dan pengukurannya",
+        "isCorrect": false,
+        "rationale": "Pernyataan ini benar, namun karena opsi B dan D juga merupakan keuntungan valid dalam modul, maka opsi D paling menyeluruh."
+      },
+      {
+        "text": "penggunaan standar yang sudah ada dan mapan akan sangat efisien",
+        "isCorrect": false,
+        "rationale": "Pernyataan ini benar karena organisasi tidak perlu merancang kerangka tata kelola dari nol."
+      },
+      {
+        "text": "manajemen tidak dapat berbagi ide dan pengalaman antar organisasi melalui media informasi",
+        "isCorrect": false,
+        "rationale": "Pernyataan ini keliru karena penggunaan standar global justru memudahkan pertukaran praktik terbaik antarorganisasi."
+      },
+      {
+        "text": "standar menyediakan suatu kerangka kerja yang terstruktur yang mudah dipahami dan diikuti oleh manajemen",
+        "isCorrect": true,
+        "rationale": "Sesuai rincian poin pada modul, penggunaan standar tata kelola TI memberikan struktur kerangka kerja yang jelas, teruji, serta mudah dipahami dan diikuti oleh manajemen."
+      }
+    ]
+  },
+  {
+    "questionNumber": 105,
+    "question": "Berikut ini merupakan prinsip dasar tata kelola menurut standar COBIT, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "memenuhi kebutuhan stakeholder",
+        "isCorrect": false,
+        "rationale": "Meeting Stakeholder Needs adalah prinsip pertama dalam COBIT 5."
+      },
+      {
+        "text": "menggunakan pendekatan secara menyeluruh",
+        "isCorrect": false,
+        "rationale": "Applying a Single, Integrated Framework dan Enabling a Holistic Approach merupakan prinsip inti COBIT."
+      },
+      {
+        "text": "memberikan solusi teknologi informasi sesuai dengan anggaran",
+        "isCorrect": true,
+        "rationale": "Lima prinsip dasar COBIT 5 adalah: (1) Memenuhi kebutuhan stakeholder, (2) Meliputi seluruh kegiatan perusahaan (end-to-end), (3) Menerapkan satu kerangka kerja terpadu, (4) Menggunakan pendekatan menyeluruh (holistic), dan (5) Memisahkan tata kelola dari manajemen. Opsi C bukan salah satu dari lima prinsip tersebut."
+      },
+      {
+        "text": "meliputi seluruh kegiatan perusahaan",
+        "isCorrect": false,
+        "rationale": "Covering the Enterprise End-to-End adalah prinsip kedua dalam standar COBIT."
+      }
+    ]
+  },
+  {
+    "questionNumber": 106,
+    "question": "Berikut ini yang merupakan model standar tata kelola teknologi informasi, adalah ....",
+    "answerOptions": [
+      {
+        "text": "COBIT, ITIL, ISO 9001",
+        "isCorrect": false,
+        "rationale": "ISO 9001 adalah standar sistem manajemen mutu secara umum, bukan standar tata kelola teknologi informasi."
+      },
+      {
+        "text": "ISO 38500, ITIL, COBIT",
+        "isCorrect": true,
+        "rationale": "Sesuai rangkuman modul, standar model tata kelola dan manajemen layanan TI meliputi COBIT, ITIL, dan ISO/IEC 38500 (Corporate Governance of Information Technology)."
+      },
+      {
+        "text": "ISO 14000, ITIL, COBIT",
+        "isCorrect": false,
+        "rationale": "ISO 14000 adalah standar sistem manajemen lingkungan."
+      },
+      {
+        "text": "ISO 9001, ISO 38500, ISO 14000",
+        "isCorrect": false,
+        "rationale": "ISO 9001 dan ISO 14000 bukan standar tata kelola TI."
+      }
+    ]
+  },
+  {
+    "questionNumber": 107,
+    "question": "Komponen utama kerangka kerja ITIL V4 adalah ....",
+    "answerOptions": [
+      {
+        "text": "nilai, hasil, biaya, dan risiko",
+        "isCorrect": true,
+        "rationale": "Dalam konsep dasar ITIL 4, penciptaan nilai layanan berpusat pada empat elemen utama yaitu Nilai (Value), Hasil (Outcomes), Biaya (Costs), dan Risiko (Risks)."
+      },
+      {
+        "text": "nilai, hasil, biaya, dan manfaat",
+        "isCorrect": false,
+        "rationale": "Elemen keempat adalah risiko (risks), bukan manfaat."
+      },
+      {
+        "text": "biaya, nilai, risiko, dan layanan",
+        "isCorrect": false,
+        "rationale": "Elemen yang tepat dalam pasangan konsep nilai ITIL 4 adalah hasil (outcomes), bukan layanan."
+      },
+      {
+        "text": "biaya, nilai, manfaat, dan risiko",
+        "isCorrect": false,
+        "rationale": "Konsep ITIL 4 menekankan pada hasil (outcomes) yang dicapai pelanggan, bukan sekadar output atau manfaat umum."
+      }
+    ]
+  },
+  {
+    "questionNumber": 108,
+    "question": "Komponen-komponen ITIL V4 adalah ....",
+    "answerOptions": [
+      {
+        "text": "service value chain, practice, guiding principles",
+        "isCorrect": true,
+        "rationale": "Service Value System (SVS) dalam ITIL 4 terdiri dari lima komponen utama: Guiding Principles, Governance, Service Value Chain, Practices, dan Continual Improvement."
+      },
+      {
+        "text": "governance, continual improvement, service operation",
+        "isCorrect": false,
+        "rationale": "Service operation merupakan istilah tahapan siklus hidup pada ITIL v3, bukan komponen ITIL 4."
+      },
+      {
+        "text": "service value chain, service operation, practice",
+        "isCorrect": false,
+        "rationale": "Service operation berasal dari versi ITIL sebelumnya (v3)."
+      },
+      {
+        "text": "governance, continual improvement, service design",
+        "isCorrect": false,
+        "rationale": "Service design adalah istilah tahapan siklus hidup pada ITIL v3."
+      }
+    ]
+  },
+  {
+    "questionNumber": 109,
+    "question": "Faktor individual dan kolektif yang mempengaruhi sesuatu agar dapat berjalan atau bekerja adalah ....",
+    "answerOptions": [
+      {
+        "text": "reconaisance",
+        "isCorrect": false,
+        "rationale": "Reconnaissance adalah istilah pengintaian dalam keamanan informasi atau militer."
+      },
+      {
+        "text": "governance",
+        "isCorrect": false,
+        "rationale": "Governance adalah sistem tata kelola yang mengarahkan dan mengendalikan organisasi."
+      },
+      {
+        "text": "enabler",
+        "isCorrect": true,
+        "rationale": "Dalam kerangka kerja COBIT 5, enablers didefinisikan sebagai segala faktor yang secara individual maupun kolektif memengaruhi apakah sesuatu (tata kelola dan manajemen TI perusahaan) akan berjalan dengan baik."
+      },
+      {
+        "text": "trigger",
+        "isCorrect": false,
+        "rationale": "Trigger adalah pemicu dimulainya suatu peristiwa atau proses tertentu."
+      }
+    ]
+  },
+  {
+    "questionNumber": 110,
+    "question": "Yang termasuk ke dalam kategori enablers, yakni ....",
+    "answerOptions": [
+      {
+        "text": "sumber daya manusia, keahlian dan kompetensi",
+        "isCorrect": false,
+        "rationale": "People, Skills, and Competencies adalah salah satu dari tujuh kategori enablers COBIT 5, namun opsi B dan C juga benar."
+      },
+      {
+        "text": "prinsip, kebijakan dan kerangka kerja",
+        "isCorrect": false,
+        "rationale": "Principles, Policies, and Frameworks adalah kategori pertama dari tujuh enablers COBIT 5, namun opsi A dan C juga benar."
+      },
+      {
+        "text": "struktur organisasi",
+        "isCorrect": false,
+        "rationale": "Organizational Structures adalah kategori ketiga dari tujuh enablers COBIT 5, namun opsi A dan B juga benar."
+      },
+      {
+        "text": "jawab A, B, dan C benar",
+        "isCorrect": true,
+        "rationale": "Ketiga opsi tersebut (Prinsip/Kebijakan/Kerangka Kerja, Struktur Organisasi, serta Sumber Daya Manusia/Keahlian/Kompetensi) merupakan bagian dari tujuh kategori enablers dalam COBIT 5."
+      }
+    ]
+  },
+{
+    "questionNumber": 111,
+    "question": "Berikut ini merupakan aspek-aspek keamanan informasi, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "kerahasiaan",
+        "isCorrect": false,
+        "rationale": "Kerahasiaan (Confidentiality) adalah aspek utama keamanan informasi dalam segitiga CIA yang memastikan data hanya dapat diakses oleh pihak berwenang."
+      },
+      {
+        "text": "ketersediaan",
+        "isCorrect": false,
+        "rationale": "Ketersediaan (Availability) adalah aspek utama keamanan informasi yang menjamin sistem dan data dapat diakses saat dibutuhkan oleh pengguna sah."
+      },
+      {
+        "text": "integrity",
+        "isCorrect": false,
+        "rationale": "Integrity (integritas/keutuhan) adalah aspek keamanan informasi yang menjamin data tetap akurat, utuh, dan tidak diubah secara tidak sah."
+      },
+      {
+        "text": "fungsionalitas",
+        "isCorrect": true,
+        "rationale": "Fungsionalitas merupakan atribut kualitas perangkat lunak (software quality), bukan bagian dari pilar aspek keamanan informasi (Confidentiality, Integrity, Availability, Authentication, Non-repudiation)."
+      }
+    ]
+  },
+  {
+    "questionNumber": 112,
+    "question": "Aspek keamanan informasi yang berhubungan dengan suatu proses untuk melakukan validasi terhadap user credentials adalah ....",
+    "answerOptions": [
+      {
+        "text": "non repudiation",
+        "isCorrect": false,
+        "rationale": "Non-repudiation (nir-sangkal) menjamin bahwa pengirim atau penerima transaksi tidak dapat menyangkal telah melakukan aktivitas tersebut."
+      },
+      {
+        "text": "availability",
+        "isCorrect": false,
+        "rationale": "Availability menjamin ketersediaan akses terhadap informasi dan sistem bagi pengguna yang berhak."
+      },
+      {
+        "text": "integrity",
+        "isCorrect": false,
+        "rationale": "Integrity menjamin keaslian dan keutuhan data agar tidak dimodifikasi tanpa otorisasi."
+      },
+      {
+        "text": "authentication",
+        "isCorrect": true,
+        "rationale": "Authentication (autentikasi) adalah proses verifikasi dan validasi identitas pengguna menggunakan kredensial (user credentials) seperti username, kata sandi, atau token."
+      }
+    ]
+  },
+  {
+    "questionNumber": 113,
+    "question": "Sebutkan 3 komponen yang memberikan kontribusi risiko adalah ....",
+    "answerOptions": [
+      {
+        "text": "asset, ancaman, dan ketersediaan",
+        "isCorrect": false,
+        "rationale": "Ketersediaan adalah aspek keamanan informasi, bukan komponen pembentuk risiko."
+      },
+      {
+        "text": "ancaman, keutuhan, dan kelemahan",
+        "isCorrect": false,
+        "rationale": "Keutuhan (integrity) adalah aspek keamanan informasi, sedangkan komponen yang hilang di sini adalah aset."
+      },
+      {
+        "text": "asset, kelemahan, dan ancaman",
+        "isCorrect": true,
+        "rationale": "Risiko keamanan informasi muncul dari irisan tiga komponen utama, yaitu aset (assets) yang bernilai, kelemahan/kerentanan (vulnerabilities) pada sistem, dan ancaman (threats) yang mengeksploitasi kelemahan tersebut."
+      },
+      {
+        "text": "ancaman, asset, dan modifikasi",
+        "isCorrect": false,
+        "rationale": "Modifikasi adalah jenis serangan keamanan, bukan komponen dasar pembentuk risiko."
+      }
+    ]
+  },
+  {
+    "questionNumber": 114,
+    "question": "Sesuatu yang berpotensi untuk merusak sistem pengamanan yang telah diterapkan adalah ....",
+    "answerOptions": [
+      {
+        "text": "asset",
+        "isCorrect": false,
+        "rationale": "Asset adalah sumber daya, data, atau sistem berharga milik organisasi yang perlu dilindungi."
+      },
+      {
+        "text": "ancaman",
+        "isCorrect": true,
+        "rationale": "Ancaman (threat) adalah segala sesuatu (agen, peristiwa, atau tindakan) yang berpotensi mengeksploitasi kerentanan dan merusak atau membahayakan sistem pengamanan serta aset organisasi."
+      },
+      {
+        "text": "risiko",
+        "isCorrect": false,
+        "rationale": "Risiko adalah probabilitas atau tingkat kemungkinan terjadinya kerusakan/kerugian ketika ancaman berhasil memanfaatkan kelemahan."
+      },
+      {
+        "text": "perimeter",
+        "isCorrect": false,
+        "rationale": "Perimeter adalah batas terluar jaringan organisasi yang memisahkan jaringan internal yang aman dengan jaringan eksternal."
+      }
+    ]
+  },
+  {
+    "questionNumber": 115,
+    "question": "Berikut ini merupakan bentuk-bentuk serangan terhadap suatu target, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "Interception",
+        "isCorrect": false,
+        "rationale": "Interception adalah bentuk serangan terhadap kerahasiaan (confidentiality) berupa penyadapan informasi."
+      },
+      {
+        "text": "Fabrication",
+        "isCorrect": false,
+        "rationale": "Fabrication adalah bentuk serangan terhadap keaslian (authenticity) berupa penyisipan objek atau data palsu."
+      },
+      {
+        "text": "Modification",
+        "isCorrect": false,
+        "rationale": "Modification adalah bentuk serangan terhadap integritas (integrity) berupa pengubahan isi data."
+      },
+      {
+        "text": "Developing",
+        "isCorrect": true,
+        "rationale": "Developing bukan bentuk serangan keamanan; empat kategori serangan klasik menurut Stallings adalah Interruption, Interception, Modification, dan Fabrication."
+      }
+    ]
+  },
+  {
+    "questionNumber": 116,
+    "question": "Ancaman terhadap informasi yang dilakukan oleh orang yang tidak berwenang dengan cara menyisipkan objek palsu ke dalam sistem, adalah ....",
+    "answerOptions": [
+      {
+        "text": "Interception",
+        "isCorrect": false,
+        "rationale": "Interception adalah tindakan pihak tidak berwenang mendapatkan akses atau menyadap aset informasi."
+      },
+      {
+        "text": "Fabrication",
+        "isCorrect": true,
+        "rationale": "Fabrication adalah serangan di mana pihak tidak berwenang menyisipkan objek, pesan, atau rekaman palsu ke dalam sistem (misalnya spoofing atau injeksi transaksi palsu)."
+      },
+      {
+        "text": "Modification",
+        "isCorrect": false,
+        "rationale": "Modification adalah tindakan mengubah data atau informasi yang sudah ada tanpa hak akses yang sah."
+      },
+      {
+        "text": "Developing",
+        "isCorrect": false,
+        "rationale": "Developing bukan merupakan istilah jenis ancaman keamanan informasi."
+      }
+    ]
+  },
+  {
+    "questionNumber": 117,
+    "question": "Jenis serangan yang berupaya untuk meniadakan ketersediaan sistem dengan cara membuat sistem menjadi tidak bisa diakses adalah ....",
+    "answerOptions": [
+      {
+        "text": "Interception",
+        "isCorrect": false,
+        "rationale": "Interception menargetkan kerahasiaan data melalui penyadapan, bukan melumpuhkan ketersediaan sistem."
+      },
+      {
+        "text": "Fabrication",
+        "isCorrect": false,
+        "rationale": "Fabrication menargetkan keaslian sistem dengan menambahkan data palsu."
+      },
+      {
+        "text": "Denial of Service",
+        "isCorrect": true,
+        "rationale": "Denial of Service (DoS) adalah serangan yang membanjiri atau melumpuhkan sumber daya server/jaringan sehingga meniadakan ketersediaan (availability) layanan bagi pengguna sah."
+      },
+      {
+        "text": "Modification",
+        "isCorrect": false,
+        "rationale": "Modification menargetkan integritas data dengan mengubah isi informasi."
+      }
+    ]
+  },
+  {
+    "questionNumber": 118,
+    "question": "Teknik mencuri data atau informasi dengan cara melakukan pengintipan, pemantauan dan menganalisis trafik yang melalui media transmisi dari sumber ke tujuan adalah ....",
+    "answerOptions": [
+      {
+        "text": "Sniffing",
+        "isCorrect": true,
+        "rationale": "Sniffing (packet sniffing) adalah teknik menyadap, memantau, dan menangkap paket data yang melintas pada jaringan transmisi untuk mencuri informasi sensitif seperti kata sandi."
+      },
+      {
+        "text": "Web deface",
+        "isCorrect": false,
+        "rationale": "Web defacement adalah serangan yang mengubah tampilan halaman depan suatu situs web secara tidak sah."
+      },
+      {
+        "text": "Denial of Service",
+        "isCorrect": false,
+        "rationale": "Denial of Service bertujuan membuat layanan tidak dapat diakses, bukan mengintip lalu lintas data."
+      },
+      {
+        "text": "Jawaban A, B, dan C salah",
+        "isCorrect": false,
+        "rationale": "Opsi A (Sniffing) merupakan definisi yang tepat sesuai pernyataan soal."
+      }
+    ]
+  },
+  {
+    "questionNumber": 119,
+    "question": "Mengenali dan mencari informasi tentang target tanpa harus berhubungan secara langsung dengan target merupakan aktivitas yang dilakukan pada tahapan apa dalam metodologi serangan adalah ....",
+    "answerOptions": [
+      {
+        "text": "reconnaissance pasif",
+        "isCorrect": true,
+        "rationale": "Reconnaissance pasif (passive reconnaissance / footprinting) adalah tahap pengumpulan informasi mengenai target menggunakan sumber publik atau pihak ketiga tanpa berinteraksi langsung dengan sistem target."
+      },
+      {
+        "text": "reconnaissance aktif",
+        "isCorrect": false,
+        "rationale": "Reconnaissance aktif melibatkan interaksi langsung dengan sistem target (seperti port scanning atau ping sweep) untuk memetakan kerentanan."
+      },
+      {
+        "text": "reconnaissance reaktif",
+        "isCorrect": false,
+        "rationale": "Reconnaissance reaktif bukan merupakan klasifikasi standar dalam tahapan metodologi serangan siber."
+      },
+      {
+        "text": "jawaban A, B, dan C salah",
+        "isCorrect": false,
+        "rationale": "Opsi A (reconnaissance pasif) adalah jawaban yang tepat."
+      }
+    ]
+  },
+  {
+    "questionNumber": 120,
+    "question": "Penerapan teknologi IP security merupakan salah satu pengamanan pada lapisan defense in depth, yakni ....",
+    "answerOptions": [
+      {
+        "text": "Host",
+        "isCorrect": false,
+        "rationale": "Pengamanan lapisan Host mencakup antivirus, hardening sistem operasi, dan patch management pada perangkat akhir."
+      },
+      {
+        "text": "Network",
+        "isCorrect": true,
+        "rationale": "IP Security (IPSec) bekerja pada lapisan jaringan (Network layer) untuk mengamankan komunikasi paket IP melalui autentikasi dan enkripsi, sehingga termasuk dalam pengamanan lapisan Network pada konsep defense in depth."
+      },
+      {
+        "text": "Data",
+        "isCorrect": false,
+        "rationale": "Pengamanan lapisan Data mencakup enkripsi basis data, klasifikasi data, dan pencadangan (backup)."
+      },
+      {
+        "text": "Aplikasi",
+        "isCorrect": false,
+        "rationale": "Pengamanan lapisan Aplikasi berfokus pada validasi input, secure coding, dan Web Application Firewall (WAF)."
+      }
+    ]
+  }
+]
+
+    let totalBenar = 0;
+    let totalSalah = 0;
+    let answeredQuestions = new Set();
+
+    function acakArray(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function initSetup() {
+      const totalSoal = soalList.length;
+      document.getElementById('total-tersedia').textContent = totalSoal;
+
+      const inputMulai = document.getElementById('soal-mulai');
+      const inputAkhir = document.getElementById('soal-akhir');
+
+      if (totalSoal > 0) {
+        inputMulai.max = totalSoal;
+        inputAkhir.max = totalSoal;
+        inputAkhir.value = Math.min(20, totalSoal);
+      } else {
+        inputMulai.disabled = true;
+        inputAkhir.disabled = true;
+      }
+
+      const buttons = document.querySelectorAll('.btn-jumlah[data-jumlah]');
+      buttons.forEach(btn => {
+        const jumlah = parseInt(btn.getAttribute('data-jumlah'), 10);
+        if (jumlah > totalSoal) {
+          btn.disabled = true;
+        }
+      });
+
+      const btnSemua = document.getElementById('btn-semua');
+      if (totalSoal === 0) {
+        btnSemua.disabled = true;
+      } else {
+        btnSemua.textContent = `Semua Soal (${totalSoal})`;
+      }
+    }
+
+    function resetSkor() {
+      totalBenar = 0;
+      totalSalah = 0;
+      answeredQuestions.clear();
+      const panelTerlewat = document.getElementById('status-terlewat');
+      if (panelTerlewat) {
+        panelTerlewat.style.display = 'none';
+        panelTerlewat.innerHTML = '';
+      }
+      updateCounter();
+    }
+
+    function kembaliKeMenu() {
+      resetSkor();
+      document.getElementById('container').style.display = 'none';
+      document.getElementById('counter').style.display = 'none';
+      document.getElementById('setup-container').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function mulaiUjianRentang() {
+      const totalSoal = soalList.length;
+      const mulai = parseInt(document.getElementById('soal-mulai').value, 10);
+      const akhir = parseInt(document.getElementById('soal-akhir').value, 10);
+      const errorEl = document.getElementById('error-rentang');
+
+      if (isNaN(mulai) || isNaN(akhir) || mulai < 1 || akhir > totalSoal || mulai > akhir) {
+        errorEl.textContent = `Masukkan rentang nomor yang valid antara 1 sampai ${totalSoal}.`;
+        errorEl.style.display = 'block';
+        return;
+      }
+
+      errorEl.style.display = 'none';
+      resetSkor();
+
+      const isAcak = document.getElementById('checkbox-acak').checked;
+      
+      // Ambil irisan soal berdasarkan urutan asli (index mulai - 1 sampai akhir)
+      let soalTerpilih = soalList.slice(mulai - 1, akhir);
+
+      // Acak hanya di dalam rentang soal yang dipilih jika checkbox dicentang
+      if (isAcak) {
+        soalTerpilih = acakArray(soalTerpilih);
+      }
+
+      tampilkanHalamanSoal(soalTerpilih, isAcak);
+    }
+
+    function mulaiUjian(jumlah) {
+      resetSkor();
+      const isAcak = document.getElementById('checkbox-acak').checked;
+
+      let daftarSoal = isAcak ? acakArray(soalList) : [...soalList];
+      const soalTerpilih = jumlah === 'all' ? daftarSoal : daftarSoal.slice(0, jumlah);
+
+      tampilkanHalamanSoal(soalTerpilih, isAcak);
+    }
+
+    function tampilkanHalamanSoal(soalTerpilih, isAcak) {
+      document.getElementById('setup-container').style.display = 'none';
+      document.getElementById('container').style.display = 'block';
+      document.getElementById('counter').style.display = 'block';
+
+      renderSoal(soalTerpilih, isAcak);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateCounter() {
+      const totalTampil = document.querySelectorAll('#container .soal').length;
+      const sisa = Math.max(0, totalTampil - answeredQuestions.size);
+
+      document.getElementById('benar').textContent = totalBenar;
+      document.getElementById('salah').textContent = totalSalah;
+      const sisaEl = document.getElementById('sisa-soal');
+      if (sisaEl) {
+        sisaEl.textContent = sisa;
+      }
+    }
+
+    function lompatKeSoal(nomorUrut) {
+      const target = document.querySelector(`#container .soal[data-qnum="${nomorUrut}"]`);
+      if (!target) return;
+
+      const counterHeight = document.getElementById('counter').offsetHeight || 70;
+      const y = target.getBoundingClientRect().top + window.scrollY - 16;
+      window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+
+      document.querySelectorAll('#container .soal.sorot-terlewat').forEach(el => {
+        el.classList.remove('sorot-terlewat');
+      });
+      target.classList.add('sorot-terlewat');
+
+      setTimeout(() => {
+        target.classList.remove('sorot-terlewat');
+      }, 1800);
+    }
+
+    function tampilkanBelumDijawab() {
+      const panel = document.getElementById('status-terlewat');
+      const semuaSoal = Array.from(document.querySelectorAll('#container .soal'));
+      const belum = [];
+
+      semuaSoal.forEach(soalEl => {
+        const qnum = parseInt(soalEl.getAttribute('data-qnum'), 10);
+        if (!answeredQuestions.has(qnum)) {
+          const badge = soalEl.querySelector('.badge-asli');
+          const teksBadge = badge ? badge.textContent.replace(/^No\.\s*Asli:\s*/i, '').trim() : qnum;
+          belum.push({ qnum, nomorAsli: teksBadge });
+        }
+      });
+
+      panel.style.display = 'block';
+
+      if (belum.length === 0) {
+        panel.innerHTML = 'Semua soal pada paket ini sudah dijawab.';
+        return;
+      }
+
+      const chipsHTML = belum
+        .map(item => {
+          const labelTombol = String(item.nomorAsli) !== String(item.qnum)
+            ? `No. ${item.qnum} (Asli ${item.nomorAsli})`
+            : `No. ${item.qnum}`;
+          return `<button type="button" class="chip-nomor" onclick="lompatKeSoal(${item.qnum})">${labelTombol}</button>`;
+        })
+        .join('');
+
+      panel.innerHTML = `Belum dijawab (${belum.length}): ${chipsHTML}`;
+      lompatKeSoal(belum[0].qnum);
+    }
+
+    function checkAnswer(button, questionId, isCorrect) {
+      if (answeredQuestions.has(questionId)) {
+        return;
+      }
+
+      const soalElement = button.closest('.soal');
+      soalElement.classList.remove('sorot-terlewat');
+      const buttons = soalElement.querySelectorAll('.jawaban button');
+
+      buttons.forEach(btn => (btn.disabled = true));
+
+      if (isCorrect) {
+        button.classList.add('benar');
+        totalBenar++;
+      } else {
+        button.classList.add('salah');
+        totalSalah++;
+
+        buttons.forEach(btn => {
+          if (btn.getAttribute('data-iscorrect') === 'true') {
+            btn.classList.add('benar');
+          }
+        });
+      }
+
+      const allRationales = soalElement.querySelectorAll('.penjelasan-opsi');
+      allRationales.forEach(rationaleDiv => {
+        rationaleDiv.style.display = 'block';
+      });
+
+      answeredQuestions.add(questionId);
+      updateCounter();
+
+      const panel = document.getElementById('status-terlewat');
+      if (panel && panel.style.display === 'block') {
+        tampilkanBelumDijawab();
+      }
+    }
+
+    function renderSoal(daftarSoal, isAcak) {
+      const container = document.getElementById('container');
+      container.innerHTML = '';
+
+      daftarSoal.forEach((soal, idx) => {
+        const nomorUrut = idx + 1;
+        const nomorAsli = soal.questionNumber || nomorUrut;
+        const soalDiv = document.createElement('div');
+        soalDiv.className = 'soal';
+        soalDiv.setAttribute('data-qnum', nomorUrut);
+        
+        let soalHTML = `<h3>Soal ${nomorUrut}. <span class="badge-asli">No. Asli: ${nomorAsli}</span></h3>`;
+        soalHTML += `<p>${soal.question}</p>`;
+        soalHTML += `<div class="jawaban">`;
+        
+        const opsiJawaban = isAcak ? acakArray(soal.answerOptions) : soal.answerOptions;
+
+        opsiJawaban.forEach((option, index) => {
+          const label = String.fromCharCode(65 + index); 
+          
+          soalHTML += `
+            <button 
+              onclick="checkAnswer(this, ${nomorUrut}, ${option.isCorrect})"
+              data-iscorrect="${option.isCorrect}"
+              data-label="${label}">
+              ${label}. ${option.text}
+            </button>
+            <div class="penjelasan-opsi">
+              <strong>Penjelasan Opsi ${label}:</strong> ${option.rationale}
+            </div>
+          `;
+        });
+        
+        soalHTML += `</div>`;
+        soalDiv.innerHTML = soalHTML;
+        container.appendChild(soalDiv);
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', initSetup);
+</script>
+
+</body>
+</html>

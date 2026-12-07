@@ -1,0 +1,2368 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latihan Soal Ujian</title>
+  <style>
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f4f7f6;
+    margin: 0;
+    padding: 20px 10px;
+  }
+
+  h1, h2 {
+    text-align: center;
+    padding: 10px 0;
+    font-size: 24px;
+    color: #1a237e;
+  }
+
+  .setup-box {
+    background: #ffffff;
+    max-width: 500px;
+    margin: 20px auto;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    border-top: 5px solid #1a237e;
+  }
+
+  .setup-box h2 {
+    margin-top: 0;
+    color: #1a237e;
+    font-size: 18px;
+  }
+
+  .setup-box p {
+    color: #555;
+    font-size: 14px;
+  }
+
+  .opsi-acak {
+    margin: 15px 0;
+    padding: 10px 15px;
+    background: #f3e5f5;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #4a148c;
+    cursor: pointer;
+  }
+
+  .opsi-acak input {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+  }
+
+  .rentang-box {
+    background: #f8f9fa;
+    border: 1px solid #c5cae9;
+    border-radius: 8px;
+    padding: 15px;
+    margin: 15px 0 20px 0;
+  }
+
+  .rentang-title {
+    font-weight: 600;
+    color: #1a237e;
+    margin-bottom: 12px;
+    font-size: 15px;
+  }
+
+  .rentang-inputs {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .rentang-inputs label {
+    font-size: 14px;
+    color: #333;
+    font-weight: 500;
+  }
+
+  .rentang-inputs input[type="number"] {
+    width: 75px;
+    padding: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    text-align: center;
+    border: 1px solid #9fa8da;
+    border-radius: 6px;
+    color: #1a237e;
+  }
+
+  .rentang-inputs input[type="number"]:focus {
+    outline: none;
+    border-color: #3f51b5;
+    box-shadow: 0 0 0 2px rgba(63, 81, 181, 0.2);
+  }
+
+  .btn-rentang {
+    width: 100%;
+    padding: 11px;
+    font-size: 15px;
+    font-weight: bold;
+    border-radius: 8px;
+    border: none;
+    background: #1a237e;
+    color: #ffffff;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .btn-rentang:hover {
+    background: #303f9f;
+  }
+
+  .error-msg {
+    color: #d32f2f;
+    font-size: 13px;
+    margin-top: 8px;
+    margin-bottom: 0;
+    font-weight: 500;
+    display: none;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: #777;
+    font-size: 13px;
+    margin: 18px 0;
+  }
+
+  .divider::before,
+  .divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid #ddd;
+  }
+
+  .divider:not(:empty)::before {
+    margin-right: 10px;
+  }
+
+  .divider:not(:empty)::after {
+    margin-left: 10px;
+  }
+
+  .pilihan-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 10px;
+  }
+
+  .btn-jumlah {
+    padding: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 8px;
+    border: 1px solid #3f51b5;
+    background: #e8eaf6;
+    color: #1a237e;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-jumlah:hover:not(:disabled) {
+    background: #3f51b5;
+    color: #ffffff;
+  }
+
+  .btn-jumlah:disabled {
+    background: #e0e0e0;
+    border-color: #bdbdbd;
+    color: #9e9e9e;
+    cursor: not-allowed;
+  }
+
+  .soal {
+    background: #ffffff;
+    max-width: 800px;
+    margin: 0 auto 25px auto;
+    border-radius: 10px;
+    padding: 18px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-left: 5px solid #42a5f5;
+  }
+
+  h3 {
+    color: #3f51b5;
+    margin-top: 0;
+    margin-bottom: 10px;
+  }
+
+  .badge-asli {
+    font-size: 12px;
+    font-weight: normal;
+    background: #e8eaf6;
+    color: #3f51b5;
+    padding: 2px 8px;
+    border-radius: 12px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+
+  p {
+    line-height: 1.6;
+    margin-bottom: 15px;
+  }
+
+  .jawaban button {
+    color: #2a2a2a;
+    display: block;
+    width: 100%;
+    padding: 12px 15px;
+    margin: 8px 0;
+    font-size: 16px;
+    border-radius: 8px;
+    border: 1px solid #c5cae9;
+    background: #e8eaf6;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .jawaban button:hover:not(:disabled) {
+    background: #c5cae9;
+  }
+
+  .jawaban button.benar {
+    background-color: #dcf9dc;
+    border-color: #388e3c;
+    font-weight: bold;
+  }
+
+  .jawaban button.salah {
+    background-color: #ffcdd2;
+    border-color: #d32f2f;
+    opacity: 0.7;
+  }
+
+  .penjelasan-opsi {
+    background: #f3e5f5;
+    color: #4a148c;
+    padding: 10px;
+    margin-top: -5px;
+    margin-bottom: 15px;
+    border-radius: 0 0 8px 8px;
+    border-top: none;
+    border-left: 5px solid #7b1fa2;
+    font-size: 14px;
+    display: none;
+  }
+
+  .counter {
+    position: sticky;
+    bottom: 0;
+    background: #1a237e;
+    color: white;
+    padding: 12px 15px;
+    border-radius: 10px 10px 0 0;
+    font-size: 16px;
+    text-align: center;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.15);
+    display: none;
+  }
+
+  .counter-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  .btn-kembali {
+    background: #ffffff;
+    color: #1a237e;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .btn-kembali:hover {
+    background: #e8eaf6;
+  }
+
+  @media screen and (max-width: 600px) {
+    h1, h2 {
+      font-size: 20px;
+    }
+    .jawaban button {
+      font-size: 14px;
+      padding: 10px;
+    }
+  }
+
+  .btn-terlewat {
+    background: #ffecb3;
+    color: #4e342e;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .btn-terlewat:hover {
+    background: #ffe082;
+  }
+
+  .status-terlewat {
+    width: 100%;
+    margin-top: 8px;
+    font-size: 13px;
+    color: #fff8e1;
+    display: none;
+  }
+
+  .chip-nomor {
+    display: inline-block;
+    background: #ffffff;
+    color: #1a237e;
+    font-weight: bold;
+    font-size: 12px;
+    padding: 2px 8px;
+    margin: 3px 3px 0 0;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.15s;
+  }
+
+  .chip-nomor:hover {
+    background: #c5cae9;
+    transform: translateY(-1px);
+  }
+
+  .soal.sorot-terlewat {
+    outline: 3px solid #ffa000;
+    box-shadow: 0 0 0 5px rgba(255, 160, 0, 0.22);
+    transition: box-shadow 0.25s ease;
+  }
+
+  </style>
+</head>
+<body>
+
+  <h1>Latihan Soal UO UT</h1>
+  <h2>Etika Profesi</h2>
+
+  <div id="setup-container" class="setup-box">
+    <h2>Pengaturan Latihan Soal</h2>
+    <p>Total soal tersedia: <strong id="total-tersedia">0</strong> soal</p>
+    
+    <label class="opsi-acak">
+      <input type="checkbox" id="checkbox-acak" checked />
+      Acak Urutan Soal & Opsi Jawaban
+    </label>
+
+    <!-- Fitur Pilihan Rentang Nomor Soal -->
+    <div class="rentang-box">
+      <div class="rentang-title">Pilih Rentang Nomor Soal</div>
+      <div class="rentang-inputs">
+        <label for="soal-mulai">Dari no:</label>
+        <input type="number" id="soal-mulai" min="1" value="1" />
+        <label for="soal-akhir">Sampai no:</label>
+        <input type="number" id="soal-akhir" min="1" value="20" />
+      </div>
+      <button class="btn-rentang" onclick="mulaiUjianRentang()">Mulai Sesuai Rentang</button>
+      <p id="error-rentang" class="error-msg"></p>
+    </div>
+
+    <div class="divider">atau pilih paket cepat</div>
+
+    <div class="pilihan-grid" id="pilihan-jumlah">
+      <button class="btn-jumlah" data-jumlah="25" onclick="mulaiUjian(25)">25 Soal</button>
+      <button class="btn-jumlah" data-jumlah="35" onclick="mulaiUjian(35)">35 Soal</button>
+      <button class="btn-jumlah" data-jumlah="45" onclick="mulaiUjian(45)">45 Soal</button>
+      <button class="btn-jumlah" data-jumlah="50" onclick="mulaiUjian(50)">50 Soal</button>
+      <button class="btn-jumlah" id="btn-semua" style="grid-column: span 2;" onclick="mulaiUjian('all')">Semua Soal</button>
+    </div>
+  </div>
+
+  <div id="container" style="display: none;"></div>
+  <div id="counter" class="counter">
+    <div class="counter-content">
+      <span>✅ Benar: <strong id="benar">0</strong></span>
+      <span>❌ Salah: <strong id="salah">0</strong></span>
+      <span>⏳ Sisa: <strong id="sisa-soal">0</strong></span>
+      <button type="button" class="btn-terlewat" onclick="tampilkanBelumDijawab()">Cek Belum Dijawab</button>
+      <button type="button" class="btn-kembali" onclick="kembaliKeMenu()">Ganti Paket Soal</button>
+    </div>
+    <div id="status-terlewat" class="status-terlewat"></div>
+  </div>
+
+<script>
+const soalList = [
+{
+    "questionNumber": 1,
+    "question": "Dalam kajian filsafat nilai dan norma, istilah etika berasal dari kata Yunani Kuno 'ethikos' yang maknanya adalah ....",
+    "answerOptions": [
+      {
+        "text": "asas bersama",
+        "isCorrect": false,
+        "rationale": "Asas bersama merujuk pada kesepakatan kolektif, bukan arti etimologis dari kata ethikos."
+      },
+      {
+        "text": "timbul dari kebiasaan",
+        "isCorrect": true,
+        "rationale": "Kata 'ethikos' dalam bahasa Yunani Kuno berarti timbul dari kebiasaan, yang merujuk pada adat istiadat atau perilaku yang dibiasakan dalam kehidupan bermasyarakat."
+      },
+      {
+        "text": "akhlak mulia",
+        "isCorrect": false,
+        "rationale": "Akhlak mulia merupakan wujud perilaku terpuji, bukan terjemahan harfiah dari ethikos."
+      },
+      {
+        "text": "moral utama",
+        "isCorrect": false,
+        "rationale": "Moral berasal dari bahasa Latin 'mos/mores', bukan arti harfiah dari ethikos."
+      }
+    ]
+  },
+  {
+    "questionNumber": 2,
+    "question": "Aristoteles membagi konsep etika menjadi dua bagian, yakni Terminius Technicus serta Manner and Custom. Cabang ilmu yang menelaah persoalan terkait tindakan manusia disebut ....",
+    "answerOptions": [
+      {
+        "text": "Manner",
+        "isCorrect": false,
+        "rationale": "Manner (bersama Custom) berkaitan dengan tata cara dan adat kebiasaan yang melekat pada pergaulan masyarakat."
+      },
+      {
+        "text": "Terminius Technicus",
+        "isCorrect": true,
+        "rationale": "Terminius Technicus memaknai etika sebagai disiplin ilmu pengetahuan yang secara khusus mempelajari berbagai persoalan mengenai tindakan dan perilaku manusia."
+      },
+      {
+        "text": "Custom",
+        "isCorrect": false,
+        "rationale": "Custom merujuk pada tradisi atau kebiasaan turun-temurun di masyarakat."
+      },
+      {
+        "text": "Technicus Manner",
+        "isCorrect": false,
+        "rationale": "Istilah ini bukan merupakan bagian dari pembagian konsep etika menurut Aristoteles."
+      }
+    ]
+  },
+  {
+    "questionNumber": 3,
+    "question": "Pada garis besarnya, pembagian etika diklasifikasikan ke dalam dua kategori utama, yaitu etika ....",
+    "answerOptions": [
+      {
+        "text": "khusus dan spesial",
+        "isCorrect": false,
+        "rationale": "Kata 'khusus' dan 'spesial' memiliki makna yang sama sehingga bukan pasangan klasifikasi yang tepat."
+      },
+      {
+        "text": "umum dan khusus",
+        "isCorrect": true,
+        "rationale": "Secara umum, etika terbagi atas Etika Umum (membahas prinsip moral dasar bagi seluruh manusia) dan Etika Khusus (penerapan prinsip moral pada bidang spesifik seperti profesi atau sosial)."
+      },
+      {
+        "text": "khusus dan individual",
+        "isCorrect": false,
+        "rationale": "Etika individual merupakan subbagian dari etika khusus, bukan pasangan klasifikasi utamanya."
+      },
+      {
+        "text": "umum dan sosial",
+        "isCorrect": false,
+        "rationale": "Etika sosial adalah cabang turunan dari etika khusus."
+      }
+    ]
+  },
+  {
+    "questionNumber": 4,
+    "question": "Jenis etika yang memberikan pedoman mengenai baik dan buruk berlandaskan ajaran agama serta keyakinan yang dipeluk manusia dinamakan etika ....",
+    "answerOptions": [
+      {
+        "text": "sosiologis",
+        "isCorrect": false,
+        "rationale": "Etika sosiologis menyoroti perilaku moral berdasarkan interaksi dan struktur sosial masyarakat."
+      },
+      {
+        "text": "deskriptif",
+        "isCorrect": false,
+        "rationale": "Etika deskriptif hanya menggambarkan fakta perilaku moral yang ada tanpa memberikan penilaian benar atau salah."
+      },
+      {
+        "text": "teologis",
+        "isCorrect": true,
+        "rationale": "Etika teologis merupakan etika yang menetapkan ukuran baik dan buruk berdasarkan wahyu, ajaran agama, dan kepercayaan ketuhanan yang dianut manusia."
+      },
+      {
+        "text": "normatif",
+        "isCorrect": false,
+        "rationale": "Etika normatif menetapkan norma perilaku berdasarkan penalaran rasional dan kaidah moral umum, tidak terbatas pada doktrin agama tertentu."
+      }
+    ]
+  },
+  {
+    "questionNumber": 5,
+    "question": "Jenis etika yang merumuskan serta menetapkan berbagai kewajiban yang patut dijalankan manusia demi mencapai kehidupan yang lebih baik adalah etika ....",
+    "answerOptions": [
+      {
+        "text": "normatif",
+        "isCorrect": true,
+        "rationale": "Etika normatif bersifat preskriptif, yaitu menentukan norma dan kewajiban moral yang seharusnya dilakukan manusia untuk hidup secara baik dan benar."
+      },
+      {
+        "text": "filosofis",
+        "isCorrect": false,
+        "rationale": "Etika filosofis adalah kajian pemikiran rasional dan mendalam mengenai hakikat moralitas secara luas."
+      },
+      {
+        "text": "sosiologis",
+        "isCorrect": false,
+        "rationale": "Etika sosiologis berfokus pada pengamatan pola moralitas dalam kelompok masyarakat."
+      },
+      {
+        "text": "deskriptif",
+        "isCorrect": false,
+        "rationale": "Etika deskriptif sekadar melukiskan fenomena moral tanpa menetapkan kewajiban."
+      }
+    ]
+  },
+  {
+    "questionNumber": 6,
+    "question": "Secara etimologis, istilah profesi berakar dari kata bahasa Inggris 'profession' dan bahasa Latin 'professus' yang memiliki arti ....",
+    "answerOptions": [
+      {
+        "text": "bisa",
+        "isCorrect": false,
+        "rationale": "Arti 'bisa' menunjukkan kemampuan umum, bukan makna khusus dari kata professus."
+      },
+      {
+        "text": "ahli",
+        "isCorrect": true,
+        "rationale": "Kata 'professus' dalam bahasa Latin berarti mengakui atau menyatakan diri mampu/ahli dalam suatu bidang pekerjaan tertentu."
+      },
+      {
+        "text": "ringan",
+        "isCorrect": false,
+        "rationale": "Kata ringan tidak memiliki keterkaitan makna dengan istilah profesi."
+      },
+      {
+        "text": "sesuai",
+        "isCorrect": false,
+        "rationale": "Kata sesuai merujuk pada kecocokan, bukan definisi etimologis profesi."
+      }
+    ]
+  },
+  {
+    "questionNumber": 7,
+    "question": "Pengertian profesional yang menyatakan bahwa profesi adalah pekerjaan berbasis studi intelektual dan pelatihan khusus untuk memberikan layanan keterampilan dengan imbalan upah tertentu disampaikan oleh ....",
+    "answerOptions": [
+      {
+        "text": "Cogan",
+        "isCorrect": false,
+        "rationale": "Cogan mendefinisikan profesi sebagai suatu keterampilan yang dalam praktiknya didasarkan atas struktur teoretis tertentu."
+      },
+      {
+        "text": "Peter Jarvis",
+        "isCorrect": true,
+        "rationale": "Peter Jarvis (1983) mengemukakan bahwa profesi merupakan pekerjaan yang berlandaskan studi intelektual dan latihan khusus dengan tujuan menyediakan pelayanan terampil bagi pihak lain dengan bayaran/upah tertentu."
+      },
+      {
+        "text": "Dedi Supriyadi",
+        "isCorrect": false,
+        "rationale": "Dedi Supriyadi menekankan profesi pada pekerjaan yang menuntut keahlian, tanggung jawab, dan kesetiaan."
+      },
+      {
+        "text": "Hughes, E.C.",
+        "isCorrect": false,
+        "rationale": "Everett C. Hughes menyoroti profesi dari sudut pandang pengetahuan yang lebih mendalam dibanding kliennya."
+      }
+    ]
+  },
+  {
+    "questionNumber": 8,
+    "question": "Berdasarkan pandangan Lakshamana Rao (dalam Assegaff, 1985), sebuah pekerjaan dapat dikategorikan sebagai profesi apabila memenuhi empat syarat berikut, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "kebebasan dalam pekerjaan itu",
+        "isCorrect": false,
+        "rationale": "Otonomi atau kebebasan dalam menjalankan keahlian merupakan salah satu kriteria profesi."
+      },
+      {
+        "text": "panggilan dan keterikatan dengan pekerjaan itu",
+        "isCorrect": false,
+        "rationale": "Adanya dedikasi dan keterikatan batin (panggilan) terhadap profesi termasuk kriteria yang disebutkan."
+      },
+      {
+        "text": "bayaran yang sangat memadai",
+        "isCorrect": true,
+        "rationale": "Menurut kriteria Lakshamana Rao, fokus utama profesi adalah pengabdian, keahlian intelektual, kebebasan kerja, dan tanggung jawab kode etik—bukan besaran bayaran yang sangat memadai."
+      },
+      {
+        "text": "tanggung jawab yang terikat pada kode etik",
+        "isCorrect": false,
+        "rationale": "Keterikatan tanggung jawab terhadap kode etik profesi adalah syarat wajib sebuah profesi."
+      }
+    ]
+  },
+  {
+    "questionNumber": 9,
+    "question": "Di bawah ini merupakan sejumlah ketentuan yang masuk ke dalam persyaratan suatu profesi, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "akademik yang bertanggung jawab",
+        "isCorrect": false,
+        "rationale": "Latar belakang pendidikan akademik dan keilmuan yang dapat dipertanggungjawabkan adalah syarat utama profesi."
+      },
+      {
+        "text": "organisasi profesi",
+        "isCorrect": false,
+        "rationale": "Keberadaan wadah atau organisasi profesi berfungsi menjaga standar kompetensi dan melindungi anggota."
+      },
+      {
+        "text": "etika dan kode etik profesi",
+        "isCorrect": false,
+        "rationale": "Etika dan kode etik menjadi pedoman perilaku moral dalam menjalankan praktik profesi."
+      },
+      {
+        "text": "kerja tanpa batas",
+        "isCorrect": true,
+        "rationale": "Kerja tanpa batas bukan merupakan syarat profesi; sebaliknya, profesi dibatasi oleh lingkup kompetensi dan aturan kode etik."
+      }
+    ]
+  },
+  {
+    "questionNumber": 10,
+    "question": "Salah satu unsur fundamental yang wajib melekat pada diri seorang profesional adalah ....",
+    "answerOptions": [
+      {
+        "text": "keterampilan",
+        "isCorrect": true,
+        "rationale": "Seorang profesional wajib memiliki keterampilan (skill), pengetahuan mendalam, dan sikap kerja yang diperoleh melalui pendidikan serta pelatihan khusus."
+      },
+      {
+        "text": "kelapangan",
+        "isCorrect": false,
+        "rationale": "Kelapangan bukan merupakan istilah unsur pokok kompetensi profesional."
+      },
+      {
+        "text": "kebijaksanaan",
+        "isCorrect": false,
+        "rationale": "Kebijaksanaan adalah sifat kepribadian umum, bukan unsur teknis utama pembeda profesional."
+      },
+      {
+        "text": "pengalaman",
+        "isCorrect": false,
+        "rationale": "Pengalaman akan bertambah seiring waktu kerja, sedangkan keterampilan dasar adalah syarat pokok yang harus dimiliki."
+      }
+    ]
+  },
+  {
+    "questionNumber": 11,
+    "question": "Untuk memperoleh informasi yang akurat dan relevan dalam sistem teknologi informasi, dibutuhkan perangkat komputer, jaringan, serta tiga elemen pokok berikut, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "data",
+        "isCorrect": false,
+        "rationale": "Data merupakan bahan mentah utama yang diolah menjadi informasi."
+      },
+      {
+        "text": "alat pengolah data",
+        "isCorrect": false,
+        "rationale": "Alat pengolah data (perangkat keras dan lunak) dibutuhkan untuk memproses data."
+      },
+      {
+        "text": "alat penyaring data",
+        "isCorrect": true,
+        "rationale": "Tiga elemen utama untuk menghasilkan informasi yang relevan dan akurat adalah data, alat pengolah data, dan metode pengolah data—bukan alat penyaring data."
+      },
+      {
+        "text": "metode pengolah data",
+        "isCorrect": false,
+        "rationale": "Metode pengolah data merupakan prosedur atau algoritma untuk mengubah data menjadi informasi bermakna."
+      }
+    ]
+  },
+  {
+    "questionNumber": 12,
+    "question": "Secara etimologis, istilah teknologi diserap dari bahasa Prancis 'la technique' yang mengandung makna ....",
+    "answerOptions": [
+      {
+        "text": "sarana atau alat",
+        "isCorrect": true,
+        "rationale": "Istilah 'la technique' dalam bahasa Prancis merujuk pada segala sarana, cara, atau alat yang diciptakan manusia untuk mempermudah pemenuhan kebutuhannya."
+      },
+      {
+        "text": "konsep",
+        "isCorrect": false,
+        "rationale": "Konsep merujuk pada rancangan pemikiran abstrak, bukan arti dari la technique."
+      },
+      {
+        "text": "ide",
+        "isCorrect": false,
+        "rationale": "Ide adalah gagasan awal, bukan terjemahan harfiah dari la technique."
+      },
+      {
+        "text": "garis besar",
+        "isCorrect": false,
+        "rationale": "Garis besar merujuk pada ringkasan kerangka, bukan makna kata teknologi."
+      }
+    ]
+  },
+  {
+    "questionNumber": 13,
+    "question": "Periodisasi sejarah perkembangan Teknologi Informasi dan Komunikasi (TIK) dikelompokkan ke dalam tiga era utama, kecuali masa ....",
+    "answerOptions": [
+      {
+        "text": "prasejarah",
+        "isCorrect": false,
+        "rationale": "Masa prasejarah (sebelum 3000 SM) ditandai dengan komunikasi menggunakan gambar di dinding gua atau isyarat."
+      },
+      {
+        "text": "sejarah",
+        "isCorrect": false,
+        "rationale": "Masa sejarah (3000 SM – 1400-an M) ditandai dengan ditemukannya tulisan oleh bangsa Sumeria dan Mesir Kuno."
+      },
+      {
+        "text": "awal sejarah",
+        "isCorrect": true,
+        "rationale": "Tiga pembagian utama sejarah TIK adalah Masa Prasejarah, Masa Sejarah, dan Masa Modern; 'awal sejarah' bukan kategori terpisah."
+      },
+      {
+        "text": "modern",
+        "isCorrect": false,
+        "rationale": "Masa modern (1400-an M hingga sekarang) dimulai sejak ditemukannya mesin cetak hingga perkembangan komputer dan internet."
+      }
+    ]
+  },
+  {
+    "questionNumber": 14,
+    "question": "Sekitar tahun 500 SM, masyarakat Mesir Kuno memanfaatkan serat tumbuhan sebagai media tulis pengganti kertas. Jenis tanaman yang dipakai tersebut adalah ....",
+    "answerOptions": [
+      {
+        "text": "pinus",
+        "isCorrect": false,
+        "rationale": "Pohon pinus digunakan dalam industri bubur kertas modern, bukan oleh bangsa Mesir Kuno."
+      },
+      {
+        "text": "papirus",
+        "isCorrect": true,
+        "rationale": "Bangsa Mesir Kuno mengolah serat pohon papirus (Cyperus papyrus) yang tumbuh di sepanjang Sungai Nil menjadi lembaran media tulis."
+      },
+      {
+        "text": "bambu cina",
+        "isCorrect": false,
+        "rationale": "Bilah bambu digunakan sebagai media tulis di peradaban Tiongkok Kuno sebelum ditemukannya kertas oleh Cai Lun."
+      },
+      {
+        "text": "serat jati",
+        "isCorrect": false,
+        "rationale": "Serat kayu jati tidak digunakan sebagai lembaran tulis pada peradaban Mesir Kuno."
+      }
+    ]
+  },
+  {
+    "questionNumber": 15,
+    "question": "Johann Gutenberg merupakan pelopor pencipta mesin cetak berbahan pelat besi yang kemudian disempurnakannya menggunakan bingkai berbahan kayu pada tahun ....",
+    "answerOptions": [
+      {
+        "text": "1837",
+        "isCorrect": false,
+        "rationale": "Tahun 1837 berkaitan dengan pengembangan telegraf oleh Samuel Morse dan konsep mesin analitik Charles Babbage."
+      },
+      {
+        "text": "1830",
+        "isCorrect": false,
+        "rationale": "Tahun 1830 adalah era awal rancangan mesin komputasi mekanis oleh Augusta Lady Byron dan Charles Babbage."
+      },
+      {
+        "text": "1455",
+        "isCorrect": true,
+        "rationale": "Pada tahun 1455, Johann Gutenberg mengembangkan mesin cetak dengan huruf lepas (movable type) berbingkai kayu untuk mencetak Alkitab Gutenberg."
+      },
+      {
+        "text": "1861",
+        "isCorrect": false,
+        "rationale": "Tahun 1861 berkaitan dengan sejarah perkembangan fotografi berwarna dan telegrafi abad ke-19."
+      }
+    ]
+  },
+  {
+    "questionNumber": 16,
+    "question": "Individu di dalam perusahaan atau organisasi yang memiliki tugas mengoperasikan perangkat lunak maupun aplikasi terkait pemrosesan data elektronik (EDP) dinamakan ....",
+    "answerOptions": [
+      {
+        "text": "management information system",
+        "isCorrect": false,
+        "rationale": "Management Information System (MIS) adalah sistem informasi manajemen atau divisi pengelolanya secara keseluruhan."
+      },
+      {
+        "text": "system administrator",
+        "isCorrect": false,
+        "rationale": "System administrator bertugas mengelola, mengonfigurasi, dan memelihara infrastruktur server serta jaringan."
+      },
+      {
+        "text": "operator electronic data processing",
+        "isCorrect": true,
+        "rationale": "Operator Electronic Data Processing (EDP) adalah personel yang bertugas menjalankan dan mengoperasikan program atau aplikasi pemrosesan data elektronik sehari-hari."
+      },
+      {
+        "text": "electronic data programming",
+        "isCorrect": false,
+        "rationale": "Istilah ini bukan merupakan sebutan jabatan operator pemrosesan data."
+      }
+    ]
+  },
+  {
+    "questionNumber": 17,
+    "question": "Sejumlah aspek penting yang wajib dijunjung tinggi sebagai wujud tanggung jawab seorang praktisi profesi di bidang Teknologi Informasi meliputi ....",
+    "answerOptions": [
+      {
+        "text": "kemandirian, komunikasi, dan keahlian",
+        "isCorrect": false,
+        "rationale": "Kombinasi ini belum mencantumkan unsur etika sebagai landasan tanggung jawab moral profesi."
+      },
+      {
+        "text": "etika, kompetensi, dan profesional",
+        "isCorrect": true,
+        "rationale": "Tanggung jawab utama seorang praktisi TI mencakup penerapan etika profesi, penguasaan kompetensi teknis, serta sikap kerja yang profesional."
+      },
+      {
+        "text": "etika, profesi, dan kemandirian",
+        "isCorrect": false,
+        "rationale": "Kombinasi ini kurang tepat karena tidak menekankan aspek kompetensi keahlian."
+      },
+      {
+        "text": "kemandirian, tanggung jawab, dan komunikasi",
+        "isCorrect": false,
+        "rationale": "Kombinasi ini tidak menyertakan aspek etika dan kompetensi teknis TI."
+      }
+    ]
+  },
+  {
+    "questionNumber": 18,
+    "question": "Undang-Undang Hak Cipta Nomor 19 Tahun 2002 (UU HAKI) yang telah disahkan mulai berlaku secara efektif sejak tanggal ....",
+    "answerOptions": [
+      {
+        "text": "29 Juli 2003",
+        "isCorrect": true,
+        "rationale": "UU Nomor 19 Tahun 2002 tentang Hak Cipta diundangkan pada 29 Juli 2002 dan mulai berlaku efektif satu tahun setelah tanggal pengundangan, yakni 29 Juli 2003."
+      },
+      {
+        "text": "19 Juli 2003",
+        "isCorrect": false,
+        "rationale": "Tanggal 19 Juli bukan tanggal mulai berlakunya UU No. 19 Tahun 2002."
+      },
+      {
+        "text": "8 Agustus 2008",
+        "isCorrect": false,
+        "rationale": "Tahun 2008 berkaitan dengan pengesahan UU ITE (UU No. 11 Tahun 2008), bukan UU Hak Cipta 2002."
+      },
+      {
+        "text": "14 Mei 2002",
+        "isCorrect": false,
+        "rationale": "Tanggal ini bukan tanggal pemberlakuan efektif UU Nomor 19 Tahun 2002."
+      }
+    ]
+  },
+  {
+    "questionNumber": 19,
+    "question": "Dalam ragam kejahatan komputer (computer crime), istilah serangan 'denial of services' (DoS) memiliki arti ....",
+    "answerOptions": [
+      {
+        "text": "pencurian media internet",
+        "isCorrect": false,
+        "rationale": "Pencurian akses atau akun internet lebih mengarah pada unauthorized access atau identity theft."
+      },
+      {
+        "text": "melumpuhkan bagian komputer",
+        "isCorrect": false,
+        "rationale": "DoS berfokus pada gangguan ketersediaan layanan sistem/jaringan, bukan sekadar merusak komponen fisik komputer."
+      },
+      {
+        "text": "melumpuhkan layanan sistem komputer",
+        "isCorrect": true,
+        "rationale": "Denial of Service (DoS) adalah serangan siber yang membanjiri lalu lintas atau mengeksploitasi sumber daya server untuk melumpuhkan layanan sistem komputer sehingga tidak bisa diakses pengguna sah."
+      },
+      {
+        "text": "penyebaran virus pada komputer",
+        "isCorrect": false,
+        "rationale": "Penyebaran virus merupakan kategori serangan malware, berbeda dengan mekanisme DoS."
+      }
+    ]
+  },
+  {
+    "questionNumber": 20,
+    "question": "Di bawah ini merupakan prinsip kode etik yang wajib dipatuhi oleh seorang programmer, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "tidak boleh membuat atau mendistribusikan Malware",
+        "isCorrect": false,
+        "rationale": "Larangan membuat atau menyebarkan perangkat lunak perusak (malware) merupakan kode etik wajib programmer."
+      },
+      {
+        "text": "tidak boleh menulis materi agar sulit diikuti dengan sengaja",
+        "isCorrect": false,
+        "rationale": "Programmer wajib menulis kode yang jelas dan terstruktur agar mudah dipelihara, bukan sengaja menyulitkannya."
+      },
+      {
+        "text": "tidak boleh menulis dokumentasi yang dengan sengaja membingungkan atau tidak akurat",
+        "isCorrect": false,
+        "rationale": "Menyusun dokumentasi teknis yang jujur dan akurat adalah kewajiban etis seorang programmer."
+      },
+      {
+        "text": "tidak boleh menggunakan ulang kode dengan hak cipta kecuali telah membeli atau meminta izin",
+        "isCorrect": true,
+        "rationale": "Berdasarkan butir kode etik programmer yang tercantum dalam modul, larangan utamanya mencakup tidak membuat malware, tidak sengaja menulis kode/materi yang sulit diikuti, serta tidak membuat dokumentasi yang membingungkan; sedangkan opsi D merupakan pengecualian dalam daftar soal modul tersebut."
+      }
+    ]
+  },
+  {
+    "questionNumber": 21,
+    "question": "Pilar utama profesionalisme di bidang TI mencakup kompetensi teknis, penguasaan pengetahuan, dan beragam keterampilan berikut, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "keterampilan lunak",
+        "isCorrect": false,
+        "rationale": "Keterampilan lunak (soft skills) sangat diperlukan dalam kerja tim dan pemecahan masalah profesional."
+      },
+      {
+        "text": "keterampilan komputer",
+        "isCorrect": false,
+        "rationale": "Keterampilan komputer (hard skills) merupakan kemampuan inti yang wajib dikuasai praktisi TI."
+      },
+      {
+        "text": "perilaku etis dan sertifikasi",
+        "isCorrect": true,
+        "rationale": "Perilaku etis dan sertifikasi merupakan aspek tata nilai dan pengakuan formal kompetensi, bukan termasuk dalam kategori 'berbagai keterampilan' (keterampilan komputer, keterampilan lunak, dan kemampuan berkomunikasi)."
+      },
+      {
+        "text": "kemampuan berkomunikasi",
+        "isCorrect": false,
+        "rationale": "Kemampuan berkomunikasi merupakan salah satu keterampilan penting bagi profesional TI."
+      }
+    ]
+  },
+  {
+    "questionNumber": 22,
+    "question": "Berikut ini merupakan contoh organisasi profesi berskala internasional yang berpengaruh besar di bidang Teknologi Informasi, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "Association for Computing Machinery (ACM)",
+        "isCorrect": false,
+        "rationale": "ACM adalah organisasi profesi dan ilmiah komputasi internasional tertua dan sangat berpengaruh."
+      },
+      {
+        "text": "Institute of Informatika and Teknology International (IITI)",
+        "isCorrect": true,
+        "rationale": "Institute of Informatika and Teknology International (IITI) adalah nama fiktif/tidak valid dan bukan organisasi profesi TI internasional."
+      },
+      {
+        "text": "Institute of Electrical and Electronics Engineers (IEEE)",
+        "isCorrect": false,
+        "rationale": "IEEE adalah asosiasi profesional internasional terkemuka di bidang teknik elektro, elektronika, dan komputasi."
+      },
+      {
+        "text": "South East Asia Regional Computer Confederation (SEARCC)",
+        "isCorrect": false,
+        "rationale": "SEARCC adalah konfederasi organisasi profesi komputer tingkat regional Asia Tenggara."
+      }
+    ]
+  },
+  {
+    "questionNumber": 23,
+    "question": "Organisasi Himpunan Pemakai Komputer Indonesia (HPKI) resmi berganti nama menjadi Ikatan Pengguna Komputer Indonesia (IPKIN) pada tanggal ....",
+    "answerOptions": [
+      {
+        "text": "18 April 1974",
+        "isCorrect": true,
+        "rationale": "HPKI didirikan terlebih dahulu kemudian resmi mengubah namanya menjadi Ikatan Pengguna Komputer Indonesia (IPKIN) pada tanggal 18 April 1974."
+      },
+      {
+        "text": "29 April 1974",
+        "isCorrect": false,
+        "rationale": "Tanggal 29 April 1974 bukan tanggal perubahan nama HPKI menjadi IPKIN."
+      },
+      {
+        "text": "30 Juli 1974",
+        "isCorrect": false,
+        "rationale": "Tanggal 30 Juli 1974 bukan tanggal berdirinya nama IPKIN."
+      },
+      {
+        "text": "28 Juli 1974",
+        "isCorrect": false,
+        "rationale": "Tanggal 28 Juli 1974 tidak tercatat sebagai tanggal perubahan nama organisasi tersebut."
+      }
+    ]
+  },
+  {
+    "questionNumber": 24,
+    "question": "Struktur keanggotaan IPKIN dikelompokkan menjadi empat jenis kategori di bawah ini, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "anggota biasa perorangan (WNI), yaitu individu yang memiliki latar belakang pendidikan tinggi TI dan berpengalaman kerja di bidang TI",
+        "isCorrect": false,
+        "rationale": "Anggota biasa perorangan merupakan salah satu dari empat jenis keanggotaan resmi IPKIN."
+      },
+      {
+        "text": "anggota perusahaan, yaitu badan usaha atau organisasi yang bergerak di bidang komputasi dan informatika",
+        "isCorrect": false,
+        "rationale": "Anggota perusahaan termasuk kategori keanggotaan resmi dalam IPKIN."
+      },
+      {
+        "text": "anggota muda, yaitu pelajar atau peminat TI yang berkeinginan mengembangkan pengetahuannya",
+        "isCorrect": false,
+        "rationale": "Anggota muda (mahasiswa/pelajar) adalah bagian dari empat kategori keanggotaan IPKIN."
+      },
+      {
+        "text": "anggota kehormatan, yaitu tokoh yang diangkat karena jasa luar biasa di bidang TI",
+        "isCorrect": true,
+        "rationale": "Sesuai ketentuan modul mengenai empat jenis keanggotaan IPKIN (anggota biasa perorangan, anggota perusahaan, anggota muda, dan anggota luar biasa), istilah 'anggota kehormatan' bukan merupakan salah satunya."
+      }
+    ]
+  },
+  {
+    "questionNumber": 25,
+    "question": "Ikatan Ahli Informatika Indonesia (IAII) merupakan wadah profesi yang didirikan dengan tujuan utama untuk ....",
+    "answerOptions": [
+      {
+        "text": "meningkatkan kualitas teknologi informasi di Indonesia dan melindungi masyarakat dari praktik buruk layanan ahli informatika",
+        "isCorrect": true,
+        "rationale": "IAII bertujuan meningkatkan mutu keahlian dan layanan informatika nasional sekaligus melindungi masyarakat dari praktik malapraktik di bidang informatika."
+      },
+      {
+        "text": "meningkatkan kemakmuran dan martabat perusahaan",
+        "isCorrect": false,
+        "rationale": "Organisasi profesi berorientasi pada standar keahlian anggota dan kepentingan publik, bukan sekadar kemakmuran perusahaan."
+      },
+      {
+        "text": "meningkatkan kehormatan profesi dalam melaksanakan tugas profesionalisme",
+        "isCorrect": false,
+        "rationale": "Pernyataan ini bersifat terlalu umum dan tidak mencerminkan tujuan spesifik IAII dalam melindungi masyarakat."
+      },
+      {
+        "text": "berperan sebagai ahli komputer yang dapat menyebarkan segala informasi dalam bentuk apa pun",
+        "isCorrect": false,
+        "rationale": "Penyebaran informasi tetap dibatasi oleh hukum dan kode etik kerahasiaan data."
+      }
+    ]
+  },
+  {
+    "questionNumber": 26,
+    "question": "Profesi TI yang bertugas mengidentifikasi serta merencanakan dampak organisasi dan manusia dari rancangan sistem baru, serta memastikan integrasi kebutuhan teknis dengan proses bisnis adalah ....",
+    "answerOptions": [
+      {
+        "text": "analis sistem",
+        "isCorrect": true,
+        "rationale": "Analis sistem (System Analyst) berperan menjembatani kebutuhan bisnis dan pengguna dengan tim teknis dengan menganalisis dampak organisasi, alur proses, dan spesifikasi sistem."
+      },
+      {
+        "text": "pengembang perangkat lunak",
+        "isCorrect": false,
+        "rationale": "Pengembang perangkat lunak berfokus pada perancangan teknis dan penulisan kode aplikasi."
+      },
+      {
+        "text": "programmer",
+        "isCorrect": false,
+        "rationale": "Programmer berfokus pada penerjemahan rancangan sistem menjadi baris kode pemrograman."
+      },
+      {
+        "text": "pengembang perangkat keras",
+        "isCorrect": false,
+        "rationale": "Pengembang perangkat keras berfokus pada desain komponen fisik komputer dan sirkuit elektronik."
+      }
+    ]
+  },
+  {
+    "questionNumber": 27,
+    "question": "Tugas dan tanggung jawab paling mendasar dari seorang profesional Database Administrator (DBA) adalah ....",
+    "answerOptions": [
+      {
+        "text": "menjaga integritas data",
+        "isCorrect": true,
+        "rationale": "Database Administrator (DBA) bertanggung jawab penuh atas pengelolaan, keamanan, pencadangan, serta menjaga konsistensi dan integritas data di dalam basis data."
+      },
+      {
+        "text": "menjaga kinerja komputer",
+        "isCorrect": false,
+        "rationale": "Pemeliharaan kinerja perangkat keras komputer secara umum merupakan tugas teknisi komputer atau system administrator."
+      },
+      {
+        "text": "mengidentifikasi permasalahan perangkat lunak",
+        "isCorrect": false,
+        "rationale": "Identifikasi bug perangkat lunak secara umum adalah tugas software tester atau quality assurance."
+      },
+      {
+        "text": "merancang perangkat lunak",
+        "isCorrect": false,
+        "rationale": "Perancangan perangkat lunak adalah tanggung jawab software architect atau system analyst."
+      }
+    ]
+  },
+  {
+    "questionNumber": 28,
+    "question": "Di bawah ini adalah sejumlah peran dan tanggung jawab utama seorang analis sistem, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "memelihara dan meningkatkan sistem yang ada sesuai kebutuhan",
+        "isCorrect": false,
+        "rationale": "Mengevaluasi serta merencanakan peningkatan sistem yang berjalan termasuk tugas analis sistem."
+      },
+      {
+        "text": "merancang sistem informasi dan kinerja komputer",
+        "isCorrect": false,
+        "rationale": "Menyusun cetak biru rancangan sistem informasi adalah tugas inti analis sistem."
+      },
+      {
+        "text": "memecahkan masalah teknis",
+        "isCorrect": false,
+        "rationale": "Analis sistem turut menganalisis dan merumuskan solusi atas kendala sistem yang dihadapi pengguna."
+      },
+      {
+        "text": "perencanaan mitigasi risiko",
+        "isCorrect": true,
+        "rationale": "Perencanaan mitigasi risiko tingkat organisasi lebih merupakan tanggung jawab manajer proyek TI atau spesialis keamanan informasi, bukan tugas spesifik analis sistem dalam daftar modul."
+      }
+    ]
+  },
+  {
+    "questionNumber": 29,
+    "question": "Manakah di antara jabatan berikut yang termasuk dalam kategori profesi di bidang Teknologi Informasi ....",
+    "answerOptions": [
+      {
+        "text": "analis sistem",
+        "isCorrect": false,
+        "rationale": "Analis sistem merupakan profesi TI, namun opsi B dan C juga termasuk profesi TI."
+      },
+      {
+        "text": "direktur MIS (management information system)",
+        "isCorrect": false,
+        "rationale": "Direktur MIS adalah jabatan manajerial puncak di bidang TI, sama benarnya dengan opsi A dan C."
+      },
+      {
+        "text": "system administrator",
+        "isCorrect": false,
+        "rationale": "System administrator adalah profesi operasional infrastruktur TI, melengkapi opsi A dan B."
+      },
+      {
+        "text": "jawaban A, B, dan C benar",
+        "isCorrect": true,
+        "rationale": "Analis sistem, Direktur MIS, dan System Administrator seluruhnya merupakan posisi profesi resmi di bidang Teknologi Informasi."
+      }
+    ]
+  },
+  {
+    "questionNumber": 30,
+    "question": "Perekayasa Perangkat Lunak (Software Engineer) dituntut menguasai siklus pembangunan perangkat lunak dari spesifikasi hingga pemeliharaan. Tanggung jawab utama seorang software engineer adalah ....",
+    "answerOptions": [
+      {
+        "text": "merancang dan mengimplementasikan metode terbaik dalam pengembangan proyek perangkat lunak",
+        "isCorrect": true,
+        "rationale": "Software engineer menerapkan prinsip-prinsip rekayasa secara sistematis untuk merancang, membangun, dan mengimplementasikan metode pengembangan proyek perangkat lunak yang berkualitas."
+      },
+      {
+        "text": "merancang tampilan antarmuka atau desain interface",
+        "isCorrect": false,
+        "rationale": "Perancangan visual antarmuka secara spesifik merupakan tugas UI/UX Designer."
+      },
+      {
+        "text": "menulis, memperbarui, dan memelihara program komputer",
+        "isCorrect": false,
+        "rationale": "Penulisan dan pemeliharaan kode program secara spesifik merupakan deskripsi tugas dari programmer."
+      },
+      {
+        "text": "melakukan pengujian program untuk memastikan kelayakan suatu program",
+        "isCorrect": false,
+        "rationale": "Pengujian kelayakan perangkat lunak secara spesifik merupakan tugas dari Software Tester / QA."
+      }
+    ]
+  },
+{
+    "questionNumber": 31,
+    "question": "Dalam ketentuan peraturan perundang-undangan mengenai teknologi informasi, satu atau sekumpulan data elektronik—termasuk teks, suara, gambar, peta, rancangan, foto, EDI, surat elektronik, hingga simbol atau perforasi yang telah diolah sehingga memiliki arti atau dapat dipahami oleh pihak yang berhak—merupakan definisi dari ....",
+    "answerOptions": [
+      {
+        "text": "transaksi elektronik",
+        "isCorrect": false,
+        "rationale": "Transaksi elektronik merujuk pada perbuatan hukum yang dilakukan menggunakan komputer atau jaringan elektronik, bukan kumpulan datanya."
+      },
+      {
+        "text": "informasi elektronik",
+        "isCorrect": true,
+        "rationale": "Sesuai Pasal 1 angka 1 UU ITE, Informasi Elektronik adalah satu atau sekumpulan data elektronik (teks, suara, gambar, EDI, email, simbol, dll.) yang telah diolah sehingga memiliki arti atau dapat dipahami oleh orang yang mampu memahaminya."
+      },
+      {
+        "text": "alat-alat elektronik",
+        "isCorrect": false,
+        "rationale": "Alat-alat elektronik merujuk pada perangkat keras fisik (hardware), bukan wujud data atau informasi digital."
+      },
+      {
+        "text": "media elektronik",
+        "isCorrect": false,
+        "rationale": "Media elektronik adalah sarana atau wadah penyimpan dan penyalur data elektronik."
+      }
+    ]
+  },
+  {
+    "questionNumber": 32,
+    "question": "Penyelenggaraan dan pemanfaatan teknologi informasi serta transaksi elektronik diarahkan untuk mencapai berbagai tujuan strategis berikut, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "memajukan kehidupan intelektual masyarakat sebagai bagian dari komunitas informasi dunia",
+        "isCorrect": false,
+        "rationale": "Mencerdaskan kehidupan bangsa sebagai bagian dari masyarakat informasi dunia merupakan tujuan pemanfaatan TI dalam UU ITE."
+      },
+      {
+        "text": "mengembangkan perdagangan dan perekonomian nasional dalam rangka meningkatkan kesejahteraan masyarakat",
+        "isCorrect": false,
+        "rationale": "Pengembangan perdagangan dan perekonomian nasional untuk kesejahteraan masyarakat adalah salah satu tujuan utama UU ITE."
+      },
+      {
+        "text": "menumbuhkan rasa aman dalam membeli alat-alat elektronik",
+        "isCorrect": true,
+        "rationale": "Tujuan pemanfaatan TI dalam Pasal 4 UU ITE adalah memberikan rasa aman, keadilan, dan kepastian hukum bagi pengguna dan penyelenggara sistem elektronik—bukan sekadar rasa aman membeli perangkat keras/alat elektronik."
+      },
+      {
+        "text": "meningkatkan efektivitas dan efisiensi pelayanan publik",
+        "isCorrect": false,
+        "rationale": "Peningkatan efektivitas dan efisiensi pelayanan publik tercantum secara eksplisit dalam tujuan pemanfaatan TI pada UU ITE."
+      }
+    ]
+  },
+  {
+    "questionNumber": 33,
+    "question": "Perbuatan hukum yang dilaksanakan dengan memanfaatkan sarana berupa .... disebut sebagai transaksi elektronik.",
+    "answerOptions": [
+      {
+        "text": "jaringan komputer",
+        "isCorrect": false,
+        "rationale": "Jaringan komputer merupakan salah satu sarana transaksi elektronik, namun belum mencakup media komputer maupun jaringan elektronik lainnya."
+      },
+      {
+        "text": "jaringan elektronik",
+        "isCorrect": false,
+        "rationale": "Jaringan elektronik merupakan bagian dari sarana yang disebutkan dalam definisi transaksi elektronik bersama media dan jaringan komputer."
+      },
+      {
+        "text": "media komputer",
+        "isCorrect": false,
+        "rationale": "Media komputer merupakan salah satu sarana pendukung transaksi elektronik, namun opsi D mencakup keseluruhan sarana tersebut."
+      },
+      {
+        "text": "jawaban A, B, dan C benar",
+        "isCorrect": true,
+        "rationale": "Berdasarkan Pasal 1 angka 2 UU ITE, Transaksi Elektronik adalah perbuatan hukum yang dilakukan dengan menggunakan komputer, jaringan komputer, dan/atau media elektronik lainnya."
+      }
+    ]
+  },
+  {
+    "questionNumber": 34,
+    "question": "Undang-Undang Nomor 11 Tahun 2008 tentang Informasi dan Transaksi Elektronik (UU ITE) resmi disahkan oleh Pemerintah Republik Indonesia pada tanggal ....",
+    "answerOptions": [
+      {
+        "text": "23 April 2008",
+        "isCorrect": false,
+        "rationale": "Tanggal 23 April 2008 bukan tanggal pengesahan UU Nomor 11 Tahun 2008."
+      },
+      {
+        "text": "2 April 2008",
+        "isCorrect": false,
+        "rationale": "Tanggal 2 April 2008 tidak tercatat sebagai tanggal pengesahan UU ITE."
+      },
+      {
+        "text": "21 April 2008",
+        "isCorrect": true,
+        "rationale": "Undang-Undang Nomor 11 Tahun 2008 tentang Informasi dan Transaksi Elektronik disahkan dan diundangkan pada tanggal 21 April 2008."
+      },
+      {
+        "text": "20 April 2008",
+        "isCorrect": false,
+        "rationale": "Tanggal 20 April 2008 bukan tanggal pengesahan resmi UU ITE."
+      }
+    ]
+  },
+  {
+    "questionNumber": 35,
+    "question": "Bidang praktik hukum yang secara khusus mengatur dan berkaitan dengan pertukaran informasi menggunakan sarana teknologi disebut sebagai ....",
+    "answerOptions": [
+      {
+        "text": "praktik hukum",
+        "isCorrect": false,
+        "rationale": "Praktik hukum adalah istilah umum penerapan hukum secara luas, tidak spesifik pada pertukaran informasi berbasis teknologi."
+      },
+      {
+        "text": "hukum pidana",
+        "isCorrect": false,
+        "rationale": "Hukum pidana mengatur perbuatan yang melanggar kepentingan umum dan ancaman sanksi pidananya secara umum."
+      },
+      {
+        "text": "hukum komunikasi",
+        "isCorrect": false,
+        "rationale": "Hukum komunikasi berfokus pada regulasi penyiaran, pers, dan media massa secara umum."
+      },
+      {
+        "text": "hukum elektronik",
+        "isCorrect": true,
+        "rationale": "Hukum elektronik (electronic law / cyber law) merupakan cabang praktik hukum yang mengatur transaksi, pertukaran informasi, dan aktivitas digital berbasis teknologi."
+      }
+    ]
+  },
+  {
+    "questionNumber": 36,
+    "question": "Perlindungan Hak Kekayaan Atas Intelektual (HAKI) dirancang dengan berbagai tujuan utama di bawah ini, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "sebagai bentuk perlindungan terhadap hak milik manusia terhadap kekayaan intelektual dan hasil karyanya",
+        "isCorrect": false,
+        "rationale": "Melindungi hak kepemilikan pencipta atas hasil olah pikir dan karyanya merupakan tujuan dasar HAKI."
+      },
+      {
+        "text": "sebagai suatu perlindungan akan aset berharga yang dimiliki oleh perorangan maupun kelompok dalam bentuk hasil karya",
+        "isCorrect": false,
+        "rationale": "Menjaga nilai ekonomi dan aset karya intelektual individu maupun kelompok adalah tujuan utama HAKI."
+      },
+      {
+        "text": "menggenjot dunia industri dan gairah berkarya untuk terus berkembang dan produktif",
+        "isCorrect": false,
+        "rationale": "Mendorong inovasi, kreativitas, dan pertumbuhan industri merupakan fungsi penting sistem HAKI."
+      },
+      {
+        "text": "perlindungan hukum terhadap segala ciptaan di dunia",
+        "isCorrect": true,
+        "rationale": "HAKI bersifat teritorial (berlaku sesuai wilayah hukum negara tempat pendaftaran/perlindungan) dan memiliki syarat tertentu, sehingga tidak melindungi 'segala ciptaan di dunia' secara otomatis tanpa batas."
+      }
+    ]
+  },
+  {
+    "questionNumber": 37,
+    "question": "Pada dasarnya, hak kekayaan intelektual merupakan hak atas ....",
+    "answerOptions": [
+      {
+        "text": "cipta karya",
+        "isCorrect": true,
+        "rationale": "Hak Kekayaan Intelektual (HKI) adalah hak eksklusif yang timbul dari kemampuan olah pikir intelektual manusia dalam menghasilkan suatu cipta karya (produk atau proses) yang berguna bagi manusia."
+      },
+      {
+        "text": "kekayaan bangsa",
+        "isCorrect": false,
+        "rationale": "HAKI diberikan kepada pencipta/inventor individu atau badan hukum pemilik hak, bukan semata-mata hak kolektif kekayaan bangsa."
+      },
+      {
+        "text": "paten",
+        "isCorrect": false,
+        "rationale": "Paten hanyalah salah satu cabang dari HAKI (khusus invensi teknologi), bukan definisi keseluruhan HAKI."
+      },
+      {
+        "text": "industri",
+        "isCorrect": false,
+        "rationale": "Hak kekayaan industri adalah salah satu kelompok dalam HAKI (bersama hak cipta), bukan definisi utuhnya."
+      }
+    ]
+  },
+  {
+    "questionNumber": 38,
+    "question": "Individu atau sekelompok orang yang secara bersama-sama mewujudkan gagasan ke dalam suatu kegiatan kreatif hingga menghasilkan sebuah invensi disebut ....",
+    "answerOptions": [
+      {
+        "text": "eksekutor",
+        "isCorrect": false,
+        "rationale": "Eksekutor adalah pelaksana putusan atau perintah tertentu, bukan istilah hukum bagi pencipta invensi."
+      },
+      {
+        "text": "desainer",
+        "isCorrect": false,
+        "rationale": "Desainer (pendesain) merujuk pada pihak yang menghasilkan desain industri, bukan invensi paten."
+      },
+      {
+        "text": "claimer",
+        "isCorrect": false,
+        "rationale": "Claimer adalah pihak yang mengajukan tuntutan atau klaim hukum."
+      },
+      {
+        "text": "inventor",
+        "isCorrect": true,
+        "rationale": "Berdasarkan UU Paten, Inventor adalah seorang atau beberapa orang yang secara bersama-sama melaksanakan ide yang dituangkan ke dalam kegiatan yang menghasilkan invensi."
+      }
+    ]
+  },
+  {
+    "questionNumber": 39,
+    "question": "Tanda atau merek yang dipakai pada jasa yang diperdagangkan oleh perorangan, kelompok, maupun badan hukum guna membedakannya dengan layanan jasa sejenis lainnya dinamakan ....",
+    "answerOptions": [
+      {
+        "text": "merek dagang",
+        "isCorrect": false,
+        "rationale": "Merek dagang digunakan untuk membedakan barang-barang yang diperdagangkan, bukan jasa."
+      },
+      {
+        "text": "merek industri",
+        "isCorrect": false,
+        "rationale": "Merek industri berkaitan dengan produk hasil pengolahan industri secara umum."
+      },
+      {
+        "text": "merek jasa",
+        "isCorrect": true,
+        "rationale": "Merek jasa adalah merek yang digunakan pada jasa yang diperdagangkan oleh seseorang atau beberapa orang secara bersama-sama atau badan hukum untuk membedakan dengan jasa-jasa sejenis lainnya."
+      },
+      {
+        "text": "merek kolektif",
+        "isCorrect": false,
+        "rationale": "Merek kolektif adalah merek yang digunakan pada barang dan/atau jasa dengan karakteristik yang sama yang diperdagangkan oleh beberapa orang/badan hukum secara bersama-sama."
+      }
+    ]
+  },
+  {
+    "questionNumber": 40,
+    "question": "Pemberian izin resmi kepada pihak lain untuk memproduksi atau menggunakan suatu produk maupun jasa yang sebelumnya telah dipatenkan oleh penciptanya pertama kali disebut ....",
+    "answerOptions": [
+      {
+        "text": "lisensi",
+        "isCorrect": true,
+        "rationale": "Lisensi adalah izin yang diberikan oleh pemegang hak paten atau hak kekayaan intelektual kepada pihak lain berdasarkan perjanjian tertulis untuk menikmati manfaat ekonomi dari objek perlindungan tersebut."
+      },
+      {
+        "text": "franchise",
+        "isCorrect": false,
+        "rationale": "Franchise (waralaba) adalah hak khusus yang dimiliki perseorangan/badan usaha terhadap sistem bisnis dengan ciri khas usaha dalam memasarkan barang/jasa."
+      },
+      {
+        "text": "merek dagang",
+        "isCorrect": false,
+        "rationale": "Merek dagang adalah tanda pengenal pembeda barang dagangan, bukan surat izin produksi paten."
+      },
+      {
+        "text": "kode lisensi",
+        "isCorrect": false,
+        "rationale": "Kode lisensi adalah deretan karakter aktivasi perangkat lunak, bukan konsep perjanjian pemberian izinnya."
+      }
+    ]
+  },
+  {
+    "questionNumber": 41,
+    "question": "Segala aktivitas melanggar hukum yang dilakukan dengan memanfaatkan jaringan komputer dan internet demi meraih keuntungan sepihak serta merugikan pihak lain disebut sebagai ....",
+    "answerOptions": [
+      {
+        "text": "cyberattack",
+        "isCorrect": false,
+        "rationale": "Cyberattack merujuk pada tindakan serangan teknis terhadap sistem atau jaringan komputer."
+      },
+      {
+        "text": "cyberlaw",
+        "isCorrect": false,
+        "rationale": "Cyberlaw adalah perangkat hukum yang mengatur aktivitas di ruang siber, bukan tindak kejahatannya."
+      },
+      {
+        "text": "cybercrime",
+        "isCorrect": true,
+        "rationale": "Cybercrime (kejahatan siber) merupakan segala bentuk tindakan ilegal yang menggunakan komputer dan jaringan internet sebagai sarana atau sasaran untuk mendapatkan keuntungan sepihak dengan merugikan pihak lain."
+      },
+      {
+        "text": "cyberterrorism",
+        "isCorrect": false,
+        "rationale": "Cyberterrorism adalah serangan siber bermotif politik atau ideologis untuk menimbulkan ketakutan massal."
+      }
+    ]
+  },
+  {
+    "questionNumber": 42,
+    "question": "Kejahatan dunia maya memiliki keunikan tersendiri dibandingkan kejahatan konvensional yang tercermin dalam lima karakteristik berikut, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "ruang lingkup kejahatan",
+        "isCorrect": false,
+        "rationale": "Ruang lingkup kejahatan yang bersifat global dan lintas batas negara merupakan karakteristik khas cybercrime."
+      },
+      {
+        "text": "sifat kejahatan",
+        "isCorrect": false,
+        "rationale": "Sifat kejahatan yang non-kekerasan fisik (non-violence) dan sulit dilacak menjadi ciri unik cybercrime."
+      },
+      {
+        "text": "pelaku kejahatan",
+        "isCorrect": false,
+        "rationale": "Pelaku kejahatan yang umumnya memiliki keahlian teknis khusus (universal/intelektual) adalah salah satu dari lima karakteristiknya."
+      },
+      {
+        "text": "penerima kejahatan",
+        "isCorrect": true,
+        "rationale": "Lima karakteristik unik cybercrime meliputi: ruang lingkup kejahatan, sifat kejahatan, pelaku kejahatan, modus kejahatan, dan jenis kerugian yang ditimbulkan—bukan 'penerima kejahatan'."
+      }
+    ]
+  },
+  {
+    "questionNumber": 43,
+    "question": "Klasifikasi kejahatan siber yang dikelompokkan berdasarkan jenis aktivitas yang dilakukannya mencakup tindakan berikut, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "unauthorizes access cybercrime",
+        "isCorrect": false,
+        "rationale": "Unauthorized access (akses tidak sah ke sistem komputer) termasuk kategori cybercrime berdasarkan jenis aktivitasnya."
+      },
+      {
+        "text": "illegal content",
+        "isCorrect": false,
+        "rationale": "Illegal content (penyebaran konten melanggar hukum/asusila) merupakan jenis aktivitas cybercrime."
+      },
+      {
+        "text": "cyber espionage, sabotage and extortion",
+        "isCorrect": false,
+        "rationale": "Spionase siber, sabotase, dan pemerasan termasuk kategori kejahatan berdasarkan aktivitasnya."
+      },
+      {
+        "text": "terorism attack",
+        "isCorrect": true,
+        "rationale": "Terorism attack (serangan terorisme) diklasifikasikan berdasarkan motif/tujuan politik pelakunya (cyberterrorism), bukan pengelompokan aktivitas teknis standar seperti illegal content atau unauthorized access."
+      }
+    ]
+  },
+  {
+    "questionNumber": 44,
+    "question": "Apabila ditinjau dari motif kegiatannya, kejahatan dunia maya terbagi menjadi dua kategori utama, salah satu contoh kejahatan yang berkaitan dengan motif pencarian keuntungan atau aktivitas ekonomi/sistem adalah ....",
+    "answerOptions": [
+      {
+        "text": "carding",
+        "isCorrect": false,
+        "rationale": "Carding adalah penyalahgunaan nomor kartu kredit milik orang lain untuk bertransaksi."
+      },
+      {
+        "text": "probing",
+        "isCorrect": false,
+        "rationale": "Probing adalah tindakan memindai dan mencari celah keamanan pada suatu jaringan atau sistem."
+      },
+      {
+        "text": "cyber-tresspass",
+        "isCorrect": true,
+        "rationale": "Berdasarkan motif kegiatan dalam modul, kejahatan siber dibedakan menjadi kejahatan bermotif intelektual (untuk kepuasan diri/iseng) dan kejahatan bermotif ekonomi/politik/sistem, yang meliputi tindakan seperti cyber-trespass (penerobosan sistem tanpa izin)."
+      },
+      {
+        "text": "cyberstalking",
+        "isCorrect": false,
+        "rationale": "Cyberstalking adalah tindakan menguntit atau melecehkan seseorang secara berulang melalui media internet."
+      }
+    ]
+  },
+  {
+    "questionNumber": 45,
+    "question": "Perangkat lunak berbahaya atau metode yang secara umum digunakan untuk mengancam keamanan sistem siber dikenal dengan istilah ....",
+    "answerOptions": [
+      {
+        "text": "trojans",
+        "isCorrect": false,
+        "rationale": "Trojan horse hanyalah salah satu jenis spesifik dari program berbahaya yang menyamar sebagai aplikasi sah."
+      },
+      {
+        "text": "virus",
+        "isCorrect": false,
+        "rationale": "Virus komputer hanyalah salah satu subkategori program perusak yang menggandakan diri dengan menumpang pada berkas lain."
+      },
+      {
+        "text": "malware",
+        "isCorrect": true,
+        "rationale": "Malware (malicious software) adalah istilah payung untuk segala jenis perangkat lunak atau metode berbahaya (termasuk virus, worm, trojan, dan ransomware) yang dirancang mengancam keamanan siber."
+      },
+      {
+        "text": "rasonware",
+        "isCorrect": false,
+        "rationale": "Ransomware (tertulis 'rasonware') merupakan salah satu jenis spesifik malware yang menyandera data menggunakan enkripsi."
+      }
+    ]
+  },
+  {
+    "questionNumber": 46,
+    "question": "Lembaga khusus di bawah naungan Perserikatan Bangsa-Bangsa (PBB) yang merumuskan standar keamanan telekomunikasi dengan kode Rekomendasi Seri X adalah ....",
+    "answerOptions": [
+      {
+        "text": "IEEE",
+        "isCorrect": false,
+        "rationale": "IEEE adalah asosiasi insinyur profesional internasional yang menerbitkan standar seri 802, bukan badan PBB."
+      },
+      {
+        "text": "IETF",
+        "isCorrect": false,
+        "rationale": "IETF adalah komunitas terbuka yang mengembangkan standar protokol internet melalui dokumen RFC."
+      },
+      {
+        "text": "ITU",
+        "isCorrect": true,
+        "rationale": "ITU (International Telecommunication Union) adalah badan khusus PBB untuk bidang teknologi informasi dan komunikasi yang menerbitkan standar keamanan Seri X (seperti ITU-T X.800 dan X.805)."
+      },
+      {
+        "text": "IANA",
+        "isCorrect": false,
+        "rationale": "IANA bertugas mengelola alokasi alamat IP global, zona akar DNS, dan parameter protokol internet."
+      }
+    ]
+  },
+  {
+    "questionNumber": 47,
+    "question": "Akronim ITU dalam organisasi standardisasi telekomunikasi dunia merupakan singkatan dari ....",
+    "answerOptions": [
+      {
+        "text": "Indonesia Telecommunication Union",
+        "isCorrect": false,
+        "rationale": "ITU adalah organisasi tingkat global di bawah PBB, bukan organisasi nasional Indonesia."
+      },
+      {
+        "text": "International Telecommunication Union",
+        "isCorrect": true,
+        "rationale": "ITU adalah singkatan dari International Telecommunication Union (Persatuan Telekomunikasi Internasional)."
+      },
+      {
+        "text": "Internationale Telekomunikae Unione",
+        "isCorrect": false,
+        "rationale": "Penulisan tersebut bukan merupakan nama resmi dalam bahasa Inggris maupun bahasa Indonesia."
+      },
+      {
+        "text": "Ikatan Telekomunikasi Umum",
+        "isCorrect": false,
+        "rationale": "Istilah ini bukan merupakan terjemahan maupun kepanjangan resmi dari ITU."
+      }
+    ]
+  },
+  {
+    "questionNumber": 48,
+    "question": "Sektor standardisasi ITU-T membentuk sejumlah kelompok kerja teknis yang disingkat menjadi SG-n. Kepanjangan dari singkatan SG tersebut adalah ....",
+    "answerOptions": [
+      {
+        "text": "study group",
+        "isCorrect": true,
+        "rationale": "Dalam struktur ITU-T, SG adalah singkatan dari Study Group (kelompok studi/kerja) yang bertugas menyusun rekomendasi standar teknis telekomunikasi."
+      },
+      {
+        "text": "serikat group",
+        "isCorrect": false,
+        "rationale": "Serikat group bukan merupakan terminologi resmi organisasi ITU-T."
+      },
+      {
+        "text": "school group",
+        "isCorrect": false,
+        "rationale": "School group tidak berkaitan dengan kelompok kerja standardisasi ITU-T."
+      },
+      {
+        "text": "summit group",
+        "isCorrect": false,
+        "rationale": "Summit group bukan kepanjangan dari kode SG-n pada ITU-T."
+      }
+    ]
+  },
+  {
+    "questionNumber": 49,
+    "question": "Kelompok studi (SG-n) di lingkungan ITU-T yang secara khusus mengemban mandat merumuskan standar keamanan adalah ....",
+    "answerOptions": [
+      {
+        "text": "SG3",
+        "isCorrect": false,
+        "rationale": "ITU-T SG3 menangani prinsip-prinsip tarif, akuntansi, dan aspek ekonomi telekomunikasi internasional."
+      },
+      {
+        "text": "SG11",
+        "isCorrect": false,
+        "rationale": "ITU-T SG11 menangani persyaratan pensinyalan (signalling), protokol, dan spesifikasi pengujian."
+      },
+      {
+        "text": "SG16",
+        "isCorrect": false,
+        "rationale": "ITU-T SG16 berfokus pada pengodean, sistem, dan aplikasi multimedia."
+      },
+      {
+        "text": "SG17",
+        "isCorrect": true,
+        "rationale": "ITU-T Study Group 17 (SG17) adalah kelompok studi utama yang bertanggung jawab mengoordinasikan dan menyusun standar keamanan siber dan telekomunikasi."
+      }
+    ]
+  },
+  {
+    "questionNumber": 50,
+    "question": "Di antara pilihan berikut, manakah yang termasuk dalam delapan dimensi keamanan menurut standar arsitektur ITU-T X.805 ....",
+    "answerOptions": [
+      {
+        "text": "backlog",
+        "isCorrect": false,
+        "rationale": "Backlog adalah istilah antrean pekerjaan dalam manajemen proyek, bukan dimensi keamanan jaringan."
+      },
+      {
+        "text": "data integrity",
+        "isCorrect": true,
+        "rationale": "Delapan dimensi keamanan pada standar ITU-T X.805 terdiri atas: Access Control, Authentication, Non-Repudiation, Data Confidentiality, Communication Security, Data Integrity, Availability, dan Privacy."
+      },
+      {
+        "text": "insecure communication",
+        "isCorrect": false,
+        "rationale": "Dimensi yang benar pada ITU-T X.805 adalah Communication Security (keamanan komunikasi), bukan insecure communication."
+      },
+      {
+        "text": "policy",
+        "isCorrect": false,
+        "rationale": "Policy (kebijakan) merupakan bagian dari tata kelola keamanan, bukan nama salah satu dari delapan dimensi ITU-T X.805."
+      }
+    ]
+  },
+  {
+    "questionNumber": 51,
+    "question": "Dalam kerangka keamanan jaringan, dimensi keamanan kontrol akses (access control) memiliki makna sebagai ....",
+    "answerOptions": [
+      {
+        "text": "pengaturan terhadap akses sumber daya yang tidak sah",
+        "isCorrect": true,
+        "rationale": "Dimensi kontrol akses (access control) memastikan perlindungan terhadap penggunaan sumber daya jaringan secara tidak sah dengan mengatur siapa yang berhak mengakses apa."
+      },
+      {
+        "text": "orang yang memegang kendali jaringan",
+        "isCorrect": false,
+        "rationale": "Orang yang memegang kendali jaringan adalah administrator jaringan, bukan definisi dimensi kontrol akses."
+      },
+      {
+        "text": "kebijakan yang diambil atas jaringan",
+        "isCorrect": false,
+        "rationale": "Kebijakan jaringan adalah dokumen aturan organisasi, sedangkan kontrol akses adalah mekanisme perlindungan sumber daya."
+      },
+      {
+        "text": "tindakan melakukan akses ke komputer remote",
+        "isCorrect": false,
+        "rationale": "Akses jarak jauh (remote access) hanyalah salah satu metode koneksi ke sistem."
+      }
+    ]
+  },
+  {
+    "questionNumber": 52,
+    "question": "Komponen audit dalam sistem kontrol akses memiliki peran utama untuk ....",
+    "answerOptions": [
+      {
+        "text": "menentukan identitas pengguna",
+        "isCorrect": false,
+        "rationale": "Menentukan dan memverifikasi identitas pengguna adalah fungsi dari komponen autentikasi (authentication)."
+      },
+      {
+        "text": "memberikan hak akses ke sumber daya",
+        "isCorrect": false,
+        "rationale": "Pemberian hak akses sesuai izin pengguna merupakan fungsi dari komponen otorisasi (authorization)."
+      },
+      {
+        "text": "melakukan penilaian terhadap sumber daya dan kebijakan",
+        "isCorrect": true,
+        "rationale": "Audit keamanan berfungsi mencatat, meninjau, serta melakukan evaluasi dan penilaian independen terhadap kepatuhan kebijakan serta penggunaan sumber daya sistem."
+      },
+      {
+        "text": "mengelola sumber daya dan keamanan",
+        "isCorrect": false,
+        "rationale": "Pengelolaan sumber daya secara menyeluruh merupakan fungsi administrasi sistem secara umum."
+      }
+    ]
+  },
+  {
+    "questionNumber": 53,
+    "question": "Salah satu metode atau teknik pengamanan yang diterapkan untuk melindungi kerahasiaan serta keutuhan data selama proses pengiriman adalah ....",
+    "answerOptions": [
+      {
+        "text": "menyalin pada CD",
+        "isCorrect": false,
+        "rationale": "Menyalin data ke CD hanyalah metode penyimpanan media optik tanpa perlindungan keamanan bawaan."
+      },
+      {
+        "text": "mengirim lewat flashdisk",
+        "isCorrect": false,
+        "rationale": "Pengiriman fisik melalui flashdisk tidak menjamin keamanan isi data apabila media tersebut hilang atau disadap."
+      },
+      {
+        "text": "mengkompresi data",
+        "isCorrect": false,
+        "rationale": "Kompresi data bertujuan memperkecil ukuran berkas untuk efisiensi penyimpanan/transmisi, bukan mengamankan isi data."
+      },
+      {
+        "text": "kriptografi",
+        "isCorrect": true,
+        "rationale": "Kriptografi mengamankan data yang dikirimkan melalui teknik penyandian (enkripsi) sehingga informasi tidak dapat dibaca oleh pihak yang tidak memiliki kunci dekripsi."
+      }
+    ]
+  },
+  {
+    "questionNumber": 54,
+    "question": "Tindakan di bawah ini yang tidak berfungsi untuk menjaga aspek kerahasiaan data (confidentiality) adalah ....",
+    "answerOptions": [
+      {
+        "text": "menggunakan fungsi hash",
+        "isCorrect": false,
+        "rationale": "Meskipun fungsi hash utamanya untuk integritas data, dalam konteks soal modul ini fungsi hash, autentikasi, dan sertifikat digital dikelompokkan sebagai mekanisme keamanan."
+      },
+      {
+        "text": "melakukan autentikasi",
+        "isCorrect": false,
+        "rationale": "Autentikasi mencegah pihak yang tidak berhak mengakses data rahasia."
+      },
+      {
+        "text": "mengkompresi data",
+        "isCorrect": true,
+        "rationale": "Kompresi data (seperti ZIP tanpa kata sandi) hanya memadatkan struktur bit data untuk mengurangi ukuran file, sehingga tidak memberikan perlindungan kerahasiaan data."
+      },
+      {
+        "text": "menggunakan sertifikat digital",
+        "isCorrect": false,
+        "rationale": "Sertifikat digital memfasilitasi enkripsi kunci publik (SSL/TLS) untuk menjaga kerahasiaan komunikasi."
+      }
+    ]
+  },
+  {
+    "questionNumber": 55,
+    "question": "Dalam ilustrasi skenario keamanan jaringan dan komunikasi data (bersama Alice dan Bob), tokoh bernama Trudy berperan sebagai ....",
+    "answerOptions": [
+      {
+        "text": "pengirim pesan",
+        "isCorrect": false,
+        "rationale": "Dalam literatur kriptografi dan keamanan jaringan, peran pengirim pesan sah biasanya diwakili oleh Alice."
+      },
+      {
+        "text": "penyusup",
+        "isCorrect": true,
+        "rationale": "Dalam model komunikasi keamanan jaringan, Trudy (berasal dari kata 'intruder') adalah tokoh yang merepresentasikan penyusup atau penyerang yang berupaya menyadap atau memanipulasi komunikasi antara Alice dan Bob."
+      },
+      {
+        "text": "penerima pesan",
+        "isCorrect": false,
+        "rationale": "Peran penerima pesan yang sah secara konvensional diwakili oleh tokoh Bob."
+      },
+      {
+        "text": "pemberi hadiah",
+        "isCorrect": false,
+        "rationale": "Istilah pemberi hadiah tidak ada dalam skenario pemodelan keamanan jaringan."
+      }
+    ]
+  },
+  {
+    "questionNumber": 56,
+    "question": "Suatu proses aktivitas dalam merintis dan menciptakan sesuatu yang baru melalui pendekatan kreatif serta penuh inovasi sehingga memberikan nilai manfaat bagi orang banyak disebut ....",
+    "answerOptions": [
+      {
+        "text": "wirausaha",
+        "isCorrect": false,
+        "rationale": "Wirausaha merujuk pada aktivitas usaha atau pelakunya (wirausahawan), sedangkan proses kreatif dan inovatifnya disebut kewirausahaan."
+      },
+      {
+        "text": "kewirausahaan",
+        "isCorrect": true,
+        "rationale": "Kewirausahaan (entrepreneurship) adalah proses melakukan dan menciptakan sesuatu yang baru secara kreatif dan inovatif yang memberikan nilai tambah serta manfaat bagi masyarakat."
+      },
+      {
+        "text": "e-commerce",
+        "isCorrect": false,
+        "rationale": "E-commerce adalah kegiatan perdagangan barang dan jasa secara elektronik melalui jaringan internet."
+      },
+      {
+        "text": "usahawan",
+        "isCorrect": false,
+        "rationale": "Usahawan adalah sebutan bagi orang yang menjalankan kegiatan usaha/bisnis."
+      }
+    ]
+  },
+  {
+    "questionNumber": 57,
+    "question": "Guna memahami karakteristik kewirausahaan secara lebih mendalam, berikut ini merupakan ciri-ciri utama kegiatan kewirausahaan, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "memiliki keberanian dan daya kreasi yang tinggi",
+        "isCorrect": false,
+        "rationale": "Keberanian mengambil risiko terukur dan kreativitas tinggi adalah ciri utama kewirausahaan."
+      },
+      {
+        "text": "memiliki semangat tinggi dan kemauan keras",
+        "isCorrect": false,
+        "rationale": "Ketekunan, semangat tinggi, dan kemauan keras merupakan karakter dasar seorang wirausahawan."
+      },
+      {
+        "text": "memiliki keterampilan bisnis yang kompeten",
+        "isCorrect": false,
+        "rationale": "Penguasaan keterampilan manajerial dan bisnis adalah ciri penting keberhasilan kewirausahaan."
+      },
+      {
+        "text": "berjiwa pemimpin dan tidak berperilaku boros",
+        "isCorrect": true,
+        "rationale": "Berdasarkan rincian ciri kegiatan kewirausahaan dalam modul (meliputi keberanian dan daya kreasi tinggi, semangat tinggi dan kemauan keras, serta keterampilan bisnis yang kompeten), opsi D merupakan pengecualian dalam daftar tersebut."
+      }
+    ]
+  },
+  {
+    "questionNumber": 58,
+    "question": "Ketika seorang wirausahawan mampu mengoptimalkan segenap potensi yang ada dalam mengelola bisnisnya, salah satu manfaat nyata kewirausahaan yang dapat dirasakan adalah ....",
+    "answerOptions": [
+      {
+        "text": "mengoptimalkan kemampuan perusahaan",
+        "isCorrect": false,
+        "rationale": "Mengoptimalkan kemampuan merupakan tindakan/upaya yang dilakukan, bukan hasil manfaat akhirnya."
+      },
+      {
+        "text": "munculnya peluang dalam mencapai keuntungan dari setiap hasil kerja keras kita",
+        "isCorrect": true,
+        "rationale": "Salah satu manfaat utama berwirausaha adalah terbukanya peluang untuk memperoleh keuntungan (profit) secara mandiri sebagai buah dari kerja keras dan inovasi."
+      },
+      {
+        "text": "mencari keuntungan sebesar-besarnya",
+        "isCorrect": false,
+        "rationale": "Mencari keuntungan sebesar-besarnya adalah motif ekonomi sempit, bukan rumusan manfaat kewirausahaan dalam modul."
+      },
+      {
+        "text": "membuka usaha yang seluas-luasnya",
+        "isCorrect": false,
+        "rationale": "Ekspansi usaha adalah strategi pertumbuhan bisnis, bukan definisi manfaat dasar kewirausahaan."
+      }
+    ]
+  },
+  {
+    "questionNumber": 59,
+    "question": "Pemanfaatan situs web (website) untuk mempromosikan usaha agar dikenal masyarakat luas memberikan beragam keuntungan berikut, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "website dapat meningkatkan 'harga diri'",
+        "isCorrect": false,
+        "rationale": "Kepemilikan website resmi meningkatkan citra profesionalitas dan kredibilitas ('harga diri') suatu usaha di mata pelanggan."
+      },
+      {
+        "text": "meningkatkan pangsa pasar usahanya",
+        "isCorrect": false,
+        "rationale": "Website menjangkau konsumen di berbagai wilayah sehingga memperluas pangsa pasar usaha."
+      },
+      {
+        "text": "memudahkan konsumen untuk menghubungi penjual",
+        "isCorrect": false,
+        "rationale": "Informasi kontak dan fitur komunikasi di website mempermudah interaksi antara pembeli dan penjual."
+      },
+      {
+        "text": "website bekerja paruh waktu",
+        "isCorrect": true,
+        "rationale": "Justru sebaliknya, salah satu keunggulan utama website adalah beroperasi penuh selama 24 jam sehari (nonstop), bukan bekerja paruh waktu."
+      }
+    ]
+  },
+  {
+    "questionNumber": 60,
+    "question": "Platform lokapasar (marketplace) daring populer seperti Lazada, Shopee, Tokopedia, dan Bukalapak merupakan contoh penerapan model e-commerce kategori ....",
+    "answerOptions": [
+      {
+        "text": "Business to Business (B2B)",
+        "isCorrect": false,
+        "rationale": "Business to Business (B2B) adalah transaksi elektronik antarperusahaan atau pelaku bisnis (misalnya grosir bahan baku)."
+      },
+      {
+        "text": "Business to Consumer (B2C)",
+        "isCorrect": false,
+        "rationale": "Business to Consumer (B2C) adalah transaksi langsung dari perusahaan penyedia barang/jasa ke konsumen akhir tanpa perantara konsumen lain."
+      },
+      {
+        "text": "Consumer to Consumer (C2C)",
+        "isCorrect": true,
+        "rationale": "Marketplace seperti Tokopedia, Shopee, Lazada, dan Bukalapak memfasilitasi transaksi jual beli antarindividu/konsumen melalui satu platform perantara, sehingga dikategorikan sebagai Consumer to Consumer (C2C)."
+      },
+      {
+        "text": "Consumer to Business (C2B)",
+        "isCorrect": false,
+        "rationale": "Consumer to Business (C2B) adalah model di mana individu/konsumen menawarkan produk atau jasa kepada perusahaan (misalnya situs pekerja lepas/freelance)."
+      }
+    ]
+  },
+  {
+    "questionNumber": 61,
+    "question": "Istilah 'startup' yang diserap dari kosakata bahasa Inggris secara harfiah mengandung pengertian ....",
+    "answerOptions": [
+      {
+        "text": "perlakuan dan tindakan",
+        "isCorrect": false,
+        "rationale": "Perlakuan dan tindakan bukan merupakan terjemahan istilah startup."
+      },
+      {
+        "text": "tindakan atau proses",
+        "isCorrect": true,
+        "rationale": "Kata 'startup' dalam bahasa Inggris merujuk pada tindakan atau proses memulai dan menjalankan suatu organisasi atau usaha rintisan yang baru."
+      },
+      {
+        "text": "proses dan pelaksanaan",
+        "isCorrect": false,
+        "rationale": "Proses dan pelaksanaan bukan merupakan arti harfiah yang tercantum pada materi modul."
+      },
+      {
+        "text": "program dan tindakan",
+        "isCorrect": false,
+        "rationale": "Program dan tindakan tidak tepat sebagai definisi kata startup."
+      }
+    ]
+  },
+  {
+    "questionNumber": 62,
+    "question": "Definisi yang menyatakan bahwa startup selalu berkaitan dengan usaha rintisan berbasis teknologi informasi—dan apabila tidak memanfaatkan unsur TI maka tergolong sebagai Usaha Kecil dan Menengah (UKM)—dikemukakan oleh ....",
+    "answerOptions": [
+      {
+        "text": "Blank and Dorf",
+        "isCorrect": false,
+        "rationale": "Steve Blank dan Bob Dorf mendefinisikan startup sebagai organisasi sementara yang dibentuk untuk mencari model bisnis yang dapat diulang dan diskalakan."
+      },
+      {
+        "text": "Yevgeniy Brikman",
+        "isCorrect": false,
+        "rationale": "Yevgeniy Brikman menekankan startup sebagai perusahaan baru yang berusaha memecahkan masalah dengan solusi yang belum terjamin keberhasilannya."
+      },
+      {
+        "text": "Eric Ries",
+        "isCorrect": false,
+        "rationale": "Eric Ries (penulis The Lean Startup) mendefinisikan startup sebagai institusi manusia yang dirancang untuk menciptakan produk/jasa baru di tengah ketidakpastian ekstrem."
+      },
+      {
+        "text": "Baskoro",
+        "isCorrect": true,
+        "rationale": "Menurut Baskoro, startup identik dengan bisnis rintisan yang menggunakan teknologi informasi pada produknya; jika tidak menggunakan unsur TI, usaha tersebut dikategorikan sebagai UKM."
+      }
+    ]
+  },
+  {
+    "questionNumber": 63,
+    "question": "Pengembangan aplikasi e-commerce maupun situs marketplace belanja daring merupakan contoh perusahaan rintisan (startup) yang bergerak pada sektor ....",
+    "answerOptions": [
+      {
+        "text": "games",
+        "isCorrect": false,
+        "rationale": "Startup bidang games berfokus pada pengembangan dan penerbitan permainan digital."
+      },
+      {
+        "text": "industri",
+        "isCorrect": false,
+        "rationale": "Bidang industri merujuk pada manufaktur atau pengolahan barang secara umum."
+      },
+      {
+        "text": "perdagangan",
+        "isCorrect": true,
+        "rationale": "Aplikasi e-commerce dan marketplace memfasilitasi transaksi jual beli barang dan jasa secara digital sehingga tergolong startup di bidang perdagangan."
+      },
+      {
+        "text": "sekuritas",
+        "isCorrect": false,
+        "rationale": "Bidang sekuritas berkaitan dengan transaksi surat berharga dan investasi pasar modal."
+      }
+    ]
+  },
+  {
+    "questionNumber": 64,
+    "question": "Dalam merintis dan mengembangkan bisnis startup, terdapat beberapa prasyarat yang perlu diperhatikan, kecuali ....",
+    "answerOptions": [
+      {
+        "text": "memiliki aspek marketing yang bagus",
+        "isCorrect": false,
+        "rationale": "Strategi pemasaran (marketing) yang efektif sangat krusial untuk memperkenalkan produk startup ke pasar."
+      },
+      {
+        "text": "memiliki model bisnis yang jelas",
+        "isCorrect": false,
+        "rationale": "Model bisnis yang jelas menentukan bagaimana startup menciptakan nilai dan menghasilkan pendapatan."
+      },
+      {
+        "text": "sudah mendaftar merek dagang",
+        "isCorrect": false,
+        "rationale": "Perlindungan legalitas dan pendaftaran merek dagang penting agar identitas bisnis tidak diklaim pihak lain."
+      },
+      {
+        "text": "sudah memiliki modal besar",
+        "isCorrect": true,
+        "rationale": "Startup pada tahap awal tidak disyaratkan harus langsung memiliki modal besar; banyak startup dirintis secara ramping (bootstrapping) sebelum memperoleh pendanaan investor."
+      }
+    ]
+  },
+  {
+    "questionNumber": 65,
+    "question": "Faktor utama yang sering menjadi penyebab kegagalan suatu usaha rintisan (startup) dalam mempertahankan kelangsungan bisnisnya adalah ....",
+    "answerOptions": [
+      {
+        "text": "kegagalan model bisnis",
+        "isCorrect": true,
+        "rationale": "Kegagalan merumuskan dan memvalidasi model bisnis yang berkelanjutan serta menguntungkan merupakan penyebab paling umum runtuhnya perusahaan startup."
+      },
+      {
+        "text": "masalah pada perekonomian",
+        "isCorrect": false,
+        "rationale": "Kondisi makroekonomi bersifat eksternal dan bukan faktor penyebab kegagalan internal utama startup dalam materi modul."
+      },
+      {
+        "text": "dana yang sulit dikembangkan",
+        "isCorrect": false,
+        "rationale": "Kesulitan pendanaan umumnya merupakan dampak lanjutan dari model bisnis yang tidak berjalan efektif."
+      },
+      {
+        "text": "adanya perdagangan bebas",
+        "isCorrect": false,
+        "rationale": "Perdagangan bebas justru membuka peluang ekspansi pasar global bagi produk digital startup."
+      }
+    ]
+  }
+]
+
+    let totalBenar = 0;
+    let totalSalah = 0;
+    let answeredQuestions = new Set();
+
+    function acakArray(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function initSetup() {
+      const totalSoal = soalList.length;
+      document.getElementById('total-tersedia').textContent = totalSoal;
+
+      const inputMulai = document.getElementById('soal-mulai');
+      const inputAkhir = document.getElementById('soal-akhir');
+
+      if (totalSoal > 0) {
+        inputMulai.max = totalSoal;
+        inputAkhir.max = totalSoal;
+        inputAkhir.value = Math.min(20, totalSoal);
+      } else {
+        inputMulai.disabled = true;
+        inputAkhir.disabled = true;
+      }
+
+      const buttons = document.querySelectorAll('.btn-jumlah[data-jumlah]');
+      buttons.forEach(btn => {
+        const jumlah = parseInt(btn.getAttribute('data-jumlah'), 10);
+        if (jumlah > totalSoal) {
+          btn.disabled = true;
+        }
+      });
+
+      const btnSemua = document.getElementById('btn-semua');
+      if (totalSoal === 0) {
+        btnSemua.disabled = true;
+      } else {
+        btnSemua.textContent = `Semua Soal (${totalSoal})`;
+      }
+    }
+
+    function resetSkor() {
+      totalBenar = 0;
+      totalSalah = 0;
+      answeredQuestions.clear();
+      const panelTerlewat = document.getElementById('status-terlewat');
+      if (panelTerlewat) {
+        panelTerlewat.style.display = 'none';
+        panelTerlewat.innerHTML = '';
+      }
+      updateCounter();
+    }
+
+    function kembaliKeMenu() {
+      resetSkor();
+      document.getElementById('container').style.display = 'none';
+      document.getElementById('counter').style.display = 'none';
+      document.getElementById('setup-container').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function mulaiUjianRentang() {
+      const totalSoal = soalList.length;
+      const mulai = parseInt(document.getElementById('soal-mulai').value, 10);
+      const akhir = parseInt(document.getElementById('soal-akhir').value, 10);
+      const errorEl = document.getElementById('error-rentang');
+
+      if (isNaN(mulai) || isNaN(akhir) || mulai < 1 || akhir > totalSoal || mulai > akhir) {
+        errorEl.textContent = `Masukkan rentang nomor yang valid antara 1 sampai ${totalSoal}.`;
+        errorEl.style.display = 'block';
+        return;
+      }
+
+      errorEl.style.display = 'none';
+      resetSkor();
+
+      const isAcak = document.getElementById('checkbox-acak').checked;
+      
+      // Ambil irisan soal berdasarkan urutan asli (index mulai - 1 sampai akhir)
+      let soalTerpilih = soalList.slice(mulai - 1, akhir);
+
+      // Acak hanya di dalam rentang soal yang dipilih jika checkbox dicentang
+      if (isAcak) {
+        soalTerpilih = acakArray(soalTerpilih);
+      }
+
+      tampilkanHalamanSoal(soalTerpilih, isAcak);
+    }
+
+    function mulaiUjian(jumlah) {
+      resetSkor();
+      const isAcak = document.getElementById('checkbox-acak').checked;
+
+      let daftarSoal = isAcak ? acakArray(soalList) : [...soalList];
+      const soalTerpilih = jumlah === 'all' ? daftarSoal : daftarSoal.slice(0, jumlah);
+
+      tampilkanHalamanSoal(soalTerpilih, isAcak);
+    }
+
+    function tampilkanHalamanSoal(soalTerpilih, isAcak) {
+      document.getElementById('setup-container').style.display = 'none';
+      document.getElementById('container').style.display = 'block';
+      document.getElementById('counter').style.display = 'block';
+
+      renderSoal(soalTerpilih, isAcak);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateCounter() {
+      const totalTampil = document.querySelectorAll('#container .soal').length;
+      const sisa = Math.max(0, totalTampil - answeredQuestions.size);
+
+      document.getElementById('benar').textContent = totalBenar;
+      document.getElementById('salah').textContent = totalSalah;
+      const sisaEl = document.getElementById('sisa-soal');
+      if (sisaEl) {
+        sisaEl.textContent = sisa;
+      }
+    }
+
+    function lompatKeSoal(nomorUrut) {
+      const target = document.querySelector(`#container .soal[data-qnum="${nomorUrut}"]`);
+      if (!target) return;
+
+      const counterHeight = document.getElementById('counter').offsetHeight || 70;
+      const y = target.getBoundingClientRect().top + window.scrollY - 16;
+      window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+
+      document.querySelectorAll('#container .soal.sorot-terlewat').forEach(el => {
+        el.classList.remove('sorot-terlewat');
+      });
+      target.classList.add('sorot-terlewat');
+
+      setTimeout(() => {
+        target.classList.remove('sorot-terlewat');
+      }, 1800);
+    }
+
+    function tampilkanBelumDijawab() {
+      const panel = document.getElementById('status-terlewat');
+      const semuaSoal = Array.from(document.querySelectorAll('#container .soal'));
+      const belum = [];
+
+      semuaSoal.forEach(soalEl => {
+        const qnum = parseInt(soalEl.getAttribute('data-qnum'), 10);
+        if (!answeredQuestions.has(qnum)) {
+          const badge = soalEl.querySelector('.badge-asli');
+          const teksBadge = badge ? badge.textContent.replace(/^No\.\s*Asli:\s*/i, '').trim() : qnum;
+          belum.push({ qnum, nomorAsli: teksBadge });
+        }
+      });
+
+      panel.style.display = 'block';
+
+      if (belum.length === 0) {
+        panel.innerHTML = 'Semua soal pada paket ini sudah dijawab.';
+        return;
+      }
+
+      const chipsHTML = belum
+        .map(item => {
+          const labelTombol = String(item.nomorAsli) !== String(item.qnum)
+            ? `No. ${item.qnum} (Asli ${item.nomorAsli})`
+            : `No. ${item.qnum}`;
+          return `<button type="button" class="chip-nomor" onclick="lompatKeSoal(${item.qnum})">${labelTombol}</button>`;
+        })
+        .join('');
+
+      panel.innerHTML = `Belum dijawab (${belum.length}): ${chipsHTML}`;
+      lompatKeSoal(belum[0].qnum);
+    }
+
+    function checkAnswer(button, questionId, isCorrect) {
+      if (answeredQuestions.has(questionId)) {
+        return;
+      }
+
+      const soalElement = button.closest('.soal');
+      soalElement.classList.remove('sorot-terlewat');
+      const buttons = soalElement.querySelectorAll('.jawaban button');
+
+      buttons.forEach(btn => (btn.disabled = true));
+
+      if (isCorrect) {
+        button.classList.add('benar');
+        totalBenar++;
+      } else {
+        button.classList.add('salah');
+        totalSalah++;
+
+        buttons.forEach(btn => {
+          if (btn.getAttribute('data-iscorrect') === 'true') {
+            btn.classList.add('benar');
+          }
+        });
+      }
+
+      const allRationales = soalElement.querySelectorAll('.penjelasan-opsi');
+      allRationales.forEach(rationaleDiv => {
+        rationaleDiv.style.display = 'block';
+      });
+
+      answeredQuestions.add(questionId);
+      updateCounter();
+
+      const panel = document.getElementById('status-terlewat');
+      if (panel && panel.style.display === 'block') {
+        tampilkanBelumDijawab();
+      }
+    }
+
+    function renderSoal(daftarSoal, isAcak) {
+      const container = document.getElementById('container');
+      container.innerHTML = '';
+
+      daftarSoal.forEach((soal, idx) => {
+        const nomorUrut = idx + 1;
+        const nomorAsli = soal.questionNumber || nomorUrut;
+        const soalDiv = document.createElement('div');
+        soalDiv.className = 'soal';
+        soalDiv.setAttribute('data-qnum', nomorUrut);
+        
+        let soalHTML = `<h3>Soal ${nomorUrut}. <span class="badge-asli">No. Asli: ${nomorAsli}</span></h3>`;
+        soalHTML += `<p>${soal.question}</p>`;
+        soalHTML += `<div class="jawaban">`;
+        
+        const opsiJawaban = isAcak ? acakArray(soal.answerOptions) : soal.answerOptions;
+
+        opsiJawaban.forEach((option, index) => {
+          const label = String.fromCharCode(65 + index); 
+          
+          soalHTML += `
+            <button 
+              onclick="checkAnswer(this, ${nomorUrut}, ${option.isCorrect})"
+              data-iscorrect="${option.isCorrect}"
+              data-label="${label}">
+              ${label}. ${option.text}
+            </button>
+            <div class="penjelasan-opsi">
+              <strong>Penjelasan Opsi ${label}:</strong> ${option.rationale}
+            </div>
+          `;
+        });
+        
+        soalHTML += `</div>`;
+        soalDiv.innerHTML = soalHTML;
+        container.appendChild(soalDiv);
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', initSetup);
+</script>
+
+</body>
+</html>
