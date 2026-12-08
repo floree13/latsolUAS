@@ -312,36 +312,29 @@
     }
   }
 
-    .poin-soal {
-    display: block;
-    margin-top: 8px;
-    padding-left: 28px;
-    text-indent: -28px;
+    .teks-soal {
+      line-height: 1.6;
+      margin-bottom: 15px;
     }
 
-    .poin-soal:first-of-type {
-    margin-top: 12px;
-    }
-
-    .penutup-soal {
-    display: block;
-    margin-top: 12px;
+    .pembuka-soal {
+      margin: 0;
     }
 
     .poin-soal {
-    display: block;
-    margin-top: 8px;
-    padding-left: 28px;
-    text-indent: -28px;
+      display: block;
+      margin-top: 8px;
+      padding-left: 30px;
+      text-indent: -30px;
     }
 
     .poin-soal:first-of-type {
-    margin-top: 12px;
+      margin-top: 10px;
     }
 
     .penutup-soal {
-    display: block;
-    margin-top: 12px;
+      display: block;
+      margin-top: 12px;
     }
 
     .rumus-inline {
@@ -5620,6 +5613,27 @@ const soalList = [
       }
     }
 
+    function formatPertanyaan(teks) {
+      if (!teks.includes('\n')) {
+        return `<p class="pembuka-soal">${teks}</p>`;
+      }
+
+      const baris = teks.split('\n').map(b => b.trim()).filter(Boolean);
+      let htmlBagian = '';
+
+      baris.forEach((item, idx) => {
+        if (/^\(\d+\)/.test(item)) {
+          htmlBagian += `<span class="poin-soal">${item}</span>`;
+        } else if (idx === 0) {
+          htmlBagian += `<p class="pembuka-soal">${item}</p>`;
+        } else {
+          htmlBagian += `<span class="penutup-soal">${item}</span>`;
+        }
+      });
+
+      return htmlBagian;
+    }
+
     function renderSoal(daftarSoal, isAcak) {
       const container = document.getElementById('container');
       container.innerHTML = '';
@@ -5632,7 +5646,7 @@ const soalList = [
         soalDiv.setAttribute('data-qnum', nomorUrut);
         
         let soalHTML = `<h3>Soal ${nomorUrut}. <span class="badge-asli">No. Asli: ${nomorAsli}</span></h3>`;
-        soalHTML += `<p>${soal.question}</p>`;
+        soalHTML += `<div class="teks-soal">${formatPertanyaan(soal.question)}</div>`;
         soalHTML += `<div class="jawaban">`;
         
         const opsiJawaban = isAcak ? acakArray(soal.answerOptions) : soal.answerOptions;
